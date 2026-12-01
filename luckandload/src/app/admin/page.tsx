@@ -22,12 +22,15 @@ import type { GrowthData } from '@/lib/growth'
 import type { AdminSlotSuggestion } from '@/lib/slotSuggestions'
 import { PlayerAvatar } from '@/components/leaderboard/PlayerAvatar'
 import { ChatVsAdmin } from '@/components/admin/ChatVsAdmin'
+import { LuckAndLoadVsHypeAdmin } from '@/components/admin/LuckAndLoadVsHypeAdmin'
 import { WordBanAdmin } from '@/components/admin/WordBanAdmin'
 import toast from 'react-hot-toast'
 
-type AdminTab = 'overview' | 'users' | 'announcements' | 'events' | 'leaderboard' | 'growth' | 'suggestions' | 'chatvs' | 'wordban'
+type AdminTab =
+  | 'overview' | 'users' | 'announcements' | 'events' | 'leaderboard' | 'growth' | 'suggestions'
+  | 'chatvs' | 'lvh' | 'wordban'
 // The only tabs mods see.
-const MOD_TABS: AdminTab[] = ['events', 'chatvs', 'wordban']
+const MOD_TABS: AdminTab[] = ['events', 'chatvs', 'lvh', 'wordban']
 
 function formatUsd(amount: number) {
   return `$${Math.round(amount).toLocaleString('en-US')}`
@@ -380,6 +383,7 @@ function AdminPageInner() {
       icon: <Lightbulb size={15} />,
     },
     { key: 'chatvs', label: 'Chat vs L&L', icon: <Swords size={15} /> },
+    { key: 'lvh', label: '🎄 LL vs Hype', icon: <Swords size={15} /> },
     { key: 'wordban', label: 'Word ban', icon: <X size={15} /> },
   ]
 
@@ -1036,6 +1040,7 @@ function AdminPageInner() {
 
         {/* Chat vs LuckAndLoad (Throwdown Thursday) */}
         {tab === 'chatvs' && <ChatVsAdmin />}
+        {tab === 'lvh' && <LuckAndLoadVsHypeAdmin />}
         {tab === 'wordban' && <WordBanAdmin />}
 
         {/* Slot Wheel suggestions */}
