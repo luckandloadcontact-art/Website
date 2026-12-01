@@ -258,7 +258,7 @@ export function StreamWidget({
       <style>{'@keyframes overlay-progress{from{width:0}to{width:100%}}'}</style>
       <div
         className={`relative h-full w-full overflow-hidden rounded-[22px] border-2 bg-gradient-to-br from-[#161a3a] to-[#0a0c1d] ${
-          CHRISTMAS_MODE ? 'border-[#d4b33a]/70' : 'border-indigo-400/40'
+          CHRISTMAS_MODE ? 'border-[#991a24]' : 'border-indigo-400/40'
         }`}
       >
         {CHRISTMAS_MODE && (

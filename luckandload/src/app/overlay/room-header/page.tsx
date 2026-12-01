@@ -23,7 +23,7 @@ export default function RoomHeaderOverlayPage() {
       <div
         className={`flex h-full w-full items-center justify-between rounded-t-[14px] border-2 border-b-0 px-4 ${
           CHRISTMAS_MODE
-            ? 'border-[#d4b33a]/70 bg-gradient-to-r from-[#5c0a0a] via-[#2b0d0d] to-[#0b3d1f]'
+            ? 'border-[#991a24] bg-gradient-to-r from-[#991a24] via-[#2b0d0d] to-[#0b3d1f]'
             : 'border-indigo-400/40 bg-gradient-to-r from-[#161a3a] to-[#0f1229]'
         }`}
       >

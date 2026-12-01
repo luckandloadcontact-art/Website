@@ -65,7 +65,7 @@ export function LuckAndLoadVsHypeWidget() {
         @keyframes lvh-snow { 0% { top: -8%; opacity: 0 } 12% { opacity: .9 } 88% { opacity: .9 } 100% { top: 104%; opacity: 0 } }
         @keyframes lvh-vs-pulse { 0%, 100% { filter: drop-shadow(0 0 10px rgba(212,179,58,0.55)) } 50% { filter: drop-shadow(0 0 20px rgba(212,179,58,0.9)) } }
       `}</style>
-      <div className="relative h-full w-full overflow-hidden rounded-[26px] border-[3px] border-[#d4b33a] bg-[#070a14] shadow-[0_0_30px_rgba(0,0,0,0.6)]">
+      <div className="relative h-full w-full overflow-hidden rounded-[26px] border-[3px] border-[#991a24] bg-[#070a14] shadow-[0_0_30px_rgba(0,0,0,0.6)]">
         {/* To-tone glød, blå/teal til venstre og grønn til høyre -- som i referansebildet */}
         <div className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-[#0d3b40]/80 via-[#0a2a30]/40 to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-[#0a3a1f]/80 via-[#082a16]/40 to-transparent" />
@@ -87,7 +87,7 @@ export function LuckAndLoadVsHypeWidget() {
         </div>
 
         {/* Krone-ribbon øverst i midten */}
-        <div className="absolute left-1/2 top-3 -translate-x-1/2 rounded-md bg-gradient-to-r from-red-400 via-[#f1e2a4] to-green-400 p-[2px] shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
+        <div className="absolute left-1/2 top-3 -translate-x-1/2 rounded-md bg-gradient-to-r from-[#991a24] via-[#f1e2a4] to-green-400 p-[2px] shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
           <div className="flex items-center gap-2 whitespace-nowrap rounded-[6px] bg-gradient-to-b from-[#2a2410] to-[#120e03] px-5 py-1">
             <Crown size={16} strokeWidth={2.5} className="text-[#f1e2a4]" />
             <span className="text-[17px] font-black uppercase italic tracking-[0.06em] text-[#f6e8ae] [text-shadow:0_1px_0_#000,0_0_10px_rgba(0,0,0,0.9)]">

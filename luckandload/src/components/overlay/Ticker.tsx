@@ -163,14 +163,14 @@ export function Ticker({ items }: { items: TickerItem[] }) {
       <div
         className={`flex h-full w-full items-center justify-center gap-5 rounded-[12px] border-2 px-5 ${
           CHRISTMAS_MODE
-            ? 'border-[#d4b33a]/70 bg-gradient-to-r from-[#4a0b0b] via-[#1c0d0d] to-[#0b3d1f]'
+            ? 'border-[#991a24] bg-gradient-to-r from-[#991a24] via-[#1c0d0d] to-[#0b3d1f]'
             : 'border-indigo-400/40 bg-gradient-to-r from-[#161a3a] to-[#0f1229]'
         }`}
       >
         {CHRISTMAS_MODE && <span className="text-[18px]">🎄</span>}
         {items.map((item, i) => (
           <div key={item} className="flex items-center gap-5">
-            {i > 0 && <span className={`h-5 w-px shrink-0 ${CHRISTMAS_MODE ? 'bg-[#d4b33a]/40' : 'bg-white/15'}`} />}
+            {i > 0 && <span className={`h-5 w-px shrink-0 ${CHRISTMAS_MODE ? 'bg-[#991a24]/70' : 'bg-white/15'}`} />}
             {parts[item]}
           </div>
         ))}
