@@ -82,7 +82,7 @@ export function LuckAndLoadVsHypeAdmin() {
         </h2>
         <p className="pt-1 text-xs text-slate-500">
           Christmas battle widget. Add the winner of each round, and the score on stream updates within 15 seconds.
-          OBS browser source: <code>luckandloadtv.com/overlay/luckandload-vs-hype</code>, 520×150.
+          OBS browser source: <code>luckandloadtv.com/overlay/luckandload-vs-hype</code>, 760×220.
         </p>
       </CardHeader>
       <CardContent className="space-y-6">
