@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { ScaledFrame } from '@/components/overlay/ScaledFrame'
+import { CHRISTMAS_MODE } from '@/lib/season'
 
 // Header bar placed on top of the Hype room's player list on stream. Add it in OBS as a Browser
 // Source pointing to https://luckandloadtv.com/overlay/room-header, sized 320x44 (or any size with
@@ -24,7 +25,9 @@ export default function RoomHeaderOverlayPage() {
             className="h-2.5 w-2.5 rounded-full bg-hype"
             style={{ animation: 'room-dot 3.2s ease-in-out infinite' }}
           />
-          <span className="text-[16px] font-black uppercase tracking-wider text-white">Room players</span>
+          <span className="text-[16px] font-black uppercase tracking-wider text-white">
+            Room players{CHRISTMAS_MODE && ' 🎄'}
+          </span>
         </div>
         <span className="text-[13px] font-bold uppercase tracking-wider text-slate-400">Balance</span>
       </div>

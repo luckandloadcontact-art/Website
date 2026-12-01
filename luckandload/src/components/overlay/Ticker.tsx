@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Clock, Eye } from 'lucide-react'
 import { ScaledFrame } from '@/components/overlay/ScaledFrame'
 import type { TickerItem } from '@/components/overlay/tickerItems'
+import { CHRISTMAS_MODE } from '@/lib/season'
 
 // A wide, low info bar for the stream overlay: live viewers (Kick + Twitch added together), BTC and
 // ETH prices, and the date and time in Norwegian time. Everything is fetched in the browser (OBS),
@@ -159,7 +160,12 @@ export function Ticker({ items }: { items: TickerItem[] }) {
 
   return (
     <ScaledFrame width={760} height={40}>
-      <div className="flex h-full w-full items-center justify-center gap-5 rounded-[12px] border-2 border-indigo-400/40 bg-gradient-to-r from-[#161a3a] to-[#0f1229] px-5">
+      <div
+        className={`flex h-full w-full items-center justify-center gap-5 rounded-[12px] border-2 bg-gradient-to-r from-[#161a3a] to-[#0f1229] px-5 ${
+          CHRISTMAS_MODE ? 'border-red-400/50' : 'border-indigo-400/40'
+        }`}
+      >
+        {CHRISTMAS_MODE && <span className="text-[16px]">❄️</span>}
         {items.map((item, i) => (
           <div key={item} className="flex items-center gap-5">
             {i > 0 && <span className="h-5 w-px shrink-0 bg-white/15" />}
