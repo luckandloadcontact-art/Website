@@ -7,6 +7,7 @@ import type { LeaderboardEntry } from '@/lib/affilka'
 import { hypeTimeEnd } from '@/lib/stream'
 import { cn, formatXP } from '@/lib/utils'
 import { ScaledFrame } from '@/components/overlay/ScaledFrame'
+import { CHRISTMAS_MODE } from '@/lib/season'
 
 // Designed at 480x320 and scaled to whatever size OBS gives the browser source.
 const WIDTH = 480
@@ -255,7 +256,18 @@ export function StreamWidget({
   return (
     <ScaledFrame width={WIDTH} height={HEIGHT}>
       <style>{'@keyframes overlay-progress{from{width:0}to{width:100%}}'}</style>
-      <div className="relative h-full w-full overflow-hidden rounded-[22px] border-2 border-indigo-400/40 bg-gradient-to-br from-[#161a3a] to-[#0a0c1d]">
+      <div
+        className={`relative h-full w-full overflow-hidden rounded-[22px] border-2 bg-gradient-to-br from-[#161a3a] to-[#0a0c1d] ${
+          CHRISTMAS_MODE ? 'border-[#d4b33a]/70' : 'border-indigo-400/40'
+        }`}
+      >
+        {CHRISTMAS_MODE && (
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-evenly">
+            {Array.from({ length: 20 }).map((_, i) => (
+              <span key={i} className="h-[7px] w-[8px] rounded-b-full bg-white/90" />
+            ))}
+          </div>
+        )}
         {slides.map((slide, index) => (
           <div
             key={index}

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Crown } from 'lucide-react'
 import { ScaledFrame } from '@/components/overlay/ScaledFrame'
 import type { ChatVsScore, ChatVsWinner } from '@/lib/chatVs'
+import { CHRISTMAS_MODE } from '@/lib/season'
 
 const WIDTH = 460
 const HEIGHT = 132
@@ -65,9 +66,22 @@ export function ChatVsWidget() {
     <ScaledFrame width={WIDTH} height={HEIGHT}>
       <style>{'@keyframes chatvs-pop{0%{transform:scale(1.4)}100%{transform:scale(1)}}'}</style>
 
-      {/* The bar, with a gold edge like the logo */}
-      <div className="absolute inset-x-0 bottom-0 top-[14px] rounded-[20px] bg-gradient-to-b from-[#f1e2a4] via-[#c9a53c] to-[#7a5f17] p-[2px] shadow-[0_0_22px_rgba(45,212,212,0.25)]">
-        <div className="flex h-full w-full items-center justify-between rounded-[18px] bg-gradient-to-b from-[#0b2a30] via-[#071a24] to-[#050e1c] px-2.5 pt-2">
+      {/* The bar, with a gold edge like the logo (candy-cane edge in December) */}
+      <div
+        className={`absolute inset-x-0 bottom-0 top-[14px] rounded-[20px] p-[2px] shadow-[0_0_22px_rgba(45,212,212,0.25)] ${
+          CHRISTMAS_MODE
+            ? 'bg-gradient-to-r from-red-500 via-white to-green-500'
+            : 'bg-gradient-to-b from-[#f1e2a4] via-[#c9a53c] to-[#7a5f17]'
+        }`}
+      >
+        <div className="relative flex h-full w-full items-center justify-between overflow-hidden rounded-[18px] bg-gradient-to-b from-[#0b2a30] via-[#071a24] to-[#050e1c] px-2.5 pt-2">
+          {CHRISTMAS_MODE && (
+            <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-evenly">
+              {Array.from({ length: 14 }).map((_, i) => (
+                <span key={i} className="h-[6px] w-[7px] rounded-b-full bg-white/90" />
+              ))}
+            </div>
+          )}
           <Portrait src="/overlay/chatvs-luckandload-v3.jpg" label="LuckAndLoad" width={130} tone="teal" />
           <ScoreBox value={us} leading={leader === 'luckandload'} tone="teal" />
           <span className={`text-[38px] font-black italic leading-none ${GOLD_TEXT} [filter:drop-shadow(0_2px_0_rgba(0,0,0,0.8))_drop-shadow(0_0_10px_rgba(45,212,212,0.45))]`}>
@@ -79,14 +93,26 @@ export function ChatVsWidget() {
       </div>
 
       {/* Ribbon on top */}
-      <div className="absolute left-1/2 top-0 -translate-x-1/2 rounded-md bg-gradient-to-b from-[#f1e2a4] to-[#a8852a] p-[1.5px] shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
+      <div
+        className={`absolute left-1/2 top-0 -translate-x-1/2 rounded-md p-[1.5px] shadow-[0_2px_8px_rgba(0,0,0,0.6)] ${
+          CHRISTMAS_MODE ? 'bg-gradient-to-r from-red-400 via-white to-green-400' : 'bg-gradient-to-b from-[#f1e2a4] to-[#a8852a]'
+        }`}
+      >
         <div className="flex items-center gap-1.5 whitespace-nowrap rounded-[5px] bg-gradient-to-b from-[#0e5a5c] to-[#03242a] px-4 py-[2px]">
-          <Crown size={13} strokeWidth={2.5} className="text-[#fbe7a1]" />
+          {CHRISTMAS_MODE ? (
+            <span className="text-[13px]">🎄</span>
+          ) : (
+            <Crown size={13} strokeWidth={2.5} className="text-[#fbe7a1]" />
+          )}
           {/* Solid light gold with a dark outline, so it stays readable when the widget is small on stream. */}
           <span className="text-[15px] font-black uppercase tracking-[0.08em] text-[#fbe7a1] [text-shadow:0_1px_0_#000,1px_0_0_#000,-1px_0_0_#000,0_-1px_0_#000,0_0_8px_rgba(0,0,0,0.9)]">
             Throwdown Thursday
           </span>
-          <Crown size={13} strokeWidth={2.5} className="text-[#fbe7a1]" />
+          {CHRISTMAS_MODE ? (
+            <span className="text-[13px]">🎄</span>
+          ) : (
+            <Crown size={13} strokeWidth={2.5} className="text-[#fbe7a1]" />
+          )}
         </div>
       </div>
     </ScaledFrame>
