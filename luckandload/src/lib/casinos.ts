@@ -12,9 +12,6 @@ export type CasinoOffer = {
   extra?: { text: string; condition: string } // Shown under the headline, kept out of the page title
   ends: string | null // YYYY-MM-DD, the last day of the offer. Hidden automatically after that day.
   banner: { src: string; width: number; height: number; alt: string } | null
-  // Wide banner for the 480x320 stream overlay, kept separate from `banner` above since that one
-  // is sized for the casino page's narrow side slot and most promo art isn't the same shape.
-  streamBanner?: string | null
 }
 
 export type Casino = {
