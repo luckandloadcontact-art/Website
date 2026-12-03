@@ -172,7 +172,12 @@ export const CASINOS: Casino[] = [
     welcomeOffer: {
       headline: '100% up to €1,000 + 40 free spins',
       ends: null,
-      banner: null,
+      banner: {
+        src: '/casinos/diamondcaz-welcome-banner.png',
+        width: 555,
+        height: 274,
+        alt: 'Diamond welcome bonus: up to €1,000 + 40 free spins on Gift Rush, 100% on your first deposit',
+      },
     },
     ourPerks: [
       {
