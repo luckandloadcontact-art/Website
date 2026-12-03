@@ -121,7 +121,7 @@ export default function CasinoReviewPage({ params }: { params: { slug: string } 
         <aside id="offer-box" className="mb-10 rounded-2xl border border-hype/40 bg-hype/5 p-5 sm:p-6">
           <div className="flex flex-col gap-6 md:flex-row md:items-center">
             {offer?.banner && (
-              <a href={casino.playUrl} target="_blank" rel="sponsored noopener noreferrer" className="shrink-0 md:w-80">
+              <a href={casino.playUrl} target="_blank" rel="sponsored noopener noreferrer" className="mx-auto w-48 shrink-0 sm:w-56">
                 <Image
                   src={offer.banner.src}
                   alt={offer.banner.alt}
