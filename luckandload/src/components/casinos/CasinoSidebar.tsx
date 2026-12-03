@@ -50,9 +50,9 @@ export function CasinoSidebar({ casino }: { casino: Casino }) {
           <p className="mb-3 text-sm font-bold text-white">Casino Details</p>
           <dl className="space-y-2.5 text-sm">
             {details.map(detail => (
-              <div key={detail.label} className="flex items-center justify-between gap-3">
-                <dt className="text-slate-400">{detail.label}</dt>
-                <dd className="shrink-0 text-right font-semibold text-white">{detail.value}</dd>
+              <div key={detail.label} className="flex items-start justify-between gap-3">
+                <dt className="shrink-0 text-slate-400">{detail.label}</dt>
+                <dd className="text-right font-semibold text-white">{detail.value}</dd>
               </div>
             ))}
           </dl>

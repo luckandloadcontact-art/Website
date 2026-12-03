@@ -204,11 +204,14 @@ export const CASINOS: Casino[] = [
     ],
     details: [
       { label: '🔑 Our code', value: 'LUCKANDLOAD100' },
+      { label: '💰 Min deposit', value: '€10' },
       { label: '💳 Payments', value: 'Card and crypto' },
-      { label: '📊 RTP', value: 'Top setting on Pragmatic Play, reduced (~94%) on Hacksaw/Nolimit City' },
+      { label: '📊 RTP range', value: '94–96.5%' },
       { label: '🎲 Wagering requirement', value: '35x the deposit amount' },
       { label: '🎯 Max bet during a bonus', value: '€5 per spin' },
       { label: '⏳ Bonus validity', value: '14 days from activation' },
+      { label: '⚡ Payout time', value: '24–48 hours (crypto often faster)' },
+      { label: '🎮 Games', value: '10,000+' },
     ],
     pros: [
       'Deposits by card or crypto, so you’re not limited to one payment method.',

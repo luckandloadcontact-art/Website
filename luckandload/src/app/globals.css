@@ -6,8 +6,10 @@
 
 @layer base {
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; overflow-x: hidden; }
-  body { overflow-x: hidden; }
+  /* clip, not hidden: hidden promotes overflow-y to auto too, which breaks position: sticky
+     (e.g. the casino review sidebar) for every descendant on the site. */
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { overflow-x: clip; }
   body {
     background-color: #050e1c;
     color: #e2e8f0;
