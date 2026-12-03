@@ -9,7 +9,8 @@ export function CasinoSidebar({ casino }: { casino: Casino }) {
   const { trustScore, bonusType, details, playUrl } = casino
 
   return (
-    <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
+    // top-28 clears the site's sticky navbar (96px tall at the lg breakpoint where this sticks).
+    <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
       {trustScore && (
         <div className="rounded-xl border border-white/10 bg-surface-800 p-5">
           <div className="mb-2 flex items-center justify-between">

@@ -8,6 +8,7 @@ import { GuideCta, GuideDetails, GuideDetailsGroup, GuideH2, GuideList, GuideP, 
 import { CasinoSidebar } from '@/components/casinos/CasinoSidebar'
 import { StickyClaimBar } from '@/components/casinos/StickyClaimBar'
 import { GamblingNotice } from '@/components/ui/GamblingNotice'
+import DiamondReview from '@/content/casinos/diamondcaz'
 import HypeBetReview from '@/content/casinos/hype-bet'
 import { CASINOS, PUBLISHED_CASINOS, activeOffer, formatOfferEnd, getCasino } from '@/lib/casinos'
 import { SITE_URL, formatGuideDate, getAuthor, getGuide, isPublished, seoTitle, type Guide } from '@/lib/guides'
@@ -15,6 +16,7 @@ import { DrawNote } from '@/components/ui/DrawNote'
 
 const BODIES: Record<string, ComponentType<{ playUrl: string }>> = {
   'hype-bet': HypeBetReview,
+  diamondcaz: DiamondReview,
 }
 
 export const dynamicParams = false
@@ -97,7 +99,7 @@ export default function CasinoReviewPage({ params }: { params: { slug: string } 
           ],
         }}
       />
-      <article className={`mx-auto ${casino.trustScore ? 'max-w-5xl' : 'max-w-4xl'}`}>
+      <article className={`mx-auto ${casino.trustScore ? 'max-w-7xl' : 'max-w-4xl'}`}>
         {PUBLISHED_CASINOS.length > 1 && (
           <Link href="/casinos" className="mb-6 inline-flex items-center gap-1.5 text-sm text-slate-500 transition-colors hover:text-slate-300">
             <ArrowLeft size={14} />
@@ -119,7 +121,7 @@ export default function CasinoReviewPage({ params }: { params: { slug: string } 
           </div>
         </header>
 
-        <div className={casino.trustScore ? 'grid gap-8 lg:grid-cols-[1fr_300px]' : ''}>
+        <div className={casino.trustScore ? 'grid gap-8 lg:grid-cols-[1fr_320px]' : ''}>
         <div>
 
         {casino.heroImage && (

@@ -168,10 +168,10 @@ export const CASINOS: Casino[] = [
     name: 'Diamond',
     logo: '/casinos/diamondcaz-icon.png',
     heroImage: {
-      src: '/casinos/diamondcaz-og.jpg',
-      width: 1200,
-      height: 630,
-      alt: 'Diamond casino',
+      src: '/casinos/diamondcaz-hero.png',
+      width: 2349,
+      height: 1150,
+      alt: 'The Diamond lobby: the welcome bonus and Friday bonus banners, game categories, recent big wins and new games',
     },
     trustScore: { source: 'Trustpilot', rating: 4.3, outOf: 5, reviewCount: 31, checked: '2026-12-03' },
     bonusType: {
@@ -212,12 +212,15 @@ export const CASINOS: Casino[] = [
       { label: '⏳ Bonus validity', value: '14 days from activation' },
       { label: '⚡ Payout time', value: '24–48 hours (crypto often faster)' },
       { label: '🎮 Games', value: '10,000+' },
+      { label: '📅 Established', value: '2025' },
+      { label: '💬 Support', value: 'Live chat' },
     ],
     pros: [
       'Deposits by card or crypto, so you’re not limited to one payment method.',
       'Pragmatic Play slots run on the top RTP setting here — Gates of Olympus 1000, for example, pays out at 96.5%.',
       'Responsible gambling tools from GamCare and BetBlocker are built into the site.',
       'A wide range of game providers, including Evolution, Betsoft, Big Time Gaming, Endorphina, BGaming and Evoplay.',
+      'A weekly Friday reload bonus on top of the welcome offer: +50% up to €300 (35x wagering, €20 minimum deposit).',
     ],
     cons: [
       'We’re new to Diamond ourselves and haven’t played here yet, so this is a first look based on their terms, not a full verdict from experience.',
