@@ -53,8 +53,8 @@ export const CASINOS: Casino[] = [
     ],
     welcomeOffer: {
       headline: '100% up to $500 + 100 free spins',
-      extra: { text: '+ 10 tickets for the Rolex draw', condition: 'Deposit at least $20 and claim all the welcome bonuses.' },
-      ends: '2026-12-01',
+      extra: { text: '+ 10 Hype Holiday Cash Draw tickets', condition: 'Make a deposit and claim all the Hype Holiday bonuses.' },
+      ends: '2027-01-02',
       banner: {
         src: '/casinos/hype-welcome-banner.png',
         width: 485,
