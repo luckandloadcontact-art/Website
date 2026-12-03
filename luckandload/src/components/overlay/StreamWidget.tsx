@@ -358,9 +358,9 @@ export function StreamWidget({
   const [active, setActive] = useState(0)
 
   const slides: { node: React.ReactNode; ms: number }[] = [
+    { node: <RoomSlide />, ms: ROOM_SLIDE_MS },
     { node: <LeaderboardSlide entries={entries} periodFrom={periodFrom} />, ms: SLIDE_MS },
     { node: <HypeTimeSlide />, ms: SLIDE_MS },
-    { node: <RoomSlide />, ms: ROOM_SLIDE_MS },
     { node: <JoinSlide />, ms: SLIDE_MS },
     { node: <SocialsSlide />, ms: SLIDE_MS },
   ]

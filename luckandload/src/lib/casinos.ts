@@ -61,7 +61,6 @@ export const CASINOS: Casino[] = [
         height: 1392,
         alt: 'Hype Holiday: $50K in cash drops plus a $25K leaderboard, with a 100% welcome bonus, 100 free spins and 10 cash draw tickets for new players',
       },
-      streamBanner: '/casinos/hype-holiday-hero.webp',
     },
     ourPerks: [
       {
