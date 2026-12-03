@@ -43,6 +43,7 @@ export type Casino = {
   heroImage?: { src: string; width: number; height: number; alt: string }
   // An independent, checkable rating to show instead of inventing our own "trust score".
   trustScore?: { source: string; rating: number; outOf: number; reviewCount: number; checked: string }
+  bonusType?: { label: string; text: string }
 }
 
 export type CasinoPerk = { title: string; text: string }
@@ -173,6 +174,10 @@ export const CASINOS: Casino[] = [
       alt: 'Diamond casino',
     },
     trustScore: { source: 'Trustpilot', rating: 4.3, outOf: 5, reviewCount: 31, checked: '2026-12-03' },
+    bonusType: {
+      label: 'Deposit Match Bonus',
+      text: 'Must be wagered 35x before it moves to your withdrawable balance -- not cashable right away.',
+    },
     playUrl: 'https://diamondcaz.com/?modal=register&ref=LUCKANDLOAD100',
     code: 'LUCKANDLOAD100',
     tags: ['New partner'],

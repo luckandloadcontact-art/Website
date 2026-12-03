@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, Check, Info } from 'lucide-react'
 import { GuideCta, GuideDetails, GuideDetailsGroup, GuideH2, GuideList, GuideP, JsonLd } from '@/components/guides/GuideContent'
+import { CasinoSidebar } from '@/components/casinos/CasinoSidebar'
 import { StickyClaimBar } from '@/components/casinos/StickyClaimBar'
 import { GamblingNotice } from '@/components/ui/GamblingNotice'
 import HypeBetReview from '@/content/casinos/hype-bet'
@@ -96,20 +97,7 @@ export default function CasinoReviewPage({ params }: { params: { slug: string } 
           ],
         }}
       />
-      <article className="mx-auto max-w-4xl">
-        {casino.heroImage && (
-          <div className="mb-6 overflow-hidden rounded-2xl border border-white/10">
-            <Image
-              src={casino.heroImage.src}
-              alt={casino.heroImage.alt}
-              width={casino.heroImage.width}
-              height={casino.heroImage.height}
-              className="w-full object-cover"
-              priority
-            />
-          </div>
-        )}
-
+      <article className={`mx-auto ${casino.trustScore ? 'max-w-5xl' : 'max-w-4xl'}`}>
         {PUBLISHED_CASINOS.length > 1 && (
           <Link href="/casinos" className="mb-6 inline-flex items-center gap-1.5 text-sm text-slate-500 transition-colors hover:text-slate-300">
             <ArrowLeft size={14} />
@@ -128,14 +116,24 @@ export default function CasinoReviewPage({ params }: { params: { slug: string } 
               </Link>{' '}
               · Updated {formatGuideDate(casino.updated)}
             </p>
-            {casino.trustScore && (
-              <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gold-400/10 px-3 py-1 text-sm font-bold text-gold-400">
-                ★ {casino.trustScore.rating}/{casino.trustScore.outOf} on {casino.trustScore.source}
-                <span className="font-normal text-slate-400">({casino.trustScore.reviewCount} reviews)</span>
-              </p>
-            )}
           </div>
         </header>
+
+        <div className={casino.trustScore ? 'grid gap-8 lg:grid-cols-[1fr_300px]' : ''}>
+        <div>
+
+        {casino.heroImage && (
+          <div className="mb-6 overflow-hidden rounded-2xl border border-white/10">
+            <Image
+              src={casino.heroImage.src}
+              alt={casino.heroImage.alt}
+              width={casino.heroImage.width}
+              height={casino.heroImage.height}
+              className="w-full object-cover"
+              priority
+            />
+          </div>
+        )}
 
         <aside id="offer-box" className="mb-10 rounded-2xl border border-hype/40 bg-hype/5 p-5 sm:p-6">
           <div className="flex flex-col gap-6 md:flex-row md:items-center">
@@ -249,12 +247,14 @@ export default function CasinoReviewPage({ params }: { params: { slug: string } 
                       </td>
                     </tr>
                   )}
-                  {casino.details.map(detail => (
-                    <tr key={detail.label}>
-                      <th scope="row" className="w-44 py-3 pr-4 font-normal text-slate-400">{detail.label}</th>
-                      <td className="py-3">{detail.value}</td>
-                    </tr>
-                  ))}
+                  {/* Shown in the sidebar instead when this casino has one, so it isn't repeated twice. */}
+                  {!casino.trustScore &&
+                    casino.details.map(detail => (
+                      <tr key={detail.label}>
+                        <th scope="row" className="w-44 py-3 pr-4 font-normal text-slate-400">{detail.label}</th>
+                        <td className="py-3">{detail.value}</td>
+                      </tr>
+                    ))}
                 </tbody>
               </table>
             </GuideDetails>
@@ -298,6 +298,10 @@ export default function CasinoReviewPage({ params }: { params: { slug: string } 
             </Link>
             .
           </GuideP>
+        </div>
+
+        </div>
+        {casino.trustScore && <CasinoSidebar casino={casino} />}
         </div>
 
         <footer className="mt-12 flex max-w-3xl items-start gap-4 border-t border-white/10 pt-6">
