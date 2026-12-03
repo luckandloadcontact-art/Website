@@ -169,7 +169,7 @@ export const CASINOS: Casino[] = [
     logo: '/casinos/diamondcaz-icon.png',
     heroImage: {
       src: '/casinos/diamondcaz-hero.png',
-      width: 2349,
+      width: 1770,
       height: 1150,
       alt: 'The Diamond lobby: the welcome bonus and Friday bonus banners, game categories, recent big wins and new games',
     },
