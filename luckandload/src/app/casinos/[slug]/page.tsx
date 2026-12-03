@@ -97,6 +97,19 @@ export default function CasinoReviewPage({ params }: { params: { slug: string } 
         }}
       />
       <article className="mx-auto max-w-4xl">
+        {casino.heroImage && (
+          <div className="mb-6 overflow-hidden rounded-2xl border border-white/10">
+            <Image
+              src={casino.heroImage.src}
+              alt={casino.heroImage.alt}
+              width={casino.heroImage.width}
+              height={casino.heroImage.height}
+              className="w-full object-cover"
+              priority
+            />
+          </div>
+        )}
+
         {PUBLISHED_CASINOS.length > 1 && (
           <Link href="/casinos" className="mb-6 inline-flex items-center gap-1.5 text-sm text-slate-500 transition-colors hover:text-slate-300">
             <ArrowLeft size={14} />
@@ -115,6 +128,12 @@ export default function CasinoReviewPage({ params }: { params: { slug: string } 
               </Link>{' '}
               · Updated {formatGuideDate(casino.updated)}
             </p>
+            {casino.trustScore && (
+              <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gold-400/10 px-3 py-1 text-sm font-bold text-gold-400">
+                ★ {casino.trustScore.rating}/{casino.trustScore.outOf} on {casino.trustScore.source}
+                <span className="font-normal text-slate-400">({casino.trustScore.reviewCount} reviews)</span>
+              </p>
+            )}
           </div>
         </header>
 

@@ -38,6 +38,11 @@ export type Casino = {
   // review), but is noindex and left out of the public list, the "All casinos" link and the
   // sitemap. Flip to true (or remove) once it's ready to go live.
   published?: boolean
+  // Big banner at the top of the review page, pulled from the casino's own branding. Optional so
+  // existing pages are unaffected until they get one too.
+  heroImage?: { src: string; width: number; height: number; alt: string }
+  // An independent, checkable rating to show instead of inventing our own "trust score".
+  trustScore?: { source: string; rating: number; outOf: number; reviewCount: number; checked: string }
 }
 
 export type CasinoPerk = { title: string; text: string }
@@ -161,6 +166,13 @@ export const CASINOS: Casino[] = [
     slug: 'diamondcaz',
     name: 'Diamond',
     logo: '/casinos/diamondcaz-icon.png',
+    heroImage: {
+      src: '/casinos/diamondcaz-og.jpg',
+      width: 1200,
+      height: 630,
+      alt: 'Diamond casino',
+    },
+    trustScore: { source: 'Trustpilot', rating: 4.3, outOf: 5, reviewCount: 31, checked: '2026-12-03' },
     playUrl: 'https://diamondcaz.com/?modal=register&ref=LUCKANDLOAD100',
     code: 'LUCKANDLOAD100',
     tags: ['New partner'],
@@ -186,20 +198,22 @@ export const CASINOS: Casino[] = [
       },
     ],
     details: [
-      { label: 'Our code', value: 'LUCKANDLOAD100' },
-      { label: 'Payments', value: 'Card and crypto' },
-      { label: 'Wagering requirement', value: '35x the deposit amount' },
-      { label: 'Max bet during a bonus', value: '€5 per spin' },
-      { label: 'Bonus validity', value: '14 days from activation' },
+      { label: '🔑 Our code', value: 'LUCKANDLOAD100' },
+      { label: '💳 Payments', value: 'Card and crypto' },
+      { label: '📊 RTP', value: 'Top setting on Pragmatic Play, reduced (~94%) on Hacksaw/Nolimit City' },
+      { label: '🎲 Wagering requirement', value: '35x the deposit amount' },
+      { label: '🎯 Max bet during a bonus', value: '€5 per spin' },
+      { label: '⏳ Bonus validity', value: '14 days from activation' },
     ],
     pros: [
       'Deposits by card or crypto, so you’re not limited to one payment method.',
-      'Rated 4.3 out of 5 on Trustpilot from 31 reviews, with 84% five-star (checked December 2026).',
+      'Pragmatic Play slots run on the top RTP setting here — Gates of Olympus 1000, for example, pays out at 96.5%.',
       'Responsible gambling tools from GamCare and BetBlocker are built into the site.',
       'A wide range of game providers, including Evolution, Betsoft, Big Time Gaming, Endorphina, BGaming and Evoplay.',
     ],
     cons: [
       'We’re new to Diamond ourselves and haven’t played here yet, so this is a first look based on their terms, not a full verdict from experience.',
+      'Hacksaw Gaming and Nolimit City slots run on a reduced RTP setting here, not their top one — Mental 2 pays out 94.04% instead of its 96.06% top setting, and Xmas Drop 94.29% instead of 96.22%.',
       'The wagering requirement is 35x the deposit amount, so a €100 bonus needs €3,500 in total bets to clear.',
       'No withdrawals are possible while a bonus is active, deposits included, unless you cancel the bonus first.',
     ],
@@ -238,6 +252,11 @@ export const CASINOS: Casino[] = [
         question: 'What about free spins winnings?',
         answer:
           'Free spin winnings are credited as a bonus with the same 35x wagering requirement and 14-day validity, and what you can withdraw from them is capped at €100. No-deposit free spins need a deposit of at least €10 before you can withdraw anything won from them.',
+      },
+      {
+        question: 'Does Diamond run the highest RTP settings?',
+        answer:
+          'It depends on the studio. Pragmatic Play games run on the top setting — Gates of Olympus 1000 pays out at 96.5%. Hacksaw Gaming and Nolimit City games run on a reduced setting instead: Mental 2 at 94.04% (top setting 96.06%) and Xmas Drop at 94.29% (top setting 96.22%). Checked by our own team, December 2026.',
       },
     ],
     shareImage: '/casinos/diamondcaz-og.jpg',
