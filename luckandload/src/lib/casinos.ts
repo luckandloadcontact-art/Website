@@ -160,10 +160,11 @@ export const CASINOS: Casino[] = [
     // New partner (confirmed 2026-12-03). NOT public yet: `published: false` keeps it out of the
     // casino list, the "All casinos" link and the sitemap, but the page still builds so it can be
     // reviewed directly at /casinos/diamondcaz. Flip `published` to true (or delete the line) once
-    // we've confirmed the operator/licence and payment details and are ready to go live.
-    // Still need before publishing: operator name, licence/jurisdiction, payment methods, our own
-    // perks beyond the bonus code. The "Gift Rush" welcome banner graphic is loaded dynamically on
-    // their site, so it couldn't be grabbed automatically -- send the file if we want it on the page.
+    // we're ready to go live.
+    // Operator (Aunexia Technology Limited, Costa Rica) and established year (2024) confirmed
+    // directly by Diamond's affiliate manager by email, 2026-12-03. Still don't have: a gambling
+    // licence/jurisdiction (Costa Rica doesn't licence online gambling specifically, and none was
+    // given), or a max cashout figure.
     slug: 'diamondcaz',
     name: 'Diamond',
     logo: '/casinos/diamondcaz-icon.png',
@@ -188,6 +189,10 @@ export const CASINOS: Casino[] = [
     ],
     welcomeOffer: {
       headline: '100% up to €1,000 + 40 free spins',
+      extra: {
+        text: '+ matched bonuses on your 2nd and 3rd deposits',
+        condition: 'Welcome package: 100% on deposit 1, 50% on deposit 2, 25% on deposit 3, plus free spins.',
+      },
       ends: null,
       banner: {
         src: '/casinos/diamondcaz-welcome-banner.png',
@@ -212,19 +217,21 @@ export const CASINOS: Casino[] = [
       { label: '⏳ Bonus validity', value: '14 days from activation' },
       { label: '⚡ Payout time', value: '24–48 hours (crypto often faster)' },
       { label: '🎮 Games', value: '10,000+' },
-      { label: '📅 Established', value: '2025' },
+      { label: '📅 Established', value: '2024' },
       { label: '💬 Support', value: 'Live chat' },
+      { label: '🏢 Operator', value: 'Aunexia Technology Limited (Costa Rica)' },
     ],
     pros: [
       'Deposits by card or crypto, so you’re not limited to one payment method.',
       'Pragmatic Play slots run on the top RTP setting here — Gates of Olympus 1000, for example, pays out at 96.5%.',
       'Responsible gambling tools from GamCare and BetBlocker are built into the site.',
       'A wide range of game providers, including Evolution, Betsoft, Big Time Gaming, Endorphina, BGaming and Evoplay.',
-      'A weekly Friday reload bonus on top of the welcome offer: +50% up to €300 (35x wagering, €20 minimum deposit).',
+      'Several reload bonuses beyond the welcome package: 50% up to €100 on Tuesdays, 50% up to €300 on Fridays, plus a weekly bonus based on your activity.',
+      'A VIP programme with a dedicated host, plus regular Wager Races and seasonal events — including an Advent calendar running all December.',
     ],
     cons: [
       'We’re new to Diamond ourselves and haven’t played here yet, so this is a first look based on their terms, not a full verdict from experience.',
-      'Hacksaw Gaming and Nolimit City slots run on a reduced RTP setting here, not their top one — Mental 2 pays out 94.04% instead of its 96.06% top setting, and Xmas Drop 94.29% instead of 96.22%.',
+      'Hacksaw Gaming and Nolimit City slots run on their second-highest RTP setting here, not the very top one — Mental 2 pays out 94.04% (top setting 96.06%), and Xmas Drop 94.29% (top setting 96.22%).',
       'The wagering requirement is 35x the deposit amount, so a €100 bonus needs €3,500 in total bets to clear.',
       'No withdrawals are possible while a bonus is active, deposits included, unless you cancel the bonus first.',
     ],
@@ -267,7 +274,17 @@ export const CASINOS: Casino[] = [
       {
         question: 'Does Diamond run the highest RTP settings?',
         answer:
-          'It depends on the studio. Pragmatic Play games run on the top setting — Gates of Olympus 1000 pays out at 96.5%. Hacksaw Gaming and Nolimit City games run on a reduced setting instead: Mental 2 at 94.04% (top setting 96.06%) and Xmas Drop at 94.29% (top setting 96.22%). Checked by our own team, December 2026.',
+          'It depends on the studio. Pragmatic Play games run on the top setting — Gates of Olympus 1000 pays out at 96.5%. Hacksaw Gaming and Nolimit City games run on their second-highest setting instead: Mental 2 at 94.04% (top setting 96.06%) and Xmas Drop at 94.29% (top setting 96.22%). Checked by our own team, December 2026.',
+      },
+      {
+        question: 'Who operates Diamond?',
+        answer:
+          'Diamond (diamondcaz.com) has been running since 2024 and is operated by Aunexia Technology Limited, based in Costa Rica.',
+      },
+      {
+        question: 'Are there bonuses besides the welcome offer?',
+        answer:
+          'Yes. The welcome package itself runs across your first three deposits: 100% on the first, 50% on the second and 25% on the third, plus free spins. On top of that there’s a 50% up to €100 bonus every Tuesday, 50% up to €300 every Friday, a weekly bonus based on your activity, a VIP programme with a dedicated host, and regular Wager Races and seasonal events, including an Advent calendar running all December.',
       },
     ],
     shareImage: '/casinos/diamondcaz-og.jpg',
