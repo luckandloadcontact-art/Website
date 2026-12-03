@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { ArrowRight, ArrowUp, BookOpen, MessageSquare, Send, Users, Zap } from 'lucide-react'
+import { ArrowRight, ArrowUp, BookOpen, MessageSquare, Send, Trophy, Users, Zap } from 'lucide-react'
 import type { LeaderboardEntry } from '@/lib/affilka'
 import { hypeTimeEnd } from '@/lib/stream'
 import { cn, formatXP } from '@/lib/utils'
@@ -16,7 +16,11 @@ const SLIDE_MS = 8_000
 const ROOM_SLIDE_MS = 11_000 // The room explainer has more text to read
 const REFRESH_MS = 5 * 60_000 // New leaderboard numbers every 5 minutes
 
-const RANK_COLORS = ['bg-yellow-400 text-black', 'bg-slate-300 text-black', 'bg-amber-600 text-black']
+const RANK_TONES = [
+  { badge: 'bg-yellow-400 text-black shadow-[0_0_10px_rgba(250,204,21,0.5)]', row: 'bg-yellow-400/[0.07]' },
+  { badge: 'bg-slate-300 text-black', row: 'bg-slate-300/[0.05]' },
+  { badge: 'bg-amber-600 text-black', row: 'bg-amber-600/[0.07]' },
+]
 
 function useCountdown(end: Date) {
   const [now, setNow] = useState(() => Date.now())
@@ -43,28 +47,42 @@ function LeaderboardSlide({ entries, periodFrom }: { entries: LeaderboardEntry[]
   return (
     <div className="flex h-full flex-col">
       <div className="mb-3 flex items-center justify-between">
-        <Label className="bg-brand-500/20 text-brand-300">{month} leaderboard</Label>
-        <span className="text-[15px] font-black text-hype">$1,000 prizes</span>
+        <Label className="flex items-center gap-1.5 bg-gradient-to-r from-[#f1e2a4]/25 to-[#d4b33a]/10 text-[#f6e8ae]">
+          <Trophy size={13} strokeWidth={2.5} />
+          {month} leaderboard
+        </Label>
+        <span className="rounded-full bg-hype/15 px-2.5 py-1 text-[14px] font-black text-hype">$1,000 prizes</span>
       </div>
       {entries.length > 0 ? (
         <ol className="flex flex-1 flex-col justify-between">
-          {entries.map(entry => (
-            <li key={entry.rank} className="flex items-center gap-3 rounded-lg bg-white/[0.04] px-3 py-1.5">
-              <span
-                className={cn(
-                  'flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[14px] font-black',
-                  RANK_COLORS[entry.rank - 1] ?? 'bg-white/10 text-white'
-                )}
+          {entries.map(entry => {
+            const tone = RANK_TONES[entry.rank - 1]
+            return (
+              <li
+                key={entry.rank}
+                className={cn('flex items-center gap-3 rounded-lg px-3 py-1.5', tone?.row ?? 'bg-white/[0.04]')}
               >
-                {entry.rank}
-              </span>
-              <span className="min-w-0 flex-1 truncate text-[17px] font-bold text-white">{entry.username}</span>
-              <span className="text-[14px] tabular-nums text-slate-400">{formatXP(entry.xpPoints)} XP</span>
-              <span className="w-14 text-right text-[17px] font-black tabular-nums text-hype">
-                {entry.prize ? `$${entry.prize}` : ''}
-              </span>
-            </li>
-          ))}
+                <span
+                  className={cn(
+                    'flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[14px] font-black',
+                    tone?.badge ?? 'bg-white/10 text-white'
+                  )}
+                >
+                  {entry.rank}
+                </span>
+                <span className="min-w-0 flex-1 truncate text-[17px] font-bold text-white">{entry.username}</span>
+                <span className="text-[14px] tabular-nums text-slate-400">{formatXP(entry.xpPoints)} XP</span>
+                <span
+                  className={cn(
+                    'w-14 text-right text-[17px] font-black tabular-nums',
+                    entry.prize ? 'text-hype' : 'text-slate-600'
+                  )}
+                >
+                  {entry.prize ? `$${entry.prize}` : '–'}
+                </span>
+              </li>
+            )
+          })}
         </ol>
       ) : (
         <p className="flex flex-1 items-center text-[20px] font-bold text-white">
@@ -81,14 +99,22 @@ function LeaderboardSlide({ entries, periodFrom }: { entries: LeaderboardEntry[]
 function HypeTimeSlide() {
   const left = useCountdown(hypeTimeEnd())
   return (
-    <div className="flex h-full items-center gap-2">
-      <div className="flex-1">
+    <div className="flex h-full items-center gap-3">
+      {/* Fixed width + object-top crop: shows the headline and gift box, crops the fine print at
+          the bottom (already covered by our own bullets below), so the image can run bigger. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/casinos/hype-holiday-welcome-banner.png"
+        alt=""
+        className="h-[260px] w-[190px] shrink-0 rounded-2xl object-cover object-top"
+      />
+      <div className="min-w-0 flex-1">
         <Label className="bg-yellow-400/20 text-yellow-300">🎁 Hype Holiday</Label>
-        <p className="mt-3 text-[34px] font-black leading-none text-white">
+        <p className="mt-3 text-[32px] font-black leading-none text-white">
           WIN <span className="text-yellow-400">$50,000 CASH</span>
         </p>
-        <p className="mt-1 text-[26px] font-black leading-tight text-white">+ $25,000 LEADERBOARD</p>
-        <ul className="mt-3 space-y-1 text-[16px] font-semibold text-slate-200">
+        <p className="mt-1 text-[22px] font-black leading-tight text-white">+ $25,000 LEADERBOARD</p>
+        <ul className="mt-3 space-y-1 text-[15px] font-semibold text-slate-200">
           <li>🎟️ 1,000 XP = 1 ticket</li>
           <li>⚡ 2x XP in multiplayer rooms</li>
         </ul>
@@ -99,12 +125,6 @@ function HypeTimeSlide() {
           </span>
         </p>
       </div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/casinos/hype-holiday-welcome-banner.png"
-        alt=""
-        className="h-[250px] w-auto shrink-0 rounded-2xl object-cover"
-      />
     </div>
   )
 }
