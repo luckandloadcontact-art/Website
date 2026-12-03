@@ -195,7 +195,7 @@ export const CASINOS: Casino[] = [
     pros: [
       'Deposits by card or crypto, so you’re not limited to one payment method.',
       'Rated 4.3 out of 5 on Trustpilot from 31 reviews, with 84% five-star (checked December 2026).',
-      'Weekly and monthly bonuses are based on your real net losses (deposits minus withdrawals minus balance), not just how much you deposit.',
+      'Responsible gambling tools from GamCare and BetBlocker are built into the site.',
       'A wide range of game providers, including Evolution, Betsoft, Big Time Gaming, Endorphina, BGaming and Evoplay.',
     ],
     cons: [
