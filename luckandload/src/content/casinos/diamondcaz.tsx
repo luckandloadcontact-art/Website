@@ -10,9 +10,9 @@ export default function DiamondReview({ playUrl }: { playUrl: string }) {
     <>
       <GuideP>
         Diamond is a new partner for us. It&apos;s been running since 2024, operated by Aunexia Technology
-        Limited out of Costa Rica. We haven&apos;t streamed here ourselves yet, so consider this a first look
-        based on what Diamond and its affiliate team told us, not a verdict built on months of play like our
-        other reviews.
+        Limited out of Costa Rica. We haven&apos;t played here ourselves yet, so consider this a first look
+        based on what Diamond and its affiliate team told us, not a verdict built on months of experience
+        like our other reviews.
       </GuideP>
 
       <GuideH2>Overview</GuideH2>
@@ -98,7 +98,7 @@ export default function DiamondReview({ playUrl }: { playUrl: string }) {
         studios, a respectable Trustpilot score, Pragmatic Play games running at their best RTP, and a deeper
         promotions calendar than just a welcome bonus. The Hacksaw Gaming and Nolimit City RTP settings are the
         one thing worth knowing about going in. We&apos;ll update this review properly once we&apos;ve actually
-        played and streamed here.
+        played here ourselves.
       </GuideP>
     </>
   )

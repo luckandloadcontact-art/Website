@@ -198,13 +198,17 @@ export default function CasinoReviewPage({ params }: { params: { slug: string } 
               </li>
             ))}
           </GuideList>
-          <GuideP>
-            See who&apos;s leading this month on our{' '}
-            <Link href="/leaderboard" className="text-brand-400 hover:text-brand-300 underline underline-offset-2">
-              leaderboard
-            </Link>
-            .
-          </GuideP>
+          {/* The leaderboard only tracks play under the Hype.bet code -- don't point other casinos'
+              players at it. */}
+          {casino.slug === 'hype-bet' && (
+            <GuideP>
+              See who&apos;s leading this month on our{' '}
+              <Link href="/leaderboard" className="text-brand-400 hover:text-brand-300 underline underline-offset-2">
+                leaderboard
+              </Link>
+              .
+            </GuideP>
+          )}
         </div>
 
         <GuideH2>Pros and cons</GuideH2>
