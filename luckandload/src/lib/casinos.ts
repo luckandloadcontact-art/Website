@@ -56,10 +56,10 @@ export const CASINOS: Casino[] = [
       extra: { text: '+ 10 Hype Holiday Cash Draw tickets', condition: 'Make a deposit and claim all the Hype Holiday bonuses.' },
       ends: '2027-01-02',
       banner: {
-        src: '/casinos/hype-welcome-banner.png',
-        width: 485,
-        height: 240,
-        alt: 'Hype.bet welcome offer: 100% bonus and 100 free spins on your first deposit',
+        src: '/casinos/hype-holiday-welcome-banner.png',
+        width: 820,
+        height: 1392,
+        alt: 'Hype Holiday: $50K in cash drops plus a $25K leaderboard, with a 100% welcome bonus, 100 free spins and 10 cash draw tickets for new players',
       },
     },
     ourPerks: [
@@ -144,7 +144,7 @@ export const CASINOS: Casino[] = [
     reviewTitle: 'Hype.bet Bonus Code and Welcome Offer 2026',
     authorSlug: 'kristian',
     guideSlugs: ['hype-bet-review', 'is-hype-bet-legit', 'does-rtp-matter', 'what-is-a-bonus-hunt'],
-    updated: '2026-11-24',
+    updated: '2026-12-03',
   },
 ]
 

@@ -35,9 +35,16 @@ const NOLIMIT_ROWS = [
 
 // Sugar Rush 1000: sources disagree (Pragmatic's own page says 96.00%, most reviews 96.53%, SlotCatalog
 // 97.5%), so the table is labelled "Standard RTP" and shows the 96.53% Hype.bet runs.
+// Gates of Olympus, Sweet Bonanza and Sweet Bonanza 1000: top RTP read directly off Hype.bet
+// (checked December 2026). Gates of Olympus' lower settings are corroborated across multiple
+// sources; Sweet Bonanza and Sweet Bonanza 1000's lower settings vary by source, so they're left
+// general rather than stated as exact figures.
 const PRAGMATIC_ROWS = [
   { game: 'Zeus vs Hades – Gods of War', top: '96.07%', lower: '95.05%, 94.05%' },
   { game: 'Sugar Rush 1000', top: '96.53%', lower: '95.50%' },
+  { game: 'Gates of Olympus', top: '96.50%', lower: '95.51%, 94.50%' },
+  { game: 'Sweet Bonanza', top: '96.49%', lower: 'Lower settings exist' },
+  { game: 'Sweet Bonanza 1000', top: '96.53%', lower: 'Lower settings exist' },
 ]
 
 // Short answers to what people search about RTP. Also sent to Google as FAQPage data.
@@ -176,7 +183,8 @@ export default function DoesRtpMatter() {
       <GuideH3>Pragmatic Play RTP versions</GuideH3>
       <GuideP>
         Pragmatic slots usually come in a few versions about one percentage point apart. On Hype.bet, Zeus vs Hades runs
-        at 96.07% and Sugar Rush 1000 at 96.53%.
+        at 96.07%, Sugar Rush 1000 at 96.53%, Gates of Olympus at 96.50%, Sweet Bonanza at 96.49% and Sweet Bonanza
+        1000 at 96.53%.
       </GuideP>
       <RtpVersionTable rows={PRAGMATIC_ROWS} topLabel="Standard RTP" />
 
