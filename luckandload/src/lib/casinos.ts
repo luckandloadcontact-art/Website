@@ -166,8 +166,8 @@ export const CASINOS: Casino[] = [
     tags: ['New partner'],
     highlights: [
       'Up to €1,000 welcome bonus + 40 free spins on your first deposit',
-      'Weekly and monthly bonuses based on your real losses, not just deposits',
-      'Games from providers including Evolution, Betsoft, Big Time Gaming and Endorphina',
+      'Deposit by card or crypto',
+      'Rated 4.3 out of 5 on Trustpilot (31 reviews)',
     ],
     welcomeOffer: {
       headline: '100% up to €1,000 + 40 free spins',
@@ -187,19 +187,21 @@ export const CASINOS: Casino[] = [
     ],
     details: [
       { label: 'Our code', value: 'LUCKANDLOAD100' },
+      { label: 'Payments', value: 'Card and crypto' },
       { label: 'Wagering requirement', value: '35x the deposit amount' },
       { label: 'Max bet during a bonus', value: '€5 per spin' },
       { label: 'Bonus validity', value: '14 days from activation' },
     ],
     pros: [
-      'The welcome bonus unlocks the normal way: wager it and it moves to your withdrawable balance, with no separate unlock stages.',
+      'Deposits by card or crypto, so you’re not limited to one payment method.',
+      'Rated 4.3 out of 5 on Trustpilot from 31 reviews, with 84% five-star (checked December 2026).',
       'Weekly and monthly bonuses are based on your real net losses (deposits minus withdrawals minus balance), not just how much you deposit.',
       'A wide range of game providers, including Evolution, Betsoft, Big Time Gaming, Endorphina, BGaming and Evoplay.',
     ],
     cons: [
-      'The 35x wagering requirement is higher than Hype.bet’s welcome bonus.',
+      'We’re new to Diamond ourselves and haven’t played here yet, so this is a first look based on their terms, not a full verdict from experience.',
+      'The wagering requirement is 35x the deposit amount, so a €100 bonus needs €3,500 in total bets to clear.',
       'No withdrawals are possible while a bonus is active, deposits included, unless you cancel the bonus first.',
-      'We’re a new partner here, so we don’t have a long track record with them yet.',
     ],
     faq: [
       {
