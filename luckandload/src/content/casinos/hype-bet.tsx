@@ -103,12 +103,12 @@ export default function HypeBetReview({ playUrl }: { playUrl: string }) {
       </GuideDetails>
       </GuideDetailsGroup>
 
-      <GuideH2>Hype Time: a Rolex and $25,000 every month</GuideH2>
+      <GuideH2>Hype Time: $25,000 every month, plus Hype Holiday this December</GuideH2>
       <div className="mb-5 flex flex-col gap-6 sm:flex-row sm:items-start">
         <a href={playUrl} target="_blank" rel="sponsored noopener noreferrer" className="shrink-0">
           <Image
-            src="/casinos/hype-rolex-draw.png"
-            alt="Hype Time: win a Rolex and $25,000 in cash. New users get a 100% RakeBoost, 100 free spins and 10 Rolex draw tickets."
+            src="/casinos/hype-holiday-welcome-banner.png"
+            alt="Hype Holiday: win up to $50,000 in cash drops plus a $25,000 leaderboard. New users get a 100% RakeBoost, 100 free spins and 10 Cash Draw tickets."
             width={820}
             height={1392}
             className="w-full max-w-[13rem] rounded-2xl"
@@ -120,9 +120,10 @@ export default function HypeBetReview({ playUrl }: { playUrl: string }) {
           </GuideP>
           <GuideList>
             <li>
-              <strong className="text-white">The Rolex draw.</strong> Every 1,000 XP you earn gives you a ticket, and
-              every ticket is an entry. It&apos;s pure luck, so anyone can win. The more tickets players collect during
-              the month, the more valuable the Rolex gets, across three prize tiers.
+              <strong className="text-white">The ticket draw.</strong> Every 1,000 XP you earn gives you a ticket, and
+              every ticket is an entry. It&apos;s pure luck, so anyone can win. The main prize changes every month — this
+              December it&apos;s the Hype Holiday Cash Drop, $50,000 given away across five live drops on Dec 7, 14, 21,
+              28 and Jan 2.
             </li>
             <li>
               <strong className="text-white">$25,000 in cash.</strong> The top 10 players at the end of the month share a
@@ -130,7 +131,7 @@ export default function HypeBetReview({ playUrl }: { playUrl: string }) {
             </li>
           </GuideList>
           <GuideP>
-            New players also get 10 draw tickets when they deposit at least $20 and claim all the welcome bonuses.
+            New players also get 10 Cash Draw tickets when they deposit and claim all the welcome bonuses.
           </GuideP>
         </div>
       </div>

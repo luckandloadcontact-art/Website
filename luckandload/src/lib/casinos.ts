@@ -48,7 +48,7 @@ export const CASINOS: Casino[] = [
     logo: '/casinos/hype-bet.png',
     playUrl: 'https://hype.bet/LuckAndLoad',
     code: 'LuckAndLoad',
-    tags: ['Multiplayer rooms', 'Highest RTP', 'Monthly Rolex draw'],
+    tags: ['Multiplayer rooms', 'Highest RTP', 'Monthly cash draw'],
     highlights: [
       'Play in shared multiplayer rooms with us and other viewers, live on stream',
       'Slots run on the highest RTP settings available',
@@ -96,7 +96,7 @@ export const CASINOS: Casino[] = [
       'Multiplayer rooms. You can play in a shared room with friends or a streamer in real time, and Hype.bet calls itself the world’s only multiplayer online casino.',
       'Slots run on the highest RTP settings available, so you get the best possible odds on the games.',
       'A welcome bonus that unlocks as you play. Every part you unlock can be withdrawn straight away, with no wagering on it.',
-      'Hype Time every month: a Rolex draw where every 1,000 XP is a ticket, and a guaranteed $25,000 for the top 10.',
+      'Hype Time every month: every 1,000 XP is a ticket, and a guaranteed $25,000 for the top 10. The main prize changes monthly — in December it’s the Hype Holiday Cash Drop.',
       'A loyalty program where points can be swapped for bonuses, weekly rakeback and free withdrawals.',
       'We’ve played at Hype.bet for more than a year, and neither we nor our players have run into any significant problems.',
     ],
@@ -117,9 +117,9 @@ export const CASINOS: Casino[] = [
           'Your first deposit is matched 100%, up to $500, but the bonus isn’t paid out all at once. It unlocks in four equal parts as you earn XP. Every $1 you bet on slots or sports earns 1 XP, and the total XP you need is 50 times your bonus. Each part can be withdrawn as soon as it unlocks.',
       },
       {
-        question: 'How does the Hype.bet Rolex draw work?',
+        question: 'How does Hype Time work?',
         answer:
-          'Hype Time runs every month and ends on the last day of the month at 23:59 EST. Every 1,000 XP you earn gives you a ticket for the Rolex draw, and the top 10 players at the end of the month share a guaranteed $25,000. Slots played in a multiplayer room earn double XP during the campaign, so you collect tickets twice as fast.',
+          'Hype Time runs every month and ends on the last day of the month at 23:59 EST. Every 1,000 XP you earn gives you a ticket, and the top 10 players at the end of the month share a guaranteed $25,000. The main prize changes month to month — in December it’s the Hype Holiday Cash Drop, $50,000 given away across five live drops on Dec 7, 14, 21, 28 and Jan 2. Slots played in a multiplayer room earn double XP during the campaign, so you collect tickets twice as fast.',
       },
       {
         question: 'How do Hype.bet multiplayer rooms work?',
@@ -144,7 +144,7 @@ export const CASINOS: Casino[] = [
     ],
     shareImage: '/og/hype-bet.jpg',
     description:
-      'The Hype.bet bonus code LuckAndLoad explained: 100% RakeBoost up to $500, 100 free spins, the monthly Rolex draw, double XP in rooms and the bonus terms.',
+      'The Hype.bet bonus code LuckAndLoad explained: 100% RakeBoost up to $500, 100 free spins, the monthly Hype Time prize draw, double XP in rooms and the bonus terms.',
     reviewTitle: 'Hype.bet Bonus Code and Welcome Offer 2026',
     authorSlug: 'kristian',
     guideSlugs: ['hype-bet-review', 'is-hype-bet-legit', 'does-rtp-matter', 'what-is-a-bonus-hunt'],

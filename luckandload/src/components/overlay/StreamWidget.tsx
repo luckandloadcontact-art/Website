@@ -75,29 +75,29 @@ function LeaderboardSlide({ entries, periodFrom }: { entries: LeaderboardEntry[]
   )
 }
 
-function RolexSlide() {
+// December only: Hype Time's prize is the Hype Holiday Cash Drop instead of the usual Rolex.
+// Swap this back to the Rolex version (see git history) once Hype Holiday ends, unless Hype
+// confirms the cash-drop format is staying.
+function HypeTimeSlide() {
   const left = useCountdown(hypeTimeEnd())
   return (
-    <div className="flex h-full items-center gap-2">
-      <div className="flex-1">
-        <Label className="bg-yellow-400/20 text-yellow-300">Hype Time</Label>
-        <p className="mt-3 text-[34px] font-black leading-none text-white">
-          WIN A <span className="text-yellow-400">ROLEX</span>
-        </p>
-        <p className="mt-1 text-[26px] font-black leading-tight text-white">+ $25,000 CASH</p>
-        <ul className="mt-3 space-y-1 text-[16px] font-semibold text-slate-200">
-          <li>🎟️ 1,000 XP = 1 ticket</li>
-          <li>⚡ 2x XP in multiplayer rooms</li>
-        </ul>
-        <p className="mt-3 text-[15px] font-bold text-slate-400">
-          Ends in{' '}
-          <span className="text-white" suppressHydrationWarning>
-            {left.days}d {left.hours}h {left.minutes}m
-          </span>
-        </p>
-      </div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/overlay/rolex-watch.png" alt="" className="h-[250px] w-auto shrink-0 rounded-2xl object-cover" />
+    <div className="flex h-full flex-col items-center justify-center text-center">
+      <Label className="bg-yellow-400/20 text-yellow-300">🎁 Hype Holiday</Label>
+      <p className="mt-3 text-[34px] font-black leading-none text-white">
+        WIN <span className="text-yellow-400">$50,000 CASH</span>
+      </p>
+      <p className="mt-1 text-[26px] font-black leading-tight text-white">+ $25,000 LEADERBOARD</p>
+      <ul className="mt-3 space-y-1 text-[16px] font-semibold text-slate-200">
+        <li>🎟️ 1,000 XP = 1 ticket</li>
+        <li>⚡ 2x XP in multiplayer rooms</li>
+        <li>🎅 5 live cash drops: Dec 7, 14, 21, 28 &amp; Jan 2</li>
+      </ul>
+      <p className="mt-3 text-[15px] font-bold text-slate-400">
+        Ends in{' '}
+        <span className="text-white" suppressHydrationWarning>
+          {left.days}d {left.hours}h {left.minutes}m
+        </span>
+      </p>
     </div>
   )
 }
@@ -234,7 +234,7 @@ export function StreamWidget({
 
   const slides: { node: React.ReactNode; ms: number }[] = [
     { node: <LeaderboardSlide entries={entries} periodFrom={periodFrom} />, ms: SLIDE_MS },
-    { node: <RolexSlide />, ms: SLIDE_MS },
+    { node: <HypeTimeSlide />, ms: SLIDE_MS },
     { node: <RoomSlide />, ms: ROOM_SLIDE_MS },
     { node: <JoinSlide />, ms: SLIDE_MS },
     ...(offer ? [{ node: <OfferSlide headline={offer.headline} banner={offer.banner} />, ms: SLIDE_MS }] : []),

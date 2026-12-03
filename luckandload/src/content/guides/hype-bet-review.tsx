@@ -16,7 +16,7 @@ import { publishedGuideHref } from '@/lib/guides'
 const AT_A_GLANCE = [
   { label: 'Best for', value: 'Slots, and playing together with streamers and friends' },
   { label: 'Stand-out feature', value: 'Multiplayer rooms' },
-  { label: 'Welcome offer', value: '100% RakeBoost up to $500 + 100 free spins + 10 Rolex draw tickets' },
+  { label: 'Welcome offer', value: '100% RakeBoost up to $500 + 100 free spins + 10 Cash Draw tickets' },
   { label: 'Payments', value: 'Crypto and Interac' },
   { label: 'License', value: 'Curaçao (BlackSands B.V.)' },
   { label: 'Our code', value: 'LuckAndLoad' },
@@ -133,8 +133,8 @@ export default function HypeBetReview() {
         <div className="min-w-0 flex-1">
           <GuideH3>The welcome bonus</GuideH3>
           <GuideP>
-            New players get a 100% RakeBoost up to $500 on their first deposit, plus 100 free spins and 10 tickets for the
-            Rolex draw. Instead of{' '}
+            New players get a 100% RakeBoost up to $500 on their first deposit, plus 100 free spins and 10 Hype Holiday
+            Cash Draw tickets. Instead of{' '}
             <Link href="/guides/wagering-requirements" className={LINK}>
               wagering requirements
             </Link>
@@ -147,9 +147,9 @@ export default function HypeBetReview() {
           </GuideP>
           <GuideH3>Hype Time and loyalty</GuideH3>
           <GuideP>
-            Every month there&apos;s Hype Time: every 1,000 XP gives you a ticket for a Rolex draw, and the top 10
-            players share a guaranteed $25,000. The more tickets players collect during the month, the more valuable the
-            Rolex gets.
+            Every month there&apos;s Hype Time: every 1,000 XP gives you a ticket, and the top 10 players share a
+            guaranteed $25,000. The main prize changes monthly — this December it&apos;s the Hype Holiday Cash Drop,
+            $50,000 given away across five live drops on Dec 7, 14, 21, 28 and Jan 2.
           </GuideP>
           <GuideP>
             On top of that, the loyalty program lets you swap points for bonuses, weekly rakeback and free withdrawals.
@@ -162,8 +162,8 @@ export default function HypeBetReview() {
         </div>
         <figure className="mx-auto w-full max-w-[12rem] shrink-0 sm:mt-8">
           <Image
-            src="/casinos/hype-rolex-draw.png"
-            alt="Hype.bet's welcome offer and Hype Time: win a Rolex and a share of $25,000 every month"
+            src="/casinos/hype-holiday-welcome-banner.png"
+            alt="Hype.bet's welcome offer and Hype Holiday: win up to $50,000 in cash drops plus a $25,000 leaderboard"
             width={820}
             height={1392}
             className="w-full rounded-xl border border-white/10"
