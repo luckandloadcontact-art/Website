@@ -12,6 +12,9 @@ export type CasinoOffer = {
   extra?: { text: string; condition: string } // Shown under the headline, kept out of the page title
   ends: string | null // YYYY-MM-DD, the last day of the offer. Hidden automatically after that day.
   banner: { src: string; width: number; height: number; alt: string } | null
+  // Wide banner for the 480x320 stream overlay, kept separate from `banner` above since that one
+  // is sized for the casino page's narrow side slot and most promo art isn't the same shape.
+  streamBanner?: string | null
 }
 
 export type Casino = {
@@ -54,13 +57,14 @@ export const CASINOS: Casino[] = [
     welcomeOffer: {
       headline: '100% up to $500 + 100 free spins',
       extra: { text: '+ 10 Hype Holiday Cash Draw tickets', condition: 'Make a deposit and claim all the Hype Holiday bonuses.' },
-      ends: '2027-01-02',
+      ends: '2026-12-31', // Hype's own Hype Holiday banner says "Event ends: Dec 31, 23:59 ET"
       banner: {
         src: '/casinos/hype-holiday-welcome-banner.png',
         width: 820,
         height: 1392,
         alt: 'Hype Holiday: $50K in cash drops plus a $25K leaderboard, with a 100% welcome bonus, 100 free spins and 10 cash draw tickets for new players',
       },
+      streamBanner: '/casinos/hype-holiday-hero.webp',
     },
     ourPerks: [
       {

@@ -21,10 +21,10 @@ export default async function StreamOverlayPage() {
     <StreamWidget
       entries={(leaderboard?.entries ?? []).slice(0, 5)}
       periodFrom={leaderboard?.periodFrom ?? null}
-      // No banner image here: the offer banner is sized for the casino page, not this 480x320
-      // widget, and an arbitrary aspect ratio gets clipped by the widget's overflow-hidden frame.
-      // The offer slide falls back to plain centered text instead.
-      offer={offer ? { headline: offer.headline, banner: null } : null}
+      // `streamBanner` (not `banner`) on purpose: `banner` is sized for the casino page's narrow
+      // side slot, and that shape gets clipped by this widget's overflow-hidden frame. Falls back
+      // to plain centered text when a casino hasn't set one.
+      offer={offer ? { headline: offer.headline, banner: offer.streamBanner ?? null } : null}
     />
   )
 }
