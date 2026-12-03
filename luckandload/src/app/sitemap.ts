@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { CASINOS } from '@/lib/casinos'
+import { PUBLISHED_CASINOS as CASINOS } from '@/lib/casinos'
 import { AUTHORS, SITE_URL, publishedGuides } from '@/lib/guides'
 
 const ROUTES = [

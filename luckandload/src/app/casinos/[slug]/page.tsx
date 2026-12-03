@@ -8,7 +8,7 @@ import { GuideCta, GuideDetails, GuideDetailsGroup, GuideH2, GuideList, GuideP, 
 import { StickyClaimBar } from '@/components/casinos/StickyClaimBar'
 import { GamblingNotice } from '@/components/ui/GamblingNotice'
 import HypeBetReview from '@/content/casinos/hype-bet'
-import { CASINOS, activeOffer, formatOfferEnd, getCasino } from '@/lib/casinos'
+import { CASINOS, PUBLISHED_CASINOS, activeOffer, formatOfferEnd, getCasino } from '@/lib/casinos'
 import { SITE_URL, formatGuideDate, getAuthor, getGuide, isPublished, seoTitle, type Guide } from '@/lib/guides'
 import { DrawNote } from '@/components/ui/DrawNote'
 
@@ -36,6 +36,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title: seoTitle(title),
     description: casino.description,
     alternates: { canonical: url },
+    ...(casino.published === false && { robots: { index: false, follow: false } }),
     openGraph: {
       title,
       description: casino.description,
@@ -96,7 +97,7 @@ export default function CasinoReviewPage({ params }: { params: { slug: string } 
         }}
       />
       <article className="mx-auto max-w-4xl">
-        {CASINOS.length > 1 && (
+        {PUBLISHED_CASINOS.length > 1 && (
           <Link href="/casinos" className="mb-6 inline-flex items-center gap-1.5 text-sm text-slate-500 transition-colors hover:text-slate-300">
             <ArrowLeft size={14} />
             All casinos

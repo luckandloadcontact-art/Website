@@ -34,6 +34,10 @@ export type Casino = {
   authorSlug: string
   updated: string
   guideSlugs?: string[] // Guides linked under "More about" on the review page
+  // false while a partnership is still being set up: the page still builds (for direct-link
+  // review), but is noindex and left out of the public list, the "All casinos" link and the
+  // sitemap. Flip to true (or remove) once it's ready to go live.
+  published?: boolean
 }
 
 export type CasinoPerk = { title: string; text: string }
@@ -146,7 +150,101 @@ export const CASINOS: Casino[] = [
     guideSlugs: ['hype-bet-review', 'is-hype-bet-legit', 'does-rtp-matter', 'what-is-a-bonus-hunt'],
     updated: '2026-12-03',
   },
+  {
+    // New partner (confirmed 2026-12-03). NOT public yet: `published: false` keeps it out of the
+    // casino list, the "All casinos" link and the sitemap, but the page still builds so it can be
+    // reviewed directly at /casinos/diamondcaz. Flip `published` to true (or delete the line) once
+    // we've confirmed the operator/licence and payment details and are ready to go live.
+    // Still need before publishing: operator name, licence/jurisdiction, payment methods, our own
+    // perks beyond the bonus code. The "Gift Rush" welcome banner graphic is loaded dynamically on
+    // their site, so it couldn't be grabbed automatically -- send the file if we want it on the page.
+    slug: 'diamondcaz',
+    name: 'Diamond',
+    logo: '/casinos/diamondcaz-icon.png',
+    playUrl: 'https://diamondcaz.com/?modal=register&ref=LUCKANDLOAD100',
+    code: 'LUCKANDLOAD100',
+    tags: ['New partner'],
+    highlights: [
+      'Up to €1,000 welcome bonus + 40 free spins on your first deposit',
+      'Weekly and monthly bonuses based on your real losses, not just deposits',
+      'Games from providers including Evolution, Betsoft, Big Time Gaming and Endorphina',
+    ],
+    welcomeOffer: {
+      headline: '100% up to €1,000 + 40 free spins',
+      ends: null,
+      banner: null,
+    },
+    ourPerks: [
+      {
+        title: 'Partner code',
+        text: 'Signing up through our link applies our partner code, LUCKANDLOAD100, to your account automatically.',
+      },
+    ],
+    details: [
+      { label: 'Our code', value: 'LUCKANDLOAD100' },
+      { label: 'Wagering requirement', value: '35x the deposit amount' },
+      { label: 'Max bet during a bonus', value: '€5 per spin' },
+      { label: 'Bonus validity', value: '14 days from activation' },
+    ],
+    pros: [
+      'The welcome bonus unlocks the normal way: wager it and it moves to your withdrawable balance, with no separate unlock stages.',
+      'Weekly and monthly bonuses are based on your real net losses (deposits minus withdrawals minus balance), not just how much you deposit.',
+      'A wide range of game providers, including Evolution, Betsoft, Big Time Gaming, Endorphina, BGaming and Evoplay.',
+    ],
+    cons: [
+      'The 35x wagering requirement is higher than Hype.bet’s welcome bonus.',
+      'No withdrawals are possible while a bonus is active, deposits included, unless you cancel the bonus first.',
+      'We’re a new partner here, so we don’t have a long track record with them yet.',
+    ],
+    faq: [
+      {
+        question: 'Is there a Diamond bonus code?',
+        answer:
+          'Yes. Our partner code is LUCKANDLOAD100, and it’s applied automatically when you sign up through our link.',
+      },
+      {
+        question: 'How much do I have to wager the welcome bonus?',
+        answer:
+          'The welcome bonus has a wagering requirement of 35x the deposit amount. For a €100 deposit, that’s €3,500 in total bets before the bonus winnings move to your withdrawable balance.',
+      },
+      {
+        question: 'What’s the maximum bet while a bonus is active?',
+        answer:
+          '€5 per spin, bonus buys included. Betting more can get the bonus and its winnings cancelled.',
+      },
+      {
+        question: 'Which games count towards the wagering requirement?',
+        answer:
+          'Slots and live game shows count 100%. Table games, live tables, crash games and instant games count 10% (a €10 bet only moves the wager forward by €1). Diamond’s own in-house games, “Diamond Originals”, don’t count at all, but you can still play them during a bonus without affecting its progress.',
+      },
+      {
+        question: 'How long do I have to clear the bonus?',
+        answer:
+          'A bonus is valid for 14 days from activation. After that, the bonus and any winnings still sitting in the bonus balance are removed from the account.',
+      },
+      {
+        question: 'Can I withdraw while a bonus is active?',
+        answer:
+          'No, not even your deposit. You can cancel the bonus at any time from your account instead: the bonus and its winnings are removed, and your real balance becomes withdrawable again.',
+      },
+      {
+        question: 'What about free spins winnings?',
+        answer:
+          'Free spin winnings are credited as a bonus with the same 35x wagering requirement and 14-day validity, and what you can withdraw from them is capped at €100. No-deposit free spins need a deposit of at least €10 before you can withdraw anything won from them.',
+      },
+    ],
+    shareImage: '/casinos/diamondcaz-og.jpg',
+    description:
+      'Diamond bonus code LUCKANDLOAD100: 100% welcome bonus up to €1,000 + 40 free spins, wagering requirement and bonus terms explained.',
+    reviewTitle: 'Diamond Casino Bonus Code and Welcome Offer',
+    authorSlug: 'kristian',
+    updated: '2026-12-03',
+    published: false,
+  },
 ]
+
+/** Casinos safe to show publicly -- excludes drafts still being set up (see `published` above). */
+export const PUBLISHED_CASINOS = CASINOS.filter(casino => casino.published !== false)
 
 export function getCasino(slug: string) {
   return CASINOS.find(casino => casino.slug === slug)

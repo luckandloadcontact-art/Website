@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { GamblingNotice } from '@/components/ui/GamblingNotice'
-import { CASINOS, activeOffer, formatOfferEnd } from '@/lib/casinos'
+import { PUBLISHED_CASINOS as CASINOS, activeOffer, formatOfferEnd } from '@/lib/casinos'
 import { SITE_URL } from '@/lib/guides'
 
 export const metadata: Metadata = {
