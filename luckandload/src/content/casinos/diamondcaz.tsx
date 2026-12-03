@@ -85,7 +85,7 @@ export default function DiamondReview({ playUrl }: { playUrl: string }) {
         and our partner code is applied automatically.
       </GuideP>
 
-      <GuideH2>Banking</GuideH2>
+      <GuideH2>Deposits and withdrawals</GuideH2>
       <GuideP>
         Deposits start from €10 by card or crypto. Diamond quotes 24 to 48 hours for withdrawals, usually
         faster in crypto. We haven&apos;t confirmed a maximum cashout or a gambling licence yet &mdash;
