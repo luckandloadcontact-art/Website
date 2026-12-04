@@ -190,14 +190,18 @@ export default function CasinoReviewPage({ params }: { params: { slug: string } 
         <div className="max-w-3xl">
           {Body && <Body playUrl={casino.playUrl} />}
 
-          <GuideH2>What you get when you sign up through us</GuideH2>
-          <GuideList>
-            {casino.ourPerks.map(perk => (
-              <li key={perk.title}>
-                <strong className="text-white">{perk.title}.</strong> {perk.text}
-              </li>
-            ))}
-          </GuideList>
+          {casino.ourPerks.length > 0 && (
+            <>
+              <GuideH2>What you get when you sign up through us</GuideH2>
+              <GuideList>
+                {casino.ourPerks.map(perk => (
+                  <li key={perk.title}>
+                    <strong className="text-white">{perk.title}.</strong> {perk.text}
+                  </li>
+                ))}
+              </GuideList>
+            </>
+          )}
           {/* The leaderboard only tracks play under the Hype.bet code -- don't point other casinos'
               players at it. */}
           {casino.slug === 'hype-bet' && (

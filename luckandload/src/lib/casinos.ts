@@ -201,12 +201,7 @@ export const CASINOS: Casino[] = [
         alt: 'Diamond welcome bonus: up to €1,000 + 40 free spins on Gift Rush, 100% on your first deposit',
       },
     },
-    ourPerks: [
-      {
-        title: 'Partner code',
-        text: 'Signing up through our link applies our partner code, LUCKANDLOAD100, to your account automatically.',
-      },
-    ],
+    ourPerks: [],
     details: [
       { label: '🔑 Our code', value: 'LUCKANDLOAD100' },
       { label: '💰 Min deposit', value: '€10' },
