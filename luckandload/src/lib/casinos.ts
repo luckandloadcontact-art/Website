@@ -218,7 +218,7 @@ export const CASINOS: Casino[] = [
     ],
     pros: [
       'Deposits by card or crypto, so you’re not limited to one payment method.',
-      'Pragmatic Play slots run on the top RTP setting here — Gates of Olympus 1000, for example, pays out at 96.5%.',
+      'High RTP, though not every studio is on the very top setting: Pragmatic Play slots run on the top RTP here — Gates of Olympus 1000, for example, pays out at 96.5% — while Hacksaw Gaming and Nolimit City slots run on their second-highest setting instead, such as Mental 2 at 94.04% and Xmas Drop at 94.29%.',
       'Responsible gambling tools from GamCare and BetBlocker are built into the site.',
       'A wide range of game providers, including Evolution, Betsoft, Big Time Gaming, Endorphina, BGaming and Evoplay.',
       'Several reload bonuses beyond the welcome package: 50% up to €100 on Tuesdays, 50% up to €300 on Fridays, plus a weekly bonus based on your activity.',
@@ -226,7 +226,6 @@ export const CASINOS: Casino[] = [
     ],
     cons: [
       'We’re new to Diamond ourselves and haven’t played here yet, so this is a first look based on their terms, not a full verdict from experience.',
-      'Hacksaw Gaming and Nolimit City slots run on their second-highest RTP setting here, not the very top one — Mental 2 pays out 94.04% (top setting 96.06%), and Xmas Drop 94.29% (top setting 96.22%).',
       'The wagering requirement is 35x the deposit amount, so a €100 bonus needs €3,500 in total bets to clear.',
       'No withdrawals are possible while a bonus is active, deposits included, unless you cancel the bonus first.',
     ],

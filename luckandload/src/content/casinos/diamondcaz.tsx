@@ -95,10 +95,9 @@ export default function DiamondReview({ playUrl }: { playUrl: string }) {
       <GuideH2>Our take so far</GuideH2>
       <GuideP>
         On paper, Diamond looks solid: card and crypto deposits, a large game library across well-known
-        studios, a respectable Trustpilot score, Pragmatic Play games running at their best RTP, and a deeper
-        promotions calendar than just a welcome bonus. The Hacksaw Gaming and Nolimit City RTP settings are the
-        one thing worth knowing about going in. We&apos;ll update this review properly once we&apos;ve actually
-        played here ourselves.
+        studios, a respectable Trustpilot score, high RTP overall (top setting on Pragmatic Play, second-highest
+        on Hacksaw Gaming and Nolimit City), and a deeper promotions calendar than just a welcome bonus.
+        We&apos;ll update this review properly once we&apos;ve actually played here ourselves.
       </GuideP>
     </>
   )
