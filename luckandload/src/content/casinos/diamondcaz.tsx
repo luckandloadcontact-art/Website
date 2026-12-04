@@ -8,19 +8,13 @@ import { GuideH2, GuideH3, GuideList, GuideP } from '@/components/guides/GuideCo
 export default function DiamondReview({ playUrl }: { playUrl: string }) {
   return (
     <>
-      <GuideP>
-        Diamond is a new partner for us. It&apos;s been running since 2024, operated by Aunexia Technology
-        Limited out of Costa Rica. We haven&apos;t played here ourselves yet, so consider this a first look
-        based on what Diamond and its affiliate team told us, not a verdict built on months of experience
-        like our other reviews.
-      </GuideP>
-
       <GuideH2>Overview</GuideH2>
       <GuideP>
-        Diamond runs over 10,000 games in total, including more than 8,000 slots, a live casino section powered
-        by Evolution, and 16 in-house games it calls &quot;Diamond Originals.&quot; You can deposit by card or
-        crypto, from €10, and the site rates 4.3 out of 5 on Trustpilot from 31 reviews. Support is by live
-        chat.
+        Diamond is a new partner for us. It&apos;s been running since 2024, operated by Aunexia Technology
+        Limited out of Costa Rica. The site runs over 10,000 games in total, including more than 8,000 slots, a
+        live casino section powered by Evolution, and 16 in-house games it calls &quot;Diamond
+        Originals.&quot; You can deposit by card or crypto, from €10, and the site rates 4.3 out of 5 on
+        Trustpilot from 31 reviews. Support is by live chat.
       </GuideP>
 
       <GuideH3>Game selection</GuideH3>
