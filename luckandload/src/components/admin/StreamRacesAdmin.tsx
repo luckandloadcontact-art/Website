@@ -17,7 +17,7 @@ export function StreamRacesAdmin() {
   const [offsetMs, setOffsetMs] = useState(0) // server clock minus this PC's clock
   const [failed, setFailed] = useState(false)
   const [busy, setBusy] = useState(false)
-  const [game, setGame] = useState<StreamRacesGame>('getaway')
+  const [game, setGame] = useState<StreamRacesGame>('cargo')
   const [keyword, setKeyword] = useState('hype')
   const [setup, setSetup] = useState<{ joinUrl: string; secret: string | null } | null>(null)
   const [showSetup, setShowSetup] = useState(false)
