@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { GAMES, PLATFORM_COLORS, deriveRace, type RacerFrame, type StreamRacesState } from '@/lib/streamRaces'
+import { DANGER_COLOR, GAMES, PLATFORM_COLORS, deriveRace, type RacerFrame, type StreamRacesState } from '@/lib/streamRaces'
 
 const WIDTH = 1280
 const HEIGHT = 720
@@ -101,10 +101,13 @@ export function StreamRacesStage({
         </div>
       )}
 
-      {derived.displayPhase === 'running' && derived.race?.stopped && derived.race.out.length > 0 && (
-        <p className="absolute inset-x-[3%] bottom-[2.1%] truncate rounded-md bg-surface-950/90 py-1.5 text-center text-sm font-bold text-red-300">
-          OUT · {derived.race.out.slice(0, 10).join('  /  ')}
-        </p>
+      {derived.displayPhase === 'running' && derived.race?.stopped && (
+        <div className="absolute inset-x-[10%] top-1/2 -translate-y-1/2 rounded-2xl border border-red-500/50 bg-surface-950/95 px-6 py-4 text-center shadow-[0_0_40px_rgba(255,59,74,0.25)]">
+          <p className="text-xs font-black uppercase tracking-[0.3em] text-red-400">Eliminated</p>
+          <p className="mt-1.5 truncate text-2xl font-black" style={{ color: DANGER_COLOR }}>
+            {derived.race.out.slice(0, 10).join('  ·  ') || '—'}
+          </p>
+        </div>
       )}
     </div>
   )
@@ -186,6 +189,16 @@ function drawRacers(ctx: CanvasRenderingContext2D, racers: RacerFrame[], cargo: 
     const position = x + 41 + racer.progress * (w - 82)
     const lane = y + (racer.lane + 0.56) * height
     const size = Math.min(1.3, Math.max(0.16, height / 43))
+    const atRisk = racer.danger && !racer.out
+    if (atRisk) {
+      ctx.save()
+      ctx.strokeStyle = DANGER_COLOR
+      ctx.lineWidth = 2.5
+      ctx.beginPath()
+      ctx.arc(position, lane, Math.max(16, 20 * size), 0, Math.PI * 2)
+      ctx.stroke()
+      ctx.restore()
+    }
     vehicle(ctx, position, lane, size, racer.color, cargo, racer.delayed, racer.out)
     if (height >= 19 || top.has(racer.name)) {
       const name = racer.name.length > 19 ? racer.name.slice(0, 17) + '…' : racer.name
@@ -198,13 +211,13 @@ function drawRacers(ctx: CanvasRenderingContext2D, racers: RacerFrame[], cargo: 
       const baseline = lane - Math.max(9, 12 * size)
       ctx.fillStyle = '#0b1223e8'
       ctx.fillRect(left, baseline - f, tw, f + 3)
-      // Small platform-colored dot, same badge idea as the admin player list.
+      // Small platform-colored dot, same badge idea as the admin player list (red when out/at risk).
       ctx.beginPath()
       ctx.arc(left + 7, baseline - f / 2 - 1, dot / 2, 0, Math.PI * 2)
-      ctx.fillStyle = PLATFORM_COLORS[racer.platform]
+      ctx.fillStyle = racer.out || atRisk ? DANGER_COLOR : PLATFORM_COLORS[racer.platform]
       ctx.fill()
       ctx.textAlign = 'left'
-      ctx.fillStyle = racer.out ? '#ff9eab' : PLATFORM_COLORS[racer.platform]
+      ctx.fillStyle = racer.out || atRisk ? DANGER_COLOR : PLATFORM_COLORS[racer.platform]
       ctx.fillText(name, left + dot + 11, baseline - 2)
     }
   }

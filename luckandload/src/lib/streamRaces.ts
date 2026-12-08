@@ -12,8 +12,7 @@ export const SAMPLE_NAMES = [
   'LuckyLina', 'Nordlys', 'ByteBandit', 'VaultVera', 'PixelPanda',
   'Hugo', 'SpinnSander', 'LowkeyLiv', 'GhostMads', 'Nora',
 ]
-// Rehearsal data only ("Add test racers" in admin) -- alternates platform so both colors/badges
-// are visible without needing real chat joins from both sites.
+
 export type StreamRacesGame = 'getaway' | 'cargo'
 // Only these three are ever persisted. "winner" is a DISPLAY-only state, derived from elapsed
 // time vs. the final leg's duration (see deriveRace) -- nothing ever writes it back to storage.
@@ -24,6 +23,8 @@ export type Platform = 'twitch' | 'kick'
 // Official brand colors, used to color a player's name wherever it's shown (joined list, leaders,
 // car labels, winner banner) so viewers can see at a glance which chat someone joined from.
 export const PLATFORM_COLORS: Record<Platform, string> = { twitch: '#9146FF', kick: '#53FC18' }
+// Used for both "in danger of elimination" (live, not locked in yet) and "eliminated" cars/names.
+export const DANGER_COLOR = '#ff3b4a'
 
 export const GAMES: Record<StreamRacesGame, { title: string; stages: string[] }> = {
   getaway: { title: 'Getaway Run', stages: ['The Alley', 'The Bridge', 'The Exit'] },
@@ -43,16 +44,17 @@ export type Racer = {
   platform: Platform
   lane: number
   color: string
-  delayBeat: number
-  points: number[]
-  driveMs: number
+  delayBeat: number // -1 if this racer doesn't hit a crate this leg; occupies delayBeat AND delayBeat+1
+  points: number[] // RAW cumulative distance per beat boundary (length INTERVALS+1), NOT normalized
+  beatMs: number // nominal ms per beat this leg (same for every racer in the leg) -- used by progress()
 }
 
 export type Leg = {
   racers: Racer[]
-  rank: Racer[]
+  rank: Racer[] // sorted by finish time (soonest first); DNFs (never reached the line) sorted last
   out: string[]
-  duration: number
+  duration: number // ms until this leg visually concludes -- see buildRace for how this is decided
+  keep: number // how many racers qualify out of this leg (1 for the final leg)
   final: boolean
 }
 
@@ -62,7 +64,7 @@ export type StreamRacesState = {
   id: number
   keyword: string
   started: string | null // ISO
-  players: JoinedPlayer[] // join order, deduped case-insensitively by name
+  players: JoinedPlayer[] // join order, deduped case-insensitively by name+platform
   legs: Leg[]
 }
 
@@ -73,9 +75,20 @@ export const EMPTY_STREAM_RACES: StreamRacesState = {
 }
 
 const COLORS = ['#59edb0', '#ffd273', '#2dd4d4', '#ffa8c7', '#7de9fc', '#d4b33a', '#c3ed70', '#1ce479']
-export const PACE = [10_000, 10_000, 14_000]
+export const PACE = [10_000, 10_000, 14_000] // nominal ms per leg -- a leg can end EARLIER than this
+// (once enough racers actually cross the line), never later.
 export const CHECKPOINT_MS = 4_000
 const INTERVALS = 10
+// A racer "finishes" a leg once their raw cumulative speed reaches this many units. Average speed
+// across a beat is ~1.0 (range 0.58-1.42), so a racer with no crate typically finishes close to
+// the full nominal duration -- faster if lucky, and a crate (see below) can push them past it
+// entirely (DNF -- they just don't reach the line in time, i.e. eliminated).
+const TRACK_UNITS = INTERVALS
+// Lowered from the original 0.65 because a crate is now twice as long (two stalled beats instead
+// of one) and much slower (0.05 vs the old 0.10) -- more punishing per hit, so it needs to land
+// less often to keep legs from feeling like a slog.
+const DELAY_CHANCE = 0.35
+const STALL_SPEED = 0.05
 
 function shuffled<T>(items: T[], pick: (max: number) => number): T[] {
   const copy = items.slice()
@@ -86,6 +99,33 @@ function shuffled<T>(items: T[], pick: (max: number) => number): T[] {
     copy[j] = temp
   }
   return copy
+}
+
+/** First nominal-time (ms) at which a racer's raw cumulative curve reaches TRACK_UNITS, or null if
+ * it never does within the leg's beats (a DNF -- they simply didn't make the line in time). */
+function finishTime(points: number[], beatMs: number): number | null {
+  if (points[points.length - 1] < TRACK_UNITS) return null
+  for (let i = 1; i < points.length; i++) {
+    if (points[i] >= TRACK_UNITS) {
+      const prev = points[i - 1]
+      const frac = (TRACK_UNITS - prev) / (points[i] - prev)
+      return (i - 1 + frac) * beatMs
+    }
+  }
+  return null // unreachable given the guard above
+}
+
+type RankedRacer = { racer: Racer; finishMs: number | null }
+
+/** Sooner finish wins; DNFs always rank below any finisher; among DNFs (or exact ties), whoever
+ * covered more raw distance ranks higher. `shuffled()` before this randomizes exact-tie order. */
+function compareFinish(a: RankedRacer, b: RankedRacer): number {
+  if (a.finishMs !== null && b.finishMs !== null) return a.finishMs - b.finishMs
+  if (a.finishMs !== null) return -1
+  if (b.finishMs !== null) return 1
+  const aTotal = a.racer.points[a.racer.points.length - 1]
+  const bTotal = b.racer.points[b.racer.points.length - 1]
+  return bTotal - aTotal
 }
 
 /** Builds a full 3-leg elimination race once, synchronously, from the current player list and a
@@ -99,40 +139,51 @@ export function buildRace(players: JoinedPlayer[], pick: (max: number) => number
   let group: { name: string; platform: Platform; color: string }[] = shuffled(players, pick).map((player, index) => ({
     name: player.name, platform: player.platform, color: COLORS[index % COLORS.length],
   }))
+  // Tracks who has already hit a crate in an earlier leg this race, so we can guarantee a drop by
+  // the final leg for anyone who's gone all this way without one yet (see `mustDrop` below).
+  const droppedBefore = new Set<string>()
 
-  return PACE.map((duration, index) => {
+  return PACE.map((nominalMs, index) => {
     const final = index === PACE.length - 1
+    const beatMs = nominalMs / INTERVALS
     const racers: Racer[] = group.map((driver, lane) => {
-      const delayBeat = float() < 0.65 ? 2 + pick(5) : -1
-      const speeds = Array.from({ length: INTERVALS }, (_, beat) => (beat === delayBeat ? 0.1 : 0.58 + float() * 0.84))
+      const mustDrop = final && !droppedBefore.has(driver.name)
+      const hasDelay = mustDrop || float() < DELAY_CHANCE
+      const delayBeat = hasDelay ? pick(7) : -1 // occupies this beat AND the next one
+      if (hasDelay) droppedBefore.add(driver.name)
+      const speeds = Array.from({ length: INTERVALS }, (_, beat) =>
+        beat === delayBeat || beat === delayBeat + 1 ? STALL_SPEED : 0.58 + float() * 0.84
+      )
       const points = [0]
       for (const speed of speeds) points.push(points[points.length - 1] + speed)
-      const base = final ? 0.82 + float() * 0.15 : 0.72 + float() * 0.25
-      const lastPoint = points[points.length - 1]
-      return { ...driver, lane, delayBeat, points: points.map(p => (p * base) / lastPoint), driveMs: duration }
+      return { ...driver, lane, delayBeat, points, beatMs }
     })
 
-    let rank = racers.slice().sort((a, b) => b.points[b.points.length - 1] - a.points[a.points.length - 1])
-    if (final) {
-      // Resolve ties randomly and stagger finish times so the camera shows a clean sequence.
-      rank = shuffled(racers, pick).sort((a, b) => b.points[b.points.length - 1] - a.points[a.points.length - 1])
-      rank.forEach((racer, place) => {
-        const end = racer.points[racer.points.length - 1]
-        racer.points = racer.points.map(p => p / end)
-        racer.driveMs = duration - 600 + place * 250
-      })
-    }
-    const keep = final ? 1 : Math.min(rank.length, Math.max(2, Math.ceil(rank.length * (index === 0 ? 0.56 : 0.45))))
+    const withFinish: RankedRacer[] = shuffled(
+      racers.map(racer => ({ racer, finishMs: finishTime(racer.points, beatMs) })),
+      pick
+    ).sort(compareFinish)
+    const keep = final ? 1 : Math.min(racers.length, Math.max(2, Math.ceil(racers.length * (index === 0 ? 0.56 : 0.45))))
+    const rank = withFinish.map(r => r.racer)
+    const out = final ? [] : rank.slice(keep).map(r => r.name)
+    // The leg ends the moment the last QUALIFYING racer actually crosses the line -- not at some
+    // arbitrary clock time -- so nobody advances without having visibly reached the finish. Only
+    // falls back to the nominal duration if fewer than `keep` racers ever reach it (very unlucky).
+    const duration = withFinish[keep - 1].finishMs ?? nominalMs
+
     group = rank.slice(0, keep).map(({ name, platform, color }) => ({ name, platform, color }))
-    return { racers, rank, out: final ? [] : rank.slice(keep).map(r => r.name), duration, final }
+    return { racers, rank, out, duration, keep, final }
   })
 }
 
+/** Position (0-1) along the track at nominal-time `time` within this leg, clamped at 1 once the
+ * racer has actually covered TRACK_UNITS of raw distance -- they don't overshoot past the line. */
 export function progress(racer: Racer, time: number): number {
-  const ratio = Math.max(0, Math.min(1, time / racer.driveMs))
-  const point = Math.min(INTERVALS - 1, Math.floor(ratio * INTERVALS))
-  const fraction = ratio * INTERVALS - point
-  return racer.points[point] + (racer.points[point + 1] - racer.points[point]) * fraction
+  const ratio = Math.max(0, time / racer.beatMs)
+  const point = Math.min(INTERVALS - 1, Math.floor(ratio))
+  const fraction = ratio - point
+  const raw = racer.points[point] + (racer.points[point + 1] - racer.points[point]) * fraction
+  return Math.min(1, raw / TRACK_UNITS)
 }
 
 export type RacerFrame = {
@@ -143,6 +194,9 @@ export type RacerFrame = {
   progress: number
   delayed: boolean
   out: boolean
+  // True while the race is still live and this racer is currently outside the qualifying zone --
+  // not locked in yet (positions can still shift), just a heads-up that they need to catch up.
+  danger: boolean
 }
 
 export type RaceFrame = {
@@ -171,7 +225,15 @@ export function deriveRace(stored: StreamRacesState, now: number): DerivedRace {
   }
   const started = Date.parse(stored.started)
   const elapsed = Math.max(0, now - started)
-  const cursors = [0, PACE[0] + CHECKPOINT_MS, PACE[0] + PACE[1] + CHECKPOINT_MS * 2]
+  // Built from each leg's own ACTUAL duration (which varies leg to leg now that a leg ends when
+  // racers really cross the line, not at a fixed nominal time) -- using the nominal PACE constants
+  // here instead would make the checkpoint pause after an early-finishing leg last far longer than
+  // CHECKPOINT_MS, since the next leg wouldn't "start" until the nominal time had elapsed anyway.
+  const cursors = [
+    0,
+    stored.legs[0].duration + CHECKPOINT_MS,
+    stored.legs[0].duration + CHECKPOINT_MS + stored.legs[1].duration + CHECKPOINT_MS,
+  ]
   const index = elapsed >= cursors[2] ? 2 : elapsed >= cursors[1] ? 1 : 0
   const local = elapsed - cursors[index]
   const leg = stored.legs[index]
@@ -179,15 +241,27 @@ export function deriveRace(stored: StreamRacesState, now: number): DerivedRace {
   const stopped = !leg.final && local >= leg.duration
   const at = Math.min(Math.max(local, 0), leg.duration)
 
-  const racers: RacerFrame[] = leg.racers.map(racer => ({
-    name: racer.name,
-    platform: racer.platform,
-    color: racer.color,
-    lane: racer.lane,
-    progress: progress(racer, at),
-    delayed: !stopped && Math.floor((at / racer.driveMs) * INTERVALS) === racer.delayBeat,
-    out: stopped && leg.out.includes(racer.name),
-  }))
+  const baseRacers = leg.racers.map(racer => {
+    const beatIndex = Math.floor(at / racer.beatMs)
+    return {
+      name: racer.name,
+      platform: racer.platform,
+      color: racer.color,
+      lane: racer.lane,
+      progress: progress(racer, at),
+      delayed: !stopped && (beatIndex === racer.delayBeat || beatIndex === racer.delayBeat + 1),
+      out: stopped && leg.out.includes(racer.name),
+    }
+  })
+  // Live-ranked, not the precomputed finish order -- so the "in danger" flag genuinely reflects
+  // current positions and can keep shifting mid-leg, same as it would look on a real track. Only
+  // meaningful on a checkpoint leg (where trailing racers actually get cut) -- on the final leg
+  // there's a single winner, not an elimination cut, so nobody is flagged "in danger" there.
+  const dangerNames = leg.final
+    ? new Set<string>()
+    : new Set(baseRacers.slice().sort((a, b) => b.progress - a.progress).slice(leg.keep).map(r => r.name))
+  const racers: RacerFrame[] = baseRacers.map(r => ({ ...r, danger: !r.out && dangerNames.has(r.name) }))
+
   const byProgress = () => racers.slice().sort((a, b) => b.progress - a.progress).map(r => ({ name: r.name, platform: r.platform }))
   const leaders = (at === leg.duration ? leg.rank.map(r => ({ name: r.name, platform: r.platform })) : byProgress()).slice(0, 3)
   const eliminated = stored.legs.slice(0, index + (stopped ? 1 : 0)).flatMap(part => part.out)
@@ -197,7 +271,7 @@ export function deriveRace(stored: StreamRacesState, now: number): DerivedRace {
     race: {
       index, stopped, racers, leaders, final: leg.final,
       out: stopped ? leg.out : [],
-      remaining: stopped ? leg.racers.length - leg.out.length : leg.racers.length,
+      remaining: stopped ? leg.keep : leg.racers.length,
     },
     eliminated,
     winner: raceOver ? { name: leg.rank[0].name, platform: leg.rank[0].platform } : null,
