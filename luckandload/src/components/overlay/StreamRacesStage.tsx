@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { GAMES, deriveRace, type RacerFrame, type StreamRacesState } from '@/lib/streamRaces'
+import { GAMES, PLATFORM_COLORS, deriveRace, type RacerFrame, type StreamRacesState } from '@/lib/streamRaces'
 
 const WIDTH = 1280
 const HEIGHT = 720
@@ -53,8 +53,10 @@ export function StreamRacesStage({
               </h1>
               <p className="text-xl font-bold text-white">{state.players.length} joined</p>
               {state.players.length > 0 && (
-                <p className="max-w-3xl truncate text-sm text-slate-300">
-                  {state.players.slice(-14).join('  /  ')}
+                <p className="flex max-w-3xl flex-wrap justify-center gap-x-3 gap-y-1 text-sm">
+                  {state.players.slice(-14).map(({ name, platform }) => (
+                    <span key={name} style={{ color: PLATFORM_COLORS[platform] }}>{name}</span>
+                  ))}
                 </p>
               )}
             </>
@@ -62,8 +64,11 @@ export function StreamRacesStage({
           {derived.displayPhase === 'winner' && derived.winner && (
             <>
               <p className="text-sm font-bold uppercase tracking-widest text-gold-400">First across the line</p>
-              <h1 className="text-7xl font-black text-hype [text-shadow:0_0_30px_rgba(28,228,121,0.45)]">
-                {derived.winner}
+              <h1
+                className="text-7xl font-black [text-shadow:0_0_30px_rgba(28,228,121,0.45)]"
+                style={{ color: PLATFORM_COLORS[derived.winner.platform] }}
+              >
+                {derived.winner.name}
               </h1>
             </>
           )}
@@ -81,14 +86,15 @@ export function StreamRacesStage({
             </span>
           </div>
           <ol className="flex gap-1.5">
-            {derived.race.leaders.map((name, i) => (
+            {derived.race.leaders.map((leader, i) => (
               <li
-                key={name}
+                key={leader.name}
                 className={`truncate rounded-md border px-2 py-1 text-sm font-bold ${
-                  i === 0 ? 'border-gold-400 text-gold-400' : 'border-white/30 bg-surface-950/80 text-white'
+                  i === 0 ? 'border-gold-400' : 'border-white/30 bg-surface-950/80'
                 }`}
+                style={{ color: i === 0 ? undefined : PLATFORM_COLORS[leader.platform] }}
               >
-                {i + 1}. {name}
+                {i + 1}. <span className={i === 0 ? 'text-gold-400' : ''}>{leader.name}</span>
               </li>
             ))}
           </ol>
@@ -111,7 +117,7 @@ function paint(canvas: HTMLCanvasElement | null, state: StreamRacesState, now: n
   const cargo = state.game === 'cargo'
   const derived = deriveRace(state, now)
   backdrop(ctx, cargo, derived.race?.index)
-  if (derived.race) drawRacers(ctx, derived.race.racers, cargo, new Set(derived.race.leaders))
+  if (derived.race) drawRacers(ctx, derived.race.racers, cargo, new Set(derived.race.leaders.map(l => l.name)))
 }
 
 function backdrop(ctx: CanvasRenderingContext2D, cargo: boolean, leg?: number) {
@@ -186,14 +192,20 @@ function drawRacers(ctx: CanvasRenderingContext2D, racers: RacerFrame[], cargo: 
       const f = Math.max(11, Math.min(19, height * 0.29))
       const font = `750 ${f}px Inter, system-ui, sans-serif`
       ctx.font = font
-      const tw = ctx.measureText(name).width + 10
+      const dot = f * 0.55
+      const tw = ctx.measureText(name).width + dot + 14
       const left = Math.min(x + w - tw - 3, Math.max(x + 3, position - tw / 2))
       const baseline = lane - Math.max(9, 12 * size)
       ctx.fillStyle = '#0b1223e8'
       ctx.fillRect(left, baseline - f, tw, f + 3)
-      ctx.textAlign = 'center'
-      ctx.fillStyle = racer.out ? '#ff9eab' : racer.color
-      ctx.fillText(name, left + tw / 2, baseline - 2)
+      // Small platform-colored dot, same badge idea as the admin player list.
+      ctx.beginPath()
+      ctx.arc(left + 7, baseline - f / 2 - 1, dot / 2, 0, Math.PI * 2)
+      ctx.fillStyle = PLATFORM_COLORS[racer.platform]
+      ctx.fill()
+      ctx.textAlign = 'left'
+      ctx.fillStyle = racer.out ? '#ff9eab' : PLATFORM_COLORS[racer.platform]
+      ctx.fillText(name, left + dot + 11, baseline - 2)
     }
   }
 }

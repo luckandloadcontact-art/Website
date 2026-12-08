@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase'
 import {
   EMPTY_STREAM_RACES, MAX_PLAYERS, STREAM_RACES_ID, USERNAME_PATTERN, matchesKeyword,
-  type StreamRacesState,
+  type Platform, type StreamRacesState,
 } from '@/lib/streamRaces'
 
 export const dynamic = 'force-dynamic'
@@ -36,7 +36,8 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => null)
   const username = typeof body?.username === 'string' ? body.username.trim() : ''
   const message = typeof body?.message === 'string' ? body.message : ''
-  console.log('[stream-races/join] received', { username, message })
+  const platform: Platform = body?.platform === 'kick' ? 'kick' : 'twitch'
+  console.log('[stream-races/join] received', { username, message, platform })
   if (!username || !message) return NextResponse.json({ error: 'Missing username or message.' }, { status: 400 })
 
   const supabase = createAdminClient()
@@ -61,12 +62,12 @@ export async function POST(req: Request) {
 
     const state = parse(data.data)
     if (state.phase !== 'open') return respond(false, state.id, state.players.length, 'not-open')
-    if (state.players.some(p => p.toLowerCase() === username.toLowerCase())) {
+    if (state.players.some(p => p.name.toLowerCase() === username.toLowerCase())) {
       return respond(false, state.id, state.players.length, 'duplicate')
     }
     if (state.players.length >= MAX_PLAYERS) return respond(false, state.id, state.players.length, 'full')
 
-    const nextPlayers = [...state.players, username]
+    const nextPlayers = [...state.players, { name: username, platform }]
     const { data: updated, error: writeError } = await supabase
       .from('overlay_state')
       .update({ data: { ...state, players: nextPlayers }, updated_at: new Date().toISOString() })

@@ -12,20 +12,35 @@ export const SAMPLE_NAMES = [
   'LuckyLina', 'Nordlys', 'ByteBandit', 'VaultVera', 'PixelPanda',
   'Hugo', 'SpinnSander', 'LowkeyLiv', 'GhostMads', 'Nora',
 ]
-
+// Rehearsal data only ("Add test racers" in admin) -- alternates platform so both colors/badges
+// are visible without needing real chat joins from both sites.
 export type StreamRacesGame = 'getaway' | 'cargo'
 // Only these three are ever persisted. "winner" is a DISPLAY-only state, derived from elapsed
 // time vs. the final leg's duration (see deriveRace) -- nothing ever writes it back to storage.
 export type StreamRacesPhase = 'idle' | 'open' | 'running'
 export type StreamRacesDisplayPhase = StreamRacesPhase | 'winner'
 
+export type Platform = 'twitch' | 'kick'
+// Official brand colors, used to color a player's name wherever it's shown (joined list, leaders,
+// car labels, winner banner) so viewers can see at a glance which chat someone joined from.
+export const PLATFORM_COLORS: Record<Platform, string> = { twitch: '#9146FF', kick: '#53FC18' }
+
 export const GAMES: Record<StreamRacesGame, { title: string; stages: string[] }> = {
   getaway: { title: 'Getaway Run', stages: ['The Alley', 'The Bridge', 'The Exit'] },
   cargo: { title: 'Cargo Run', stages: ['Loading Bay', 'The Aisle', 'Dispatch'] },
 }
 
+export type JoinedPlayer = { name: string; platform: Platform }
+
+// Rehearsal data only ("Add test racers" in admin) -- alternates platform so both colors/badges
+// are visible without needing real chat joins from both sites.
+export function sampleJoinedPlayers(): JoinedPlayer[] {
+  return SAMPLE_NAMES.map((name, i) => ({ name, platform: i % 2 === 0 ? 'twitch' : 'kick' }))
+}
+
 export type Racer = {
   name: string
+  platform: Platform
   lane: number
   color: string
   delayBeat: number
@@ -47,7 +62,7 @@ export type StreamRacesState = {
   id: number
   keyword: string
   started: string | null // ISO
-  players: string[] // display names, join order, deduped case-insensitively
+  players: JoinedPlayer[] // join order, deduped case-insensitively by name
   legs: Leg[]
 }
 
@@ -76,13 +91,13 @@ function shuffled<T>(items: T[], pick: (max: number) => number): T[] {
 /** Builds a full 3-leg elimination race once, synchronously, from the current player list and a
  * random int source `pick(max)` in [0,max). Everything after this is pure elapsed-time replay
  * (see deriveRace) -- no further randomness is ever needed. */
-export function buildRace(players: string[], pick: (max: number) => number): Leg[] {
+export function buildRace(players: JoinedPlayer[], pick: (max: number) => number): Leg[] {
   const float = () => pick(10_001) / 10_000
-  // Typed as {name,color} throughout -- `lane` is always re-derived from the per-leg map index
-  // below (never read off `group` itself), so it must not appear in this shape at all, or
-  // reassigning `group` further down (to the same {name,color} shape) becomes a type error.
-  let group: { name: string; color: string }[] = shuffled(players, pick).map((name, index) => ({
-    name, color: COLORS[index % COLORS.length],
+  // Typed as {name,platform,color} throughout -- `lane` is always re-derived from the per-leg map
+  // index below (never read off `group` itself), so it must not appear in this shape at all, or
+  // reassigning `group` further down (to the same shape) becomes a type error.
+  let group: { name: string; platform: Platform; color: string }[] = shuffled(players, pick).map((player, index) => ({
+    name: player.name, platform: player.platform, color: COLORS[index % COLORS.length],
   }))
 
   return PACE.map((duration, index) => {
@@ -108,7 +123,7 @@ export function buildRace(players: string[], pick: (max: number) => number): Leg
       })
     }
     const keep = final ? 1 : Math.min(rank.length, Math.max(2, Math.ceil(rank.length * (index === 0 ? 0.56 : 0.45))))
-    group = rank.slice(0, keep).map(({ name, color }) => ({ name, color }))
+    group = rank.slice(0, keep).map(({ name, platform, color }) => ({ name, platform, color }))
     return { racers, rank, out: final ? [] : rank.slice(keep).map(r => r.name), duration, final }
   })
 }
@@ -122,6 +137,7 @@ export function progress(racer: Racer, time: number): number {
 
 export type RacerFrame = {
   name: string
+  platform: Platform
   color: string
   lane: number
   progress: number
@@ -133,7 +149,7 @@ export type RaceFrame = {
   index: number
   stopped: boolean
   racers: RacerFrame[]
-  leaders: string[]
+  leaders: JoinedPlayer[]
   final: boolean
   out: string[]
   remaining: number
@@ -143,7 +159,7 @@ export type DerivedRace = {
   displayPhase: StreamRacesDisplayPhase
   race: RaceFrame | null
   eliminated: string[]
-  winner: string | null
+  winner: JoinedPlayer | null
 }
 
 /** Reconstructs the current animation frame purely from the stored snapshot + wall-clock time --
@@ -165,15 +181,15 @@ export function deriveRace(stored: StreamRacesState, now: number): DerivedRace {
 
   const racers: RacerFrame[] = leg.racers.map(racer => ({
     name: racer.name,
+    platform: racer.platform,
     color: racer.color,
     lane: racer.lane,
     progress: progress(racer, at),
     delayed: !stopped && Math.floor((at / racer.driveMs) * INTERVALS) === racer.delayBeat,
     out: stopped && leg.out.includes(racer.name),
   }))
-  const leaders = (
-    at === leg.duration ? leg.rank.map(r => r.name) : racers.slice().sort((a, b) => b.progress - a.progress).map(r => r.name)
-  ).slice(0, 3)
+  const byProgress = () => racers.slice().sort((a, b) => b.progress - a.progress).map(r => ({ name: r.name, platform: r.platform }))
+  const leaders = (at === leg.duration ? leg.rank.map(r => ({ name: r.name, platform: r.platform })) : byProgress()).slice(0, 3)
   const eliminated = stored.legs.slice(0, index + (stopped ? 1 : 0)).flatMap(part => part.out)
 
   return {
@@ -184,7 +200,7 @@ export function deriveRace(stored: StreamRacesState, now: number): DerivedRace {
       remaining: stopped ? leg.racers.length - leg.out.length : leg.racers.length,
     },
     eliminated,
-    winner: raceOver ? leg.rank[0].name : null,
+    winner: raceOver ? { name: leg.rank[0].name, platform: leg.rank[0].platform } : null,
   }
 }
 

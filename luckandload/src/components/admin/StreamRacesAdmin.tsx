@@ -6,7 +6,7 @@ import toast from 'react-hot-toast'
 import { Card, CardContent, CardHeader } from '@/components/ui/Card'
 import { StreamRacesStage } from '@/components/overlay/StreamRacesStage'
 import {
-  EMPTY_STREAM_RACES, GAMES, type StreamRacesGame, type StreamRacesResponse,
+  EMPTY_STREAM_RACES, GAMES, PLATFORM_COLORS, type StreamRacesGame, type StreamRacesResponse,
 } from '@/lib/streamRaces'
 
 // Admin tab for the Stream Races giveaway. Open entries, viewers join by typing the round's
@@ -151,12 +151,13 @@ export function StreamRacesAdmin() {
           <div className="mx-auto max-w-2xl">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Players ({players.length})</p>
             <ul className="flex flex-wrap gap-2">
-              {players.map(name => (
+              {players.map(({ name, platform }) => (
                 <li
                   key={name}
-                  className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-surface-800 py-1 pl-3 pr-1.5 text-sm text-white"
+                  className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-surface-800 py-1 pl-3 pr-1.5 text-sm"
                 >
-                  {name}
+                  <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: PLATFORM_COLORS[platform] }} />
+                  <span style={{ color: PLATFORM_COLORS[platform] }}>{name}</span>
                   <button
                     type="button"
                     disabled={busy}

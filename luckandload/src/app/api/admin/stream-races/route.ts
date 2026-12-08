@@ -5,7 +5,7 @@ import { authOptions } from '@/lib/auth'
 import { createAdminClient } from '@/lib/supabase'
 import { SITE_URL } from '@/lib/guides'
 import {
-  buildRace, EMPTY_STREAM_RACES, MAX_PLAYERS, SAMPLE_NAMES, STREAM_RACES_ID,
+  buildRace, EMPTY_STREAM_RACES, MAX_PLAYERS, STREAM_RACES_ID, sampleJoinedPlayers,
   type StreamRacesGame, type StreamRacesState,
 } from '@/lib/streamRaces'
 
@@ -66,15 +66,15 @@ export async function POST(req: Request) {
       }
       case 'addTestRacers': {
         if (current.phase !== 'open') return NextResponse.json({ error: 'Open entries first.' }, { status: 400 })
-        const existing = new Set(current.players.map(p => p.toLowerCase()))
-        const toAdd = SAMPLE_NAMES.filter(n => !existing.has(n.toLowerCase()))
+        const existing = new Set(current.players.map(p => p.name.toLowerCase()))
+        const toAdd = sampleJoinedPlayers().filter(p => !existing.has(p.name.toLowerCase()))
         const next: StreamRacesState = { ...current, players: [...current.players, ...toAdd].slice(0, MAX_PLAYERS) }
         await save(next)
         return NextResponse.json({ ok: true, state: next })
       }
       case 'removePlayer': {
         const name = typeof body?.name === 'string' ? body.name : ''
-        const next: StreamRacesState = { ...current, players: current.players.filter(p => p.toLowerCase() !== name.toLowerCase()) }
+        const next: StreamRacesState = { ...current, players: current.players.filter(p => p.name.toLowerCase() !== name.toLowerCase()) }
         await save(next)
         return NextResponse.json({ ok: true, state: next })
       }
