@@ -4,8 +4,9 @@ import { useCallback, useEffect, useState } from 'react'
 import { Flag, Play, Shuffle, RotateCcw, Plus, X, Copy, ChevronDown } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { Card, CardContent, CardHeader } from '@/components/ui/Card'
+import { StreamRacesStage } from '@/components/overlay/StreamRacesStage'
 import {
-  GAMES, type StreamRacesGame, type StreamRacesResponse,
+  EMPTY_STREAM_RACES, GAMES, type StreamRacesGame, type StreamRacesResponse,
 } from '@/lib/streamRaces'
 
 // Admin tab for the Stream Races giveaway. Open entries, viewers join by typing the round's
@@ -13,6 +14,7 @@ import {
 // Reroll the race live. The overlay (/overlay/stream-races) picks everything up within ~2 seconds.
 export function StreamRacesAdmin() {
   const [state, setState] = useState<StreamRacesResponse | null>(null)
+  const [offsetMs, setOffsetMs] = useState(0) // server clock minus this PC's clock
   const [failed, setFailed] = useState(false)
   const [busy, setBusy] = useState(false)
   const [game, setGame] = useState<StreamRacesGame>('getaway')
@@ -27,7 +29,9 @@ export function StreamRacesAdmin() {
       return
     }
     setFailed(false)
-    setState(await res.json())
+    const data: StreamRacesResponse = await res.json()
+    setOffsetMs(Date.parse(data.serverNow) - Date.now())
+    setState(data)
   }, [])
 
   useEffect(() => {
@@ -88,11 +92,13 @@ export function StreamRacesAdmin() {
           Stream Races
         </h2>
         <p className="pt-1 text-xs text-slate-500">
-          Viewers type the keyword in Kick/Twitch chat to join. OBS browser source:{' '}
-          <code>luckandloadtv.com/overlay/stream-races</code>, 1280×720.
+          Viewers type the keyword in Kick/Twitch chat to join. Capture this tab directly on
+          stream (window/tab capture) to show the race -- no separate OBS source needed.
         </p>
       </CardHeader>
       <CardContent className="space-y-6">
+        <StreamRacesStage state={state ?? EMPTY_STREAM_RACES} offsetMs={offsetMs} className="aspect-video w-full" />
+
         <div className="mx-auto grid max-w-2xl gap-3 sm:grid-cols-[1fr_1fr_auto]">
           <label className="text-xs text-slate-400">
             Game
