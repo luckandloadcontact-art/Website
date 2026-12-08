@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import {
   LayoutDashboard, Users, Megaphone, Trophy,
   Plus, Save, Trash2, RefreshCw, TrendingUp, Shield, Swords, History, Camera, ChevronDown, Instagram,
-  Lightbulb, Check, X, Eye, EyeOff
+  Lightbulb, Check, X, Eye, EyeOff, Flag
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader } from '@/components/ui/Card'
@@ -24,13 +24,14 @@ import { PlayerAvatar } from '@/components/leaderboard/PlayerAvatar'
 import { ChatVsAdmin } from '@/components/admin/ChatVsAdmin'
 import { LuckAndLoadVsHypeAdmin } from '@/components/admin/LuckAndLoadVsHypeAdmin'
 import { WordBanAdmin } from '@/components/admin/WordBanAdmin'
+import { StreamRacesAdmin } from '@/components/admin/StreamRacesAdmin'
 import toast from 'react-hot-toast'
 
 type AdminTab =
   | 'overview' | 'users' | 'announcements' | 'events' | 'leaderboard' | 'growth' | 'suggestions'
-  | 'chatvs' | 'lvh' | 'wordban'
+  | 'chatvs' | 'lvh' | 'wordban' | 'races'
 // The only tabs mods see.
-const MOD_TABS: AdminTab[] = ['events', 'chatvs', 'lvh', 'wordban']
+const MOD_TABS: AdminTab[] = ['events', 'chatvs', 'lvh', 'wordban', 'races']
 
 function formatUsd(amount: number) {
   return `$${Math.round(amount).toLocaleString('en-US')}`
@@ -385,6 +386,7 @@ function AdminPageInner() {
     { key: 'chatvs', label: 'Chat vs L&L', icon: <Swords size={15} /> },
     { key: 'lvh', label: '🎄 LL vs Hype', icon: <Swords size={15} /> },
     { key: 'wordban', label: 'Word ban', icon: <X size={15} /> },
+    { key: 'races', label: 'Stream Races', icon: <Flag size={15} /> },
   ]
 
   const currentMonth = growth?.months[0]
@@ -1042,6 +1044,7 @@ function AdminPageInner() {
         {tab === 'chatvs' && <ChatVsAdmin />}
         {tab === 'lvh' && <LuckAndLoadVsHypeAdmin />}
         {tab === 'wordban' && <WordBanAdmin />}
+        {tab === 'races' && <StreamRacesAdmin />}
 
         {/* Slot Wheel suggestions */}
         {tab === 'suggestions' && !suggestions && (

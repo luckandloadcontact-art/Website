@@ -1,0 +1,74 @@
+import { NextResponse } from 'next/server'
+import { createAdminClient } from '@/lib/supabase'
+import {
+  EMPTY_STREAM_RACES, MAX_PLAYERS, STREAM_RACES_ID, USERNAME_PATTERN, matchesKeyword,
+  type StreamRacesState,
+} from '@/lib/streamRaces'
+
+export const dynamic = 'force-dynamic'
+
+// Called by Streamer.bot (not a browser) whenever a Kick or Twitch chat message comes in, while
+// a round is open. Secret-header auth, same pattern as the cron routes -- this has no session to
+// check, and Streamer.bot sends no Origin header, so the hype-click route's same-origin check
+// doesn't apply here.
+type JoinReason = 'not-open' | 'invalid-name' | 'no-match' | 'duplicate' | 'full' | 'conflict'
+
+function respond(joined: boolean, round: number, playerCount: number, reason?: JoinReason) {
+  return NextResponse.json({ joined, round, playerCount, ...(reason ? { reason } : {}) })
+}
+
+function parse(data: unknown): StreamRacesState {
+  return { ...EMPTY_STREAM_RACES, ...((data as Partial<StreamRacesState>) ?? {}) }
+}
+
+export async function POST(req: Request) {
+  const secret = req.headers.get('x-streamerbot-secret')
+  if (!process.env.STREAMERBOT_SECRET || secret !== process.env.STREAMERBOT_SECRET) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 401 })
+  }
+
+  const body = await req.json().catch(() => null)
+  const username = typeof body?.username === 'string' ? body.username.trim() : ''
+  const message = typeof body?.message === 'string' ? body.message : ''
+  if (!username || !message) return NextResponse.json({ error: 'Missing username or message.' }, { status: 400 })
+
+  const supabase = createAdminClient()
+
+  // Cheap path first: most chat messages arrive while no round is open at all, so the common
+  // case never pays for the read-modify-write retry loop below, only this one read.
+  const peek = await supabase.from('overlay_state').select('data').eq('id', STREAM_RACES_ID).maybeSingle()
+  const peekState = parse(peek.data?.data)
+  if (peekState.phase !== 'open') return respond(false, peekState.id, peekState.players.length, 'not-open')
+  if (!USERNAME_PATTERN.test(username)) return respond(false, peekState.id, peekState.players.length, 'invalid-name')
+  if (!matchesKeyword(message, peekState.keyword)) return respond(false, peekState.id, peekState.players.length, 'no-match')
+
+  // Optimistic-concurrency retry (same technique as /api/puzzle/guess): several chat joins can
+  // land within milliseconds of each other, each appending to the same players array.
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const { data, error } = await supabase
+      .from('overlay_state')
+      .select('data, updated_at')
+      .eq('id', STREAM_RACES_ID)
+      .maybeSingle()
+    if (error || !data) return NextResponse.json({ error: error?.message ?? 'Round not found.' }, { status: 500 })
+
+    const state = parse(data.data)
+    if (state.phase !== 'open') return respond(false, state.id, state.players.length, 'not-open')
+    if (state.players.some(p => p.toLowerCase() === username.toLowerCase())) {
+      return respond(false, state.id, state.players.length, 'duplicate')
+    }
+    if (state.players.length >= MAX_PLAYERS) return respond(false, state.id, state.players.length, 'full')
+
+    const nextPlayers = [...state.players, username]
+    const { data: updated, error: writeError } = await supabase
+      .from('overlay_state')
+      .update({ data: { ...state, players: nextPlayers }, updated_at: new Date().toISOString() })
+      .eq('id', STREAM_RACES_ID)
+      .eq('updated_at', data.updated_at)
+      .select('data')
+    if (writeError) return NextResponse.json({ error: writeError.message }, { status: 500 })
+    if (updated && updated.length > 0) return respond(true, state.id, nextPlayers.length)
+    // Lost the race against a concurrent join -- loop and retry against the fresh row.
+  }
+  return respond(false, peekState.id, peekState.players.length, 'conflict')
+}
