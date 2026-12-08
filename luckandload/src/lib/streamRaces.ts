@@ -80,10 +80,14 @@ export const PACE = [10_000, 10_000, 14_000] // nominal ms per leg -- a leg can 
 export const CHECKPOINT_MS = 4_000
 const INTERVALS = 10
 // A racer "finishes" a leg once their raw cumulative speed reaches this many units. Average speed
-// across a beat is ~1.0 (range 0.58-1.42), so a racer with no crate typically finishes close to
-// the full nominal duration -- faster if lucky, and a crate (see below) can push them past it
-// entirely (DNF -- they just don't reach the line in time, i.e. eliminated).
-const TRACK_UNITS = INTERVALS
+// per beat is ~1.0 (range 0.58-1.42) over 10 beats, so setting this to 10 (one unit per beat) would
+// mean roughly HALF of all racers -- even with no crate at all -- mathematically can't reach it
+// within the leg, which defeats the "the car must reach the line" requirement entirely. Set low
+// enough that an un-delayed racer reaches it almost every time (every single beat alone already
+// covers at least 0.58 units, so 6 is comfortably reachable even on a run of bad luck), while a
+// crate (costing ~1.9 units across its two stalled beats, see STALL_SPEED) still meaningfully
+// risks a DNF -- a real, but not guaranteed, elimination risk.
+const TRACK_UNITS = 6
 // Lowered from the original 0.65 because a crate is now twice as long (two stalled beats instead
 // of one) and much slower (0.05 vs the old 0.10) -- more punishing per hit, so it needs to land
 // less often to keep legs from feeling like a slog.
