@@ -62,7 +62,10 @@ export async function POST(req: Request) {
 
     const state = parse(data.data)
     if (state.phase !== 'open') return respond(false, state.id, state.players.length, 'not-open')
-    if (state.players.some(p => p.name.toLowerCase() === username.toLowerCase())) {
+    // Per-platform, not just per-name: Twitch and Kick accounts are unrelated identities, so the
+    // same display name can legitimately join once from each (this also covers Kristian/Simon
+    // testing under their own name on both sites at once).
+    if (state.players.some(p => p.name.toLowerCase() === username.toLowerCase() && p.platform === platform)) {
       return respond(false, state.id, state.players.length, 'duplicate')
     }
     if (state.players.length >= MAX_PLAYERS) return respond(false, state.id, state.players.length, 'full')
