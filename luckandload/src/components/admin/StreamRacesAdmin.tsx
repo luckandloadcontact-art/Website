@@ -104,39 +104,6 @@ export function StreamRacesAdmin() {
       <CardContent className="space-y-6">
         <StreamRacesStage state={state ?? EMPTY_STREAM_RACES} offsetMs={offsetMs} className="aspect-video w-full" />
 
-        <div className="mx-auto grid max-w-2xl gap-3 sm:grid-cols-[1fr_1fr_auto]">
-          <label className="text-xs text-slate-400">
-            Game
-            <select
-              value={game}
-              onChange={e => setGame(e.target.value as StreamRacesGame)}
-              className="mt-1 w-full rounded-lg border border-white/10 bg-surface-800 px-3 py-2 text-sm text-white focus:border-brand-500/50 focus:outline-none"
-            >
-              {Object.entries(GAMES).map(([key, g]) => (
-                <option key={key} value={key}>{g.title}</option>
-              ))}
-            </select>
-          </label>
-          <label className="text-xs text-slate-400">
-            Keyword
-            <input
-              value={keyword}
-              onChange={e => setKeyword(e.target.value)}
-              maxLength={30}
-              placeholder="hype"
-              className="mt-1 w-full rounded-lg border border-white/10 bg-surface-800 px-3 py-2 text-sm text-white placeholder:text-slate-600 focus:border-brand-500/50 focus:outline-none"
-            />
-          </label>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => send('open', { game, keyword })}
-            className="mt-1 self-end rounded-xl bg-hype px-5 py-2.5 text-sm font-bold text-surface-950 transition-colors hover:bg-hype/85 disabled:opacity-40 sm:mt-0"
-          >
-            Open entries
-          </button>
-        </div>
-
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             Round #{state?.id ?? 0} · {GAMES[state?.game ?? 'getaway'].title} · Keyword &quot;{state?.keyword ?? 'hype'}&quot;
@@ -147,32 +114,6 @@ export function StreamRacesAdmin() {
             {phase === 'running' && 'Race running…'}
           </p>
         </div>
-
-        {players.length > 0 && (
-          <div className="mx-auto max-w-2xl">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Players ({players.length})</p>
-            <ul className="flex flex-wrap gap-2">
-              {players.map(({ name, platform }) => (
-                <li
-                  key={name}
-                  className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-surface-800 py-1 pl-3 pr-1.5 text-sm"
-                >
-                  <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: PLATFORM_COLORS[platform] }} />
-                  <span style={{ color: PLATFORM_COLORS[platform] }}>{name}</span>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() => send('removePlayer', { name })}
-                    className="rounded p-0.5 text-slate-500 transition-colors hover:text-red-400 disabled:opacity-40"
-                    aria-label={`Remove ${name}`}
-                  >
-                    <X size={13} />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
 
         <div className="flex flex-wrap justify-center gap-3">
           <button
@@ -206,6 +147,65 @@ export function StreamRacesAdmin() {
             className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-2.5 text-sm font-semibold text-red-400 transition-colors hover:bg-red-500/10 disabled:opacity-40"
           >
             <RotateCcw size={14} /> Reset
+          </button>
+        </div>
+
+        {players.length > 0 && (
+          <div className="mx-auto max-w-2xl">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Players ({players.length})</p>
+            <ul className="flex flex-wrap gap-2">
+              {players.map(({ name, platform }) => (
+                <li
+                  key={name}
+                  className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-surface-800 py-1 pl-3 pr-1.5 text-sm"
+                >
+                  <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: PLATFORM_COLORS[platform] }} />
+                  <span style={{ color: PLATFORM_COLORS[platform] }}>{name}</span>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => send('removePlayer', { name })}
+                    className="rounded p-0.5 text-slate-500 transition-colors hover:text-red-400 disabled:opacity-40"
+                    aria-label={`Remove ${name}`}
+                  >
+                    <X size={13} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className="mx-auto grid max-w-2xl gap-3 border-t border-white/10 pt-6 sm:grid-cols-[1fr_1fr_auto]">
+          <label className="text-xs text-slate-400">
+            Game
+            <select
+              value={game}
+              onChange={e => setGame(e.target.value as StreamRacesGame)}
+              className="mt-1 w-full rounded-lg border border-white/10 bg-surface-800 px-3 py-2 text-sm text-white focus:border-brand-500/50 focus:outline-none"
+            >
+              {Object.entries(GAMES).map(([key, g]) => (
+                <option key={key} value={key}>{g.title}</option>
+              ))}
+            </select>
+          </label>
+          <label className="text-xs text-slate-400">
+            Keyword
+            <input
+              value={keyword}
+              onChange={e => setKeyword(e.target.value)}
+              maxLength={30}
+              placeholder="hype"
+              className="mt-1 w-full rounded-lg border border-white/10 bg-surface-800 px-3 py-2 text-sm text-white placeholder:text-slate-600 focus:border-brand-500/50 focus:outline-none"
+            />
+          </label>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => send('open', { game, keyword })}
+            className="mt-1 self-end rounded-xl bg-hype px-5 py-2.5 text-sm font-bold text-surface-950 transition-colors hover:bg-hype/85 disabled:opacity-40 sm:mt-0"
+          >
+            Open entries
           </button>
         </div>
 

@@ -70,6 +70,15 @@ export function StreamRacesStage({
               >
                 {derived.winner.name}
               </h1>
+              {derived.podium.length > 1 && (
+                <p className="mt-1 flex gap-4 text-lg font-bold">
+                  {derived.podium.slice(1).map((p, i) => (
+                    <span key={p.name} style={{ color: PLATFORM_COLORS[p.platform] }}>
+                      {i + 2}. {p.name}
+                    </span>
+                  ))}
+                </p>
+              )}
             </>
           )}
         </div>

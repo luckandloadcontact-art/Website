@@ -218,6 +218,7 @@ export type DerivedRace = {
   race: RaceFrame | null
   eliminated: string[]
   winner: JoinedPlayer | null
+  podium: JoinedPlayer[] // top 3 for the winner screen, [] until the race is actually over
 }
 
 /** Reconstructs the current animation frame purely from the stored snapshot + wall-clock time --
@@ -225,7 +226,7 @@ export type DerivedRace = {
  * this with their own locally-driven `now` (via requestAnimationFrame) between polls. */
 export function deriveRace(stored: StreamRacesState, now: number): DerivedRace {
   if (stored.phase !== 'running' || !stored.started || stored.legs.length === 0) {
-    return { displayPhase: stored.phase, race: null, eliminated: [], winner: null }
+    return { displayPhase: stored.phase, race: null, eliminated: [], winner: null, podium: [] }
   }
   const started = Date.parse(stored.started)
   const elapsed = Math.max(0, now - started)
@@ -278,7 +279,17 @@ export function deriveRace(stored: StreamRacesState, now: number): DerivedRace {
       remaining: stopped ? leg.keep : leg.racers.length,
     },
     eliminated,
-    winner: raceOver ? { name: leg.rank[0].name, platform: leg.rank[0].platform } : null,
+    // Whoever actually crossed the line ranks above anyone who didn't, even if that reshuffles the
+    // precomputed order -- it would look wrong to crown a car "winner" that never reached the
+    // checkered line (a rare case now that TRACK_UNITS is comfortably reachable, but still possible
+    // if everyone in the final has terrible luck). Ties within each group keep their original order.
+    ...(() => {
+      if (!raceOver) return { winner: null, podium: [] }
+      const finished = leg.rank.filter(r => progress(r, leg.duration) >= 1)
+      const notFinished = leg.rank.filter(r => progress(r, leg.duration) < 1)
+      const podiumOrder = [...finished, ...notFinished].slice(0, 3).map(r => ({ name: r.name, platform: r.platform }))
+      return { winner: podiumOrder[0], podium: podiumOrder }
+    })(),
   }
 }
 
