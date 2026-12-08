@@ -80,8 +80,12 @@ export function StreamRacesAdmin() {
 
   const phase = state?.phase ?? 'idle'
   const players = state?.players ?? []
+  // Uses System.Net.WebClient (always available, part of core System.dll) rather than
+  // HttpClient (System.Net.Http.dll) -- Streamer.bot's inline C# editor doesn't auto-reference
+  // System.Net.Http, and its References tab only accepts browsing to a .dll file on disk, which
+  // is a confusing extra step for a non-developer. WebClient needs no extra reference at all.
   const snippet = setup?.secret
-    ? `using System.Net.Http;\nusing System.Text;\n\npublic class CPHInline\n{\n    private static readonly HttpClient client = new HttpClient();\n\n    public bool Execute()\n    {\n        CPH.TryGetArg("user", out string user);\n        CPH.TryGetArg("message", out string message);\n        if (string.IsNullOrEmpty(user) || string.IsNullOrEmpty(message)) return true;\n\n        try\n        {\n            var json = "{\\"username\\":\\"" + user.Replace("\\"", "") + "\\",\\"message\\":\\"" + message.Replace("\\"", "") + "\\"}";\n            var content = new StringContent(json, Encoding.UTF8, "application/json");\n            var request = new HttpRequestMessage(HttpMethod.Post, "${setup.joinUrl}") { Content = content };\n            request.Headers.Add("x-streamerbot-secret", "${setup.secret}");\n            client.SendAsync(request).Wait(3000);\n        }\n        catch\n        {\n            // Never let a network hiccup break other chat actions.\n        }\n\n        return true;\n    }\n}`
+    ? `using System.Net;\n\npublic class CPHInline\n{\n    public bool Execute()\n    {\n        CPH.TryGetArg("user", out string user);\n        CPH.TryGetArg("message", out string message);\n        if (string.IsNullOrEmpty(user) || string.IsNullOrEmpty(message)) return true;\n\n        try\n        {\n            var json = "{\\"username\\":\\"" + user.Replace("\\"", "") + "\\",\\"message\\":\\"" + message.Replace("\\"", "") + "\\"}";\n            using (var client = new WebClient())\n            {\n                client.Headers.Add("Content-Type", "application/json");\n                client.Headers.Add("x-streamerbot-secret", "${setup.secret}");\n                client.UploadString("${setup.joinUrl}", "POST", json);\n            }\n        }\n        catch\n        {\n            // Never let a network hiccup break other chat actions.\n        }\n\n        return true;\n    }\n}`
     : null
 
   return (

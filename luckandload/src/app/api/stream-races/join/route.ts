@@ -13,7 +13,12 @@ export const dynamic = 'force-dynamic'
 // doesn't apply here.
 type JoinReason = 'not-open' | 'invalid-name' | 'no-match' | 'duplicate' | 'full' | 'conflict'
 
+// Logged while we're first wiring up Streamer.bot -- this endpoint gets at most a few calls per
+// minute even on a busy stream, so this costs nothing and is the only way to see WHY a join was
+// rejected (Streamer.bot's own C# action deliberately swallows all errors so a network hiccup
+// never breaks other chat actions, so nothing shows up on that side either).
 function respond(joined: boolean, round: number, playerCount: number, reason?: JoinReason) {
+  console.log('[stream-races/join]', { joined, round, playerCount, reason })
   return NextResponse.json({ joined, round, playerCount, ...(reason ? { reason } : {}) })
 }
 
@@ -24,12 +29,14 @@ function parse(data: unknown): StreamRacesState {
 export async function POST(req: Request) {
   const secret = req.headers.get('x-streamerbot-secret')
   if (!process.env.STREAMERBOT_SECRET || secret !== process.env.STREAMERBOT_SECRET) {
+    console.log('[stream-races/join] rejected: bad or missing secret header')
     return NextResponse.json({ error: 'Forbidden' }, { status: 401 })
   }
 
   const body = await req.json().catch(() => null)
   const username = typeof body?.username === 'string' ? body.username.trim() : ''
   const message = typeof body?.message === 'string' ? body.message : ''
+  console.log('[stream-races/join] received', { username, message })
   if (!username || !message) return NextResponse.json({ error: 'Missing username or message.' }, { status: 400 })
 
   const supabase = createAdminClient()
