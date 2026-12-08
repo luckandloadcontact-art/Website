@@ -66,7 +66,9 @@ function shuffled<T>(items: T[], pick: (max: number) => number): T[] {
   const copy = items.slice()
   for (let i = copy.length - 1; i > 0; i--) {
     const j = pick(i + 1)
-    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+    const temp = copy[i]
+    copy[i] = copy[j]
+    copy[j] = temp
   }
   return copy
 }
@@ -76,7 +78,12 @@ function shuffled<T>(items: T[], pick: (max: number) => number): T[] {
  * (see deriveRace) -- no further randomness is ever needed. */
 export function buildRace(players: string[], pick: (max: number) => number): Leg[] {
   const float = () => pick(10_001) / 10_000
-  let group = shuffled(players, pick).map((name, index) => ({ name, lane: index, color: COLORS[index % COLORS.length] }))
+  // Typed as {name,color} throughout -- `lane` is always re-derived from the per-leg map index
+  // below (never read off `group` itself), so it must not appear in this shape at all, or
+  // reassigning `group` further down (to the same {name,color} shape) becomes a type error.
+  let group: { name: string; color: string }[] = shuffled(players, pick).map((name, index) => ({
+    name, color: COLORS[index % COLORS.length],
+  }))
 
   return PACE.map((duration, index) => {
     const final = index === PACE.length - 1
