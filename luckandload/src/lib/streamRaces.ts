@@ -75,8 +75,11 @@ export const EMPTY_STREAM_RACES: StreamRacesState = {
 }
 
 const COLORS = ['#59edb0', '#ffd273', '#2dd4d4', '#ffa8c7', '#7de9fc', '#d4b33a', '#c3ed70', '#1ce479']
-export const PACE = [10_000, 10_000, 14_000] // nominal ms per leg -- a leg can end EARLIER than this
-// (once enough racers actually cross the line), never later.
+// Nominal ms per leg -- a leg can end EARLIER than this (once enough racers actually cross the
+// line), never later. Only controls how long each "beat" of racing takes in real time; raising it
+// slows the whole race down for suspense without touching the reachability math (TRACK_UNITS,
+// DELAY_CHANCE etc. are all in beat-units, not ms).
+export const PACE = [16_000, 16_000, 22_000]
 export const CHECKPOINT_MS = 4_000
 const INTERVALS = 10
 // A racer "finishes" a leg once their raw cumulative speed reaches this many units. Average speed
