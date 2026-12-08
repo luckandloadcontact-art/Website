@@ -80,12 +80,13 @@ export function StreamRacesAdmin() {
 
   const phase = state?.phase ?? 'idle'
   const players = state?.players ?? []
-  // Uses System.Net.WebClient (always available, part of core System.dll) rather than
-  // HttpClient (System.Net.Http.dll) -- Streamer.bot's inline C# editor doesn't auto-reference
-  // System.Net.Http, and its References tab only accepts browsing to a .dll file on disk, which
-  // is a confusing extra step for a non-developer. WebClient needs no extra reference at all.
+  // Confirmed working in Streamer.bot v1.0.7: needs explicit References added (mscorlib.dll,
+  // System.Net.Http.dll, System.dll, all from C:\Windows\Microsoft.NET\Framework64\v4.0.30319\)
+  // since its inline C# editor doesn't auto-reference anything beyond the bare minimum. Detects
+  // Twitch vs Kick from the trigger's own "_source" argument so one shared sub-action (on both
+  // the Twitch and Kick Chat Message triggers) can tag each join with the right platform.
   const snippet = setup?.secret
-    ? `using System.Net;\n\npublic class CPHInline\n{\n    public bool Execute()\n    {\n        CPH.TryGetArg("user", out string user);\n        CPH.TryGetArg("message", out string message);\n        if (string.IsNullOrEmpty(user) || string.IsNullOrEmpty(message)) return true;\n\n        try\n        {\n            var json = "{\\"username\\":\\"" + user.Replace("\\"", "") + "\\",\\"message\\":\\"" + message.Replace("\\"", "") + "\\"}";\n            using (var client = new WebClient())\n            {\n                client.Headers.Add("Content-Type", "application/json");\n                client.Headers.Add("x-streamerbot-secret", "${setup.secret}");\n                client.UploadString("${setup.joinUrl}", "POST", json);\n            }\n        }\n        catch\n        {\n            // Never let a network hiccup break other chat actions.\n        }\n\n        return true;\n    }\n}`
+    ? `using System;\nusing System.Net.Http;\nusing System.Text;\n\npublic class CPHInline\n{\n    private static readonly HttpClient client = new HttpClient();\n\n    public bool Execute()\n    {\n        CPH.TryGetArg("user", out string user);\n        CPH.TryGetArg("message", out string message);\n        CPH.TryGetArg("_source", out string source);\n        if (string.IsNullOrEmpty(user) || string.IsNullOrEmpty(message)) return true;\n\n        var platform = (source != null && source.ToLower().Contains("kick")) ? "kick" : "twitch";\n\n        try\n        {\n            var json = "{\\"username\\":\\"" + user.Replace("\\"", "") + "\\",\\"message\\":\\"" + message.Replace("\\"", "") + "\\",\\"platform\\":\\"" + platform + "\\"}";\n            var content = new StringContent(json, Encoding.UTF8, "application/json");\n            var request = new HttpRequestMessage(HttpMethod.Post, "${setup.joinUrl}") { Content = content };\n            request.Headers.Add("x-streamerbot-secret", "${setup.secret}");\n            client.SendAsync(request).Wait(3000);\n        }\n        catch\n        {\n            // Never let a network hiccup break other chat actions.\n        }\n\n        return true;\n    }\n}`
     : null
 
   return (
