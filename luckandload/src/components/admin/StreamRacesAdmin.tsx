@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { Flag, Play, Shuffle, RotateCcw, Plus, X, Copy, ChevronDown } from 'lucide-react'
+import { Flag, Play, Shuffle, RotateCcw, Plus, X, Copy, ChevronDown, Ban } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { Card, CardContent, CardHeader } from '@/components/ui/Card'
 import { StreamRacesStage } from '@/components/overlay/StreamRacesStage'
@@ -19,8 +19,9 @@ export function StreamRacesAdmin() {
   const [busy, setBusy] = useState(false)
   const [game, setGame] = useState<StreamRacesGame>('cargo')
   const [keyword, setKeyword] = useState('hype')
-  const [setup, setSetup] = useState<{ joinUrl: string; secret: string | null } | null>(null)
+  const [setup, setSetup] = useState<{ joinUrl: string; secret: string | null; blacklist: string[] } | null>(null)
   const [showSetup, setShowSetup] = useState(false)
+  const [blacklistInput, setBlacklistInput] = useState('')
 
   const load = useCallback(async () => {
     const res = await fetch('/api/stream-races', { cache: 'no-store' })
@@ -40,12 +41,16 @@ export function StreamRacesAdmin() {
     return () => clearInterval(poll)
   }, [load])
 
-  useEffect(() => {
-    fetch('/api/admin/stream-races', { cache: 'no-store' })
-      .then(res => (res.ok ? res.json() : null))
-      .then(data => data && setSetup(data))
-      .catch(() => {})
+  const loadSetup = useCallback(async () => {
+    try {
+      const res = await fetch('/api/admin/stream-races', { cache: 'no-store' })
+      if (res.ok) setSetup(await res.json())
+    } catch {}
   }, [])
+
+  useEffect(() => {
+    loadSetup()
+  }, [loadSetup])
 
   async function send(action: string, extra?: Record<string, unknown>) {
     setBusy(true)
@@ -62,6 +67,25 @@ export function StreamRacesAdmin() {
     } catch (err) {
       toast.error(err instanceof Error && err.message ? err.message : 'Could not update Stream Races')
       return false
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function sendBlacklist(action: 'blacklistAdd' | 'blacklistRemove', name: string) {
+    setBusy(true)
+    try {
+      const res = await fetch('/api/admin/stream-races', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, name }),
+      })
+      const body = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(body?.error)
+      // blacklistAdd can also drop the name from the current lobby, so refresh both.
+      await Promise.all([loadSetup(), load()])
+    } catch (err) {
+      toast.error(err instanceof Error && err.message ? err.message : 'Could not update the blacklist')
     } finally {
       setBusy(false)
     }
@@ -207,6 +231,61 @@ export function StreamRacesAdmin() {
           >
             Open entries
           </button>
+        </div>
+
+        <div className="mx-auto max-w-2xl rounded-xl border border-white/10 bg-surface-800 p-4">
+          <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
+            <Ban size={14} className="text-red-400" /> Blacklist
+          </p>
+          <p className="mb-3 text-xs text-slate-500">
+            Names here can never join (e.g. chat bots like Botrix). Persists across rounds/resets.
+          </p>
+          <form
+            className="mb-3 flex gap-2"
+            onSubmit={e => {
+              e.preventDefault()
+              const name = blacklistInput.trim()
+              if (!name) return
+              sendBlacklist('blacklistAdd', name)
+              setBlacklistInput('')
+            }}
+          >
+            <input
+              value={blacklistInput}
+              onChange={e => setBlacklistInput(e.target.value)}
+              maxLength={50}
+              placeholder="username"
+              className="w-full rounded-lg border border-white/10 bg-surface-950 px-3 py-2 text-sm text-white placeholder:text-slate-600 focus:border-brand-500/50 focus:outline-none"
+            />
+            <button
+              type="submit"
+              disabled={busy || !blacklistInput.trim()}
+              className="shrink-0 rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/5 disabled:opacity-40"
+            >
+              Add
+            </button>
+          </form>
+          {setup?.blacklist && setup.blacklist.length > 0 && (
+            <ul className="flex flex-wrap gap-2">
+              {setup.blacklist.map(name => (
+                <li
+                  key={name}
+                  className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-surface-950 py-1 pl-3 pr-1.5 text-sm text-red-300"
+                >
+                  {name}
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => sendBlacklist('blacklistRemove', name)}
+                    className="rounded p-0.5 text-slate-500 transition-colors hover:text-red-400 disabled:opacity-40"
+                    aria-label={`Remove ${name} from blacklist`}
+                  >
+                    <X size={13} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div className="mx-auto max-w-2xl rounded-xl border border-white/10 bg-surface-800">

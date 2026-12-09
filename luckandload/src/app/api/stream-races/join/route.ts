@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase'
 import {
-  EMPTY_STREAM_RACES, MAX_PLAYERS, STREAM_RACES_ID, USERNAME_PATTERN, matchesKeyword,
-  type Platform, type StreamRacesState,
+  EMPTY_BLACKLIST, EMPTY_STREAM_RACES, MAX_PLAYERS, STREAM_RACES_BLACKLIST_ID, STREAM_RACES_ID,
+  USERNAME_PATTERN, matchesKeyword, type Blacklist, type Platform, type StreamRacesState,
 } from '@/lib/streamRaces'
 
 export const dynamic = 'force-dynamic'
@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic'
 // a round is open. Secret-header auth, same pattern as the cron routes -- this has no session to
 // check, and Streamer.bot sends no Origin header, so the hype-click route's same-origin check
 // doesn't apply here.
-type JoinReason = 'not-open' | 'invalid-name' | 'no-match' | 'duplicate' | 'full' | 'conflict'
+type JoinReason = 'not-open' | 'invalid-name' | 'blacklisted' | 'no-match' | 'duplicate' | 'full' | 'conflict'
 
 // Logged while we're first wiring up Streamer.bot -- this endpoint gets at most a few calls per
 // minute even on a busy stream, so this costs nothing and is the only way to see WHY a join was
@@ -24,6 +24,10 @@ function respond(joined: boolean, round: number, playerCount: number, reason?: J
 
 function parse(data: unknown): StreamRacesState {
   return { ...EMPTY_STREAM_RACES, ...((data as Partial<StreamRacesState>) ?? {}) }
+}
+
+function parseBlacklist(data: unknown): Blacklist {
+  return { ...EMPTY_BLACKLIST, ...((data as Partial<Blacklist>) ?? {}) }
 }
 
 export async function POST(req: Request) {
@@ -49,6 +53,12 @@ export async function POST(req: Request) {
   if (peekState.phase !== 'open') return respond(false, peekState.id, peekState.players.length, 'not-open')
   if (!USERNAME_PATTERN.test(username)) return respond(false, peekState.id, peekState.players.length, 'invalid-name')
   if (!matchesKeyword(message, peekState.keyword)) return respond(false, peekState.id, peekState.players.length, 'no-match')
+
+  const blacklistRow = await supabase.from('overlay_state').select('data').eq('id', STREAM_RACES_BLACKLIST_ID).maybeSingle()
+  const blacklist = parseBlacklist(blacklistRow.data?.data)
+  if (blacklist.names.some(n => n.toLowerCase() === username.toLowerCase())) {
+    return respond(false, peekState.id, peekState.players.length, 'blacklisted')
+  }
 
   // Optimistic-concurrency retry (same technique as /api/puzzle/guess): several chat joins can
   // land within milliseconds of each other, each appending to the same players array.

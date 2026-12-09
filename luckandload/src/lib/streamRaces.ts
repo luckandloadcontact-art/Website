@@ -6,8 +6,16 @@
 // overlay/admin widgets can share one copy of the algorithm.
 
 export const STREAM_RACES_ID = 'stream-races'
+// A separate, persistent overlay_state row (survives resets/rerolls, unlike the round itself) --
+// names here can never join, e.g. chat bots like Botrix that post messages under their own name.
+export const STREAM_RACES_BLACKLIST_ID = 'stream-races-blacklist'
 export const MAX_PLAYERS = 30
 export const USERNAME_PATTERN = /^[a-z0-9_-]{1,50}$/i
+
+export type Blacklist = { names: string[] }
+// Seeded with the obvious bot-account default; once an admin adds/removes anything, the real
+// stored row takes over completely (including removing "botrix" itself, if ever wanted).
+export const EMPTY_BLACKLIST: Blacklist = { names: ['botrix'] }
 export const SAMPLE_NAMES = [
   'LuckyLina', 'Nordlys', 'ByteBandit', 'VaultVera', 'PixelPanda',
   'Hugo', 'SpinnSander', 'LowkeyLiv', 'GhostMads', 'Nora',

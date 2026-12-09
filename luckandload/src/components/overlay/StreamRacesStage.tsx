@@ -53,8 +53,8 @@ export function StreamRacesStage({
               </h1>
               <p className="text-xl font-bold text-white">{state.players.length} joined</p>
               {state.players.length > 0 && (
-                <p className="flex max-w-3xl flex-wrap justify-center gap-x-3 gap-y-1 text-sm">
-                  {state.players.slice(-14).map(({ name, platform }) => (
+                <p className="flex max-w-4xl flex-wrap justify-center gap-x-3 gap-y-1 text-sm">
+                  {state.players.map(({ name, platform }) => (
                     <span key={name} style={{ color: PLATFORM_COLORS[platform] }}>{name}</span>
                   ))}
                 </p>
@@ -111,10 +111,10 @@ export function StreamRacesStage({
       )}
 
       {derived.displayPhase === 'running' && derived.race?.stopped && (
-        <div className="absolute inset-x-[10%] top-1/2 -translate-y-1/2 rounded-2xl border border-red-500/50 bg-surface-950/95 px-6 py-4 text-center shadow-[0_0_40px_rgba(255,59,74,0.25)]">
+        <div className="absolute inset-x-[8%] top-1/2 max-h-[80%] -translate-y-1/2 overflow-auto rounded-2xl border border-red-500/50 bg-surface-950/95 px-6 py-4 text-center shadow-[0_0_40px_rgba(255,59,74,0.25)]">
           <p className="text-xs font-black uppercase tracking-[0.3em] text-red-400">Eliminated</p>
-          <p className="mt-1.5 truncate text-2xl font-black" style={{ color: DANGER_COLOR }}>
-            {derived.race.out.slice(0, 10).join('  ·  ') || '—'}
+          <p className="mt-1.5 flex flex-wrap justify-center gap-x-3 gap-y-1 text-2xl font-black" style={{ color: DANGER_COLOR }}>
+            {derived.race.out.length > 0 ? derived.race.out.map(name => <span key={name}>{name}</span>) : '—'}
           </p>
         </div>
       )}

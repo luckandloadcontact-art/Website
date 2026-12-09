@@ -5,8 +5,8 @@ import { authOptions } from '@/lib/auth'
 import { createAdminClient } from '@/lib/supabase'
 import { SITE_URL } from '@/lib/guides'
 import {
-  buildRace, EMPTY_STREAM_RACES, MAX_PLAYERS, STREAM_RACES_ID, sampleJoinedPlayers,
-  type StreamRacesGame, type StreamRacesState,
+  buildRace, EMPTY_BLACKLIST, EMPTY_STREAM_RACES, MAX_PLAYERS, STREAM_RACES_BLACKLIST_ID,
+  STREAM_RACES_ID, sampleJoinedPlayers, type Blacklist, type StreamRacesGame, type StreamRacesState,
 } from '@/lib/streamRaces'
 
 export const dynamic = 'force-dynamic'
@@ -35,13 +35,27 @@ async function save(state: StreamRacesState) {
   if (error) throw new Error(error.message)
 }
 
+async function loadBlacklist(): Promise<Blacklist> {
+  const { data } = await createAdminClient().from('overlay_state').select('data').eq('id', STREAM_RACES_BLACKLIST_ID).maybeSingle()
+  return { ...EMPTY_BLACKLIST, ...((data?.data as Partial<Blacklist>) ?? {}) }
+}
+
+async function saveBlacklist(blacklist: Blacklist) {
+  const { error } = await createAdminClient()
+    .from('overlay_state')
+    .upsert({ id: STREAM_RACES_BLACKLIST_ID, data: blacklist, updated_at: new Date().toISOString() })
+  if (error) throw new Error(error.message)
+}
+
 // So the admin tab can render a ready-to-paste Streamer.bot snippet without ever exposing the
-// secret on a public page.
+// secret on a public page, and show/manage the blacklist.
 export async function GET() {
   if (!(await requireStaff())) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  const blacklist = await loadBlacklist()
   return NextResponse.json({
     joinUrl: `${SITE_URL}/api/stream-races/join`,
     secret: process.env.STREAMERBOT_SECRET ?? null,
+    blacklist: blacklist.names,
   })
 }
 
@@ -99,6 +113,26 @@ export async function POST(req: Request) {
         const next: StreamRacesState = { ...EMPTY_STREAM_RACES, id: current.id }
         await save(next)
         return NextResponse.json({ ok: true, state: next })
+      }
+      case 'blacklistAdd': {
+        const name = typeof body?.name === 'string' ? body.name.trim() : ''
+        if (!name) return NextResponse.json({ error: 'Missing name.' }, { status: 400 })
+        const blacklist = await loadBlacklist()
+        const exists = blacklist.names.some(n => n.toLowerCase() === name.toLowerCase())
+        const nextBlacklist: Blacklist = exists ? blacklist : { names: [...blacklist.names, name] }
+        await saveBlacklist(nextBlacklist)
+        // Also drop them from the current lobby if they're already sitting in it.
+        if (current.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+          await save({ ...current, players: current.players.filter(p => p.name.toLowerCase() !== name.toLowerCase()) })
+        }
+        return NextResponse.json({ ok: true, blacklist: nextBlacklist.names })
+      }
+      case 'blacklistRemove': {
+        const name = typeof body?.name === 'string' ? body.name : ''
+        const blacklist = await loadBlacklist()
+        const nextBlacklist: Blacklist = { names: blacklist.names.filter(n => n.toLowerCase() !== name.toLowerCase()) }
+        await saveBlacklist(nextBlacklist)
+        return NextResponse.json({ ok: true, blacklist: nextBlacklist.names })
       }
       default:
         return NextResponse.json({ error: 'Unknown action.' }, { status: 400 })
