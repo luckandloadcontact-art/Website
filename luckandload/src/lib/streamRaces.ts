@@ -22,10 +22,15 @@ export const SAMPLE_NAMES = [
 ]
 
 export type StreamRacesGame = 'getaway' | 'cargo'
-// Only these three are ever persisted. "winner" is a DISPLAY-only state, derived from elapsed
-// time vs. the final leg's duration (see deriveRace) -- nothing ever writes it back to storage.
+// Only these three are ever persisted. "countdown" and "winner" are DISPLAY-only states, both
+// derived from elapsed time vs. `started` (see deriveRace) -- nothing ever writes them back to
+// storage: `started` is simply set to a timestamp in the FUTURE when "Start race" is pressed,
+// and every client just shows a countdown until that moment arrives, then starts animating.
 export type StreamRacesPhase = 'idle' | 'open' | 'running'
-export type StreamRacesDisplayPhase = StreamRacesPhase | 'winner'
+export type StreamRacesDisplayPhase = StreamRacesPhase | 'countdown' | 'winner'
+// How long the "get ready" countdown lasts after "Start race" is pressed, before the race itself
+// actually begins. Entries are closed during this window (phase is already 'running').
+export const COUNTDOWN_MS = 60_000
 
 export type Platform = 'twitch' | 'kick'
 // Official brand colors, used to color a player's name wherever it's shown (joined list, leaders,
@@ -240,6 +245,10 @@ export function deriveRace(stored: StreamRacesState, now: number): DerivedRace {
     return { displayPhase: stored.phase, race: null, eliminated: [], winner: null, podium: [] }
   }
   const started = Date.parse(stored.started)
+  if (now < started) {
+    // "Start race" sets `started` to a future timestamp -- still within the countdown window.
+    return { displayPhase: 'countdown', race: null, eliminated: [], winner: null, podium: [] }
+  }
   const elapsed = Math.max(0, now - started)
   // Built from each leg's own ACTUAL duration (which varies leg to leg now that a leg ends when
   // racers really cross the line, not at a fixed nominal time) -- using the nominal PACE constants

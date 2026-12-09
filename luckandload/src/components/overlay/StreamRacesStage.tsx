@@ -35,6 +35,8 @@ export function StreamRacesStage({
 
   const derived = deriveRace(state, Date.now() + offsetMs)
   const game = GAMES[state.game]
+  const countdownSec = state.started ? Math.max(0, Math.ceil((Date.parse(state.started) - (Date.now() + offsetMs)) / 1000)) : 0
+  const countdownLabel = `${Math.floor(countdownSec / 60)}:${String(countdownSec % 60).padStart(2, '0')}`
 
   return (
     <div className={`relative overflow-hidden rounded-2xl bg-surface-950 ${className ?? ''}`}>
@@ -52,6 +54,19 @@ export function StreamRacesStage({
                 Type &quot;{state.keyword}&quot; to join!
               </h1>
               <p className="text-xl font-bold text-white">{state.players.length} joined</p>
+              {state.players.length > 0 && (
+                <p className="flex max-w-4xl flex-wrap justify-center gap-x-3 gap-y-1 text-sm">
+                  {state.players.map(({ name, platform }) => (
+                    <span key={name} style={{ color: PLATFORM_COLORS[platform] }}>{name}</span>
+                  ))}
+                </p>
+              )}
+            </>
+          )}
+          {derived.displayPhase === 'countdown' && (
+            <>
+              <h1 className="text-5xl font-black text-hype">Race starts in {countdownLabel}</h1>
+              <p className="text-xl font-bold text-white">{state.players.length} racers</p>
               {state.players.length > 0 && (
                 <p className="flex max-w-4xl flex-wrap justify-center gap-x-3 gap-y-1 text-sm">
                   {state.players.map(({ name, platform }) => (

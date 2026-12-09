@@ -5,8 +5,9 @@ import { authOptions } from '@/lib/auth'
 import { createAdminClient } from '@/lib/supabase'
 import { SITE_URL } from '@/lib/guides'
 import {
-  buildRace, EMPTY_BLACKLIST, EMPTY_STREAM_RACES, MAX_PLAYERS, STREAM_RACES_BLACKLIST_ID,
-  STREAM_RACES_ID, sampleJoinedPlayers, type Blacklist, type StreamRacesGame, type StreamRacesState,
+  COUNTDOWN_MS, buildRace, EMPTY_BLACKLIST, EMPTY_STREAM_RACES, MAX_PLAYERS,
+  STREAM_RACES_BLACKLIST_ID, STREAM_RACES_ID, sampleJoinedPlayers,
+  type Blacklist, type StreamRacesGame, type StreamRacesState,
 } from '@/lib/streamRaces'
 
 export const dynamic = 'force-dynamic'
@@ -96,7 +97,11 @@ export async function POST(req: Request) {
         if (current.phase !== 'open') return NextResponse.json({ error: 'Open entries first.' }, { status: 400 })
         if (current.players.length === 0) return NextResponse.json({ error: 'No players joined yet.' }, { status: 400 })
         const legs = buildRace(current.players, pick)
-        const next: StreamRacesState = { ...current, phase: 'running', started: new Date().toISOString(), legs }
+        // `started` in the future -- every client (overlay, admin preview) shows a countdown until
+        // this moment, then starts animating. Entries are already closed (phase is 'running').
+        const next: StreamRacesState = {
+          ...current, phase: 'running', started: new Date(Date.now() + COUNTDOWN_MS).toISOString(), legs,
+        }
         await save(next)
         return NextResponse.json({ ok: true, state: next })
       }

@@ -6,7 +6,7 @@ import toast from 'react-hot-toast'
 import { Card, CardContent, CardHeader } from '@/components/ui/Card'
 import { StreamRacesStage } from '@/components/overlay/StreamRacesStage'
 import {
-  EMPTY_STREAM_RACES, GAMES, PLATFORM_COLORS, type StreamRacesGame, type StreamRacesResponse,
+  EMPTY_STREAM_RACES, GAMES, PLATFORM_COLORS, deriveRace, type StreamRacesGame, type StreamRacesResponse,
 } from '@/lib/streamRaces'
 
 // Admin tab for the Stream Races giveaway. Open entries, viewers join by typing the round's
@@ -104,6 +104,10 @@ export function StreamRacesAdmin() {
 
   const phase = state?.phase ?? 'idle'
   const players = state?.players ?? []
+  // Only used for the status label's wording below -- approximate (ticks on the ~2s poll, not a
+  // live rAF loop like the embedded stage), since the precise live countdown is already shown
+  // right there in the stage preview.
+  const displayPhase = state ? deriveRace(state, Date.now() + offsetMs).displayPhase : 'idle'
   // Confirmed working in Streamer.bot v1.0.7: needs explicit References added (mscorlib.dll,
   // System.Net.Http.dll, System.dll, all from C:\Windows\Microsoft.NET\Framework64\v4.0.30319\)
   // since its inline C# editor doesn't auto-reference anything beyond the bare minimum. Detects
@@ -135,7 +139,9 @@ export function StreamRacesAdmin() {
           <p className="mt-1 text-2xl font-black text-white">
             {phase === 'idle' && 'Not running'}
             {phase === 'open' && `${players.length} joined — entries open`}
-            {phase === 'running' && 'Race running…'}
+            {phase === 'running' && displayPhase === 'countdown' && 'Starting soon…'}
+            {phase === 'running' && displayPhase === 'running' && 'Race running…'}
+            {phase === 'running' && displayPhase === 'winner' && 'Race finished!'}
           </p>
         </div>
 
