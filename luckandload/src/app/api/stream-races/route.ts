@@ -15,6 +15,10 @@ export async function GET() {
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
   const state: StreamRacesState = { ...EMPTY_STREAM_RACES, ...((data?.data as Partial<StreamRacesState>) ?? {}) }
-  const body: StreamRacesResponse = { ...state, serverNow: new Date().toISOString() }
+  // Provably-fair reveal gate: the raw serverSeed must stay secret while entries are still open
+  // (only its hash is public, as the commitment) -- it only becomes safe to reveal once the player
+  // list is locked in, i.e. once phase has moved past 'open'. See streamRacesFairness.ts.
+  const publicState = state.phase === 'open' ? { ...state, serverSeed: null } : state
+  const body: StreamRacesResponse = { ...publicState, serverNow: new Date().toISOString() }
   return NextResponse.json(body, { headers: { 'Cache-Control': 'no-store' } })
 }

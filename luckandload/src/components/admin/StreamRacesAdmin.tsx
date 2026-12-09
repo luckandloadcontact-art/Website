@@ -143,6 +143,29 @@ export function StreamRacesAdmin() {
             {phase === 'running' && displayPhase === 'running' && 'Race running…'}
             {phase === 'running' && displayPhase === 'winner' && 'Race finished!'}
           </p>
+          {state?.serverSeedHash && (
+            <div className="mx-auto mt-3 max-w-xl space-y-1 rounded-lg border border-white/10 bg-surface-800 p-3 text-left font-mono text-[11px] text-slate-400">
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                Provably fair
+              </p>
+              <p className="break-all">Seed hash: {state.serverSeedHash}</p>
+              {state.serverSeed ? (
+                <>
+                  <p className="break-all">Server seed: {state.serverSeed}</p>
+                  <p className="break-all">Client seed: {state.clientSeed}</p>
+                  <p className="font-sans text-slate-500">
+                    Anyone can re-hash the server seed to confirm it matches the hash above, then
+                    re-run <code>buildRace()</code> (public on GitHub) with these seeds to reproduce
+                    this exact race.
+                  </p>
+                </>
+              ) : (
+                <p className="font-sans text-slate-500">
+                  Seed committed before anyone joined. The real seed reveals once entries close.
+                </p>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="flex flex-wrap justify-center gap-3">

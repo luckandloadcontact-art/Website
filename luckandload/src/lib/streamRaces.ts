@@ -79,12 +79,29 @@ export type StreamRacesState = {
   started: string | null // ISO
   players: JoinedPlayer[] // join order, deduped case-insensitively by name+platform
   legs: Leg[]
+  // Provably-fair commit/reveal -- see src/lib/streamRacesFairness.ts for the full explanation.
+  // serverSeedHash is published the moment entries open (the commitment); serverSeed itself is
+  // generated then too but kept hidden -- the public GET route strips it back out to null while
+  // phase is still 'open'. clientSeed/buildNonce are only set once a race (start or reroll) has
+  // actually been built, since they're derived from the locked-in player list + which build it is.
+  serverSeedHash: string | null
+  serverSeed: string | null
+  clientSeed: string | null
+  buildNonce: number
 }
 
 export type StreamRacesResponse = StreamRacesState & { serverNow: string }
 
+/** The provably-fair "client seed" for a round: a plain, reproducible fingerprint of exactly who
+ * had joined (and from which platform) at the moment entries closed. Pure JS, no crypto needed --
+ * anyone can recompute this themselves from the player list alone. */
+export function computeClientSeed(players: JoinedPlayer[]): string {
+  return players.map(p => `${p.platform}:${p.name.toLowerCase()}`).join(',')
+}
+
 export const EMPTY_STREAM_RACES: StreamRacesState = {
   phase: 'idle', game: 'cargo', id: 0, keyword: 'hype', started: null, players: [], legs: [],
+  serverSeedHash: null, serverSeed: null, clientSeed: null, buildNonce: 0,
 }
 
 const COLORS = ['#59edb0', '#ffd273', '#2dd4d4', '#ffa8c7', '#7de9fc', '#d4b33a', '#c3ed70', '#1ce479']

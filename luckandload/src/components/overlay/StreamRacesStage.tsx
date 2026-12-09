@@ -133,6 +133,14 @@ export function StreamRacesStage({
           </p>
         </div>
       )}
+
+      {state.serverSeedHash && derived.displayPhase !== 'idle' && (
+        <p className="pointer-events-none absolute inset-x-2 bottom-1 truncate font-mono text-[9px] text-slate-600">
+          Provably fair · seed hash {state.serverSeedHash}
+          {state.serverSeed && ` · seed ${state.serverSeed}`}
+          {state.clientSeed && ` · client ${state.clientSeed}`}
+        </p>
+      )}
     </div>
   )
 }
