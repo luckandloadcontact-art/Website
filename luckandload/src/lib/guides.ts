@@ -80,7 +80,7 @@ export const GUIDES: Guide[] = [
     slug: 'hype-bet-review',
     pinned: true,
     category: 'Hype.bet',
-    cover: { src: '/casinos/hype-holiday-welcome-banner.png', position: 'center 20%' },
+    cover: { src: '/guides/hype-bet-review-cover.png', position: 'center' },
     title: 'Hype.bet Review 2026: Our Honest Verdict After a Year',
     description:
       'Our Hype.bet review after a year of streaming there: multiplayer rooms, RTP, the welcome bonus, Hype Time, withdrawals, the downsides and our verdict.',

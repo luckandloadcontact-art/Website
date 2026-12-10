@@ -13,10 +13,6 @@ export const dynamic = 'force-dynamic'
 // doesn't apply here.
 type JoinReason = 'not-open' | 'invalid-name' | 'blacklisted' | 'no-match' | 'duplicate' | 'full' | 'conflict'
 
-// Logged while we're first wiring up Streamer.bot -- this endpoint gets at most a few calls per
-// minute even on a busy stream, so this costs nothing and is the only way to see WHY a join was
-// rejected (Streamer.bot's own C# action deliberately swallows all errors so a network hiccup
-// never breaks other chat actions, so nothing shows up on that side either).
 function respond(joined: boolean, round: number, playerCount: number, reason?: JoinReason) {
   console.log('[stream-races/join]', { joined, round, playerCount, reason })
   return NextResponse.json({ joined, round, playerCount, ...(reason ? { reason } : {}) })
@@ -30,6 +26,17 @@ function parseBlacklist(data: unknown): Blacklist {
   return { ...EMPTY_BLACKLIST, ...((data as Partial<Blacklist>) ?? {}) }
 }
 
+// Streamer.bot forwards every chat message, not just ones containing the keyword, so on a busy
+// chat this endpoint can get called a lot more often than there are actual joins. Most of those
+// calls arrive while no round is open at all, so we cache just enough to reject them with zero
+// database calls. Lives on the warm serverless instance only (a cold start, or a different
+// concurrent instance under load, just falls through to a real read) -- it's a pure speed-up,
+// never a source of truth. 1.5s is shorter than the admin/overlay's own ~2s poll interval, so it
+// can never meaningfully lag behind what's actually shown on screen.
+type PhaseCache = { phase: StreamRacesState['phase']; id: number; playerCount: number; cachedAt: number }
+let phaseCache: PhaseCache | null = null
+const PHASE_CACHE_MS = 1_500
+
 export async function POST(req: Request) {
   const secret = req.headers.get('x-streamerbot-secret')
   if (!process.env.STREAMERBOT_SECRET || secret !== process.env.STREAMERBOT_SECRET) {
@@ -41,27 +48,36 @@ export async function POST(req: Request) {
   const username = typeof body?.username === 'string' ? body.username.trim() : ''
   const message = typeof body?.message === 'string' ? body.message : ''
   const platform: Platform = body?.platform === 'kick' ? 'kick' : 'twitch'
-  console.log('[stream-races/join] received', { username, message, platform })
   if (!username || !message) return NextResponse.json({ error: 'Missing username or message.' }, { status: 400 })
+
+  if (phaseCache && Date.now() - phaseCache.cachedAt < PHASE_CACHE_MS && phaseCache.phase !== 'open') {
+    return respond(false, phaseCache.id, phaseCache.playerCount, 'not-open')
+  }
 
   const supabase = createAdminClient()
 
-  // Cheap path first: most chat messages arrive while no round is open at all, so the common
-  // case never pays for the read-modify-write retry loop below, only this one read.
-  const peek = await supabase.from('overlay_state').select('data').eq('id', STREAM_RACES_ID).maybeSingle()
-  const peekState = parse(peek.data?.data)
+  // One round trip for both rows instead of two separate reads -- only reached when a round might
+  // actually be open (the cache said so, or the cache was stale and we need a real answer anyway).
+  const { data: rows } = await supabase
+    .from('overlay_state')
+    .select('id, data')
+    .in('id', [STREAM_RACES_ID, STREAM_RACES_BLACKLIST_ID])
+  const peekState = parse(rows?.find(r => r.id === STREAM_RACES_ID)?.data)
+  phaseCache = { phase: peekState.phase, id: peekState.id, playerCount: peekState.players.length, cachedAt: Date.now() }
+
   if (peekState.phase !== 'open') return respond(false, peekState.id, peekState.players.length, 'not-open')
   if (!USERNAME_PATTERN.test(username)) return respond(false, peekState.id, peekState.players.length, 'invalid-name')
   if (!matchesKeyword(message, peekState.keyword)) return respond(false, peekState.id, peekState.players.length, 'no-match')
 
-  const blacklistRow = await supabase.from('overlay_state').select('data').eq('id', STREAM_RACES_BLACKLIST_ID).maybeSingle()
-  const blacklist = parseBlacklist(blacklistRow.data?.data)
+  const blacklist = parseBlacklist(rows?.find(r => r.id === STREAM_RACES_BLACKLIST_ID)?.data)
   if (blacklist.names.some(n => n.toLowerCase() === username.toLowerCase())) {
     return respond(false, peekState.id, peekState.players.length, 'blacklisted')
   }
 
   // Optimistic-concurrency retry (same technique as /api/puzzle/guess): several chat joins can
-  // land within milliseconds of each other, each appending to the same players array.
+  // land within milliseconds of each other, each appending to the same players array. Left exactly
+  // as-is -- this is what keeps joins from silently vanishing when chat is busiest, which is
+  // precisely when it matters most, so it's not a place to cut corners for the sake of speed.
   for (let attempt = 0; attempt < 5; attempt++) {
     const { data, error } = await supabase
       .from('overlay_state')
