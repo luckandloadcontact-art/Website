@@ -13,16 +13,16 @@ const LINK = 'text-brand-400 hover:text-brand-300 underline underline-offset-2'
 
 // Our own numbers from streaming (Kristian, December 2026).
 const EXAMPLES = [
-  { game: 'Epic SixSixSix (Hacksaw Gaming)', ante: '50x', note: 'We never turn this one on — the surcharge is just too high to be worth it.' },
+  { game: 'Epic SixSixSix (Hacksaw Gaming)', ante: '50x', note: 'We never turn this one on. The surcharge is just too high to be worth it.' },
   { game: 'Chaos Crew 3 (Hacksaw Gaming)', ante: '5x', note: 'Expensive enough that we often run it without ante, or drop the base bet to around $0.60 to afford it.' },
   { game: 'Most 3x/2x/1.5x ante slots (lots of Hacksaw titles)', ante: '1.5x–3x', note: 'Cheap enough that we usually just leave it on, unless we’re specifically running a No Ante hunt.' },
 ]
 
 const FAQ = [
   {
-    question: 'What is an ante bet in slots?',
+    question: 'What does ante bet mean in slots?',
     answer:
-      'An ante bet (also called Double Chance, Bonus Bet or similar depending on the provider) is an optional extra cost per spin that increases your chance of landing the bonus round, usually by making an extra scatter symbol more likely to appear. You pay more per spin in exchange for the bonus triggering more often.',
+      'Ante bet means paying extra on top of your normal spin in exchange for better odds at landing the bonus round, usually because an extra scatter symbol becomes more likely to appear. Some providers call the same thing Double Chance or Bonus Bet. It never guarantees a bonus, it just improves your chances of getting one.',
   },
   {
     question: 'Does ante bet change the RTP?',
@@ -50,17 +50,17 @@ export default function WhatIsAnAnteBet() {
   return (
     <>
       <GuideP>
-        An ante bet is an optional extra cost per spin — usually called Ante Bet, Double Chance or Bonus Bet depending
-        on the provider — that makes the bonus round trigger more often. You pay more to spin, and in return an extra
-        scatter symbol (or similar) becomes more likely to land. It doesn&apos;t guarantee a bonus, it just improves the
-        odds.
+        An ante bet is an extra cost added onto your normal spin, and in return the bonus round lands more often.
+        That&apos;s basically what ante bet means: pay a bit more per spin, get a better shot at the bonus. Providers
+        just call it different things. Pragmatic Play usually labels it Ante Bet, some games call it Double Chance,
+        others go with Bonus Bet. It&apos;s the same idea under a different name, and it never guarantees you
+        anything. It just nudges the odds your way.
       </GuideP>
 
-      <GuideH2>Different names, same basic idea</GuideH2>
+      <GuideH2>Ante bet goes by a few different names</GuideH2>
       <GuideP>
-        Providers brand this feature differently, but they all work the same way underneath: pay a percentage more per
-        spin, get better bonus odds. Pragmatic Play labels it &quot;Ante Bet&quot; right in the game, as you can see
-        below on Gates of Olympus 2500, where it&apos;s active at a 3x cost multiplier.
+        Pragmatic Play spells it out right in the game. You can see it below on Gates of Olympus 2500, where
+        &quot;Ante Bet 3&quot; is active and costing 3x the normal bet.
       </GuideP>
       <figure className="mb-6 max-w-3xl">
         <Image
@@ -78,19 +78,19 @@ export default function WhatIsAnAnteBet() {
       <GuideH2>Base bet vs. total bet: why it matters for your wins</GuideH2>
       <GuideP>
         Slot wins are almost always a multiple of your <strong className="text-white">base bet</strong>, not the total
-        you&apos;re actually paying per spin with ante included. That means ante bet quietly waters down what a good
-        base-game hit is worth. Here&apos;s a real example from our own hunts:
+        you&apos;re actually paying once ante is added in. That&apos;s easy to miss, and it means ante bet quietly
+        shrinks the value of a good base game hit. Here&apos;s a real example from our own hunts.
       </GuideP>
       <GuideP>
-        Le Bandit by Hacksaw Gaming has a 3x ante bet. With it on, we&apos;d typically spin at a $0.60 base bet ($1.80
-        total per spin). Land a 100x base-game win, and that pays 100 × $0.60 = $60. With the ante turned off, that same
-        roughly $1.80-$2 budget could instead go on a $2 base bet — so the exact same 100x hit would pay $200 instead of
-        $60, because the multiplier now applies to a bigger base bet.
+        Le Bandit by Hacksaw Gaming runs a 3x ante bet. With it on, we&apos;d typically spin at a $0.60 base bet, so
+        $1.80 total per spin. Land a 100x base game win there and it pays 100 × $0.60, which is $60. Turn the ante off,
+        and that same $1.80 to $2 budget could go straight onto a $2 base bet instead. Hit that exact same 100x, and
+        now it pays $200, because the multiplier is working on a bigger base bet.
       </GuideP>
 
       <GuideH2>Not every ante bet is worth the cost</GuideH2>
       <GuideP>
-        How expensive the ante bet is varies wildly between slots, and that alone decides whether we use it. These are
+        How expensive the ante bet is varies wildly between slots, and that alone decides whether we use it. Here are
         three real examples from games we play:
       </GuideP>
       <div className="mb-5 max-w-3xl overflow-x-auto">
@@ -116,12 +116,12 @@ export default function WhatIsAnAnteBet() {
 
       <GuideH2>Super ante bets: better odds, but only for the biggest bonus</GuideH2>
       <GuideP>
-        Some ante bets don&apos;t just improve your general bonus odds — they target the slot&apos;s strongest bonus
-        tier specifically. Gates of Olympus 2500&apos;s ante bet, for example, improves your odds of landing Super
-        spins. Slotmill&apos;s Reel Rampage goes a step further with a dedicated{' '}
-        <strong className="text-white">Super Ante Bet</strong>, at 10x cost, which means you can only land the Super
-        bonus — not the regular one at all. These tend to be the most expensive ante bets you&apos;ll come across, so
-        we only reach for them occasionally.
+        Some ante bets don&apos;t just improve your odds in general. They&apos;re built around the slot&apos;s
+        strongest bonus tier specifically. Gates of Olympus 2500&apos;s ante bet is one of these: it improves your
+        odds of landing Super spins. Slotmill&apos;s Reel Rampage takes it even further with a separate{' '}
+        <strong className="text-white">Super Ante Bet</strong>, priced at 10x cost, that locks you into only being
+        able to land the Super bonus, not the regular one at all. These are usually the priciest ante bets you&apos;ll
+        run into, so we only reach for them now and then.
       </GuideP>
 
       <GuideInlineCta title="Check the ante bet and RTP yourself on Hype.bet">
@@ -135,18 +135,18 @@ export default function WhatIsAnAnteBet() {
         <Link href="/guides/what-is-a-bonus-hunt" className={LINK}>
           No Ante Bonushunt
         </Link>
-        , where every bonus is collected with the ante bet switched off across the board. We do this partly for
-        variety — when you hunt as much as we do, running the same format every stream gets repetitive — and partly
-        because it lets us spin at a noticeably higher base bet for the same budget. The trade-off is that bonuses
-        take longer to trigger, so a No Ante hunt usually ends up with fewer bonuses on the list than a normal one. As
-        the math above shows, the base-game spins along the way are worth more when they do land.
+        , where the ante bet is switched off across the board for every bonus we collect. Part of it is just variety.
+        When you hunt as much as we do, running the same format every single stream gets old fast. The other part is
+        that it lets us spin at a noticeably higher base bet for the same money. Bonuses do take longer to trigger
+        this way, so a No Ante hunt usually ends up with fewer bonuses on the list than a normal one. But as the math
+        above shows, the base game spins along the way pay out more when they actually land.
       </GuideP>
 
       <GuideH2>Does ante bet actually change the RTP?</GuideH2>
       <GuideP>
-        In our own experience, the difference is small enough that it&apos;s not something we think about much. We
-        decide whether to use the ante bet based on how expensive it is and what format we&apos;re running, not based
-        on chasing a slightly different RTP number. If that changes, we&apos;ll update this.
+        In our own experience, the gap is small enough that we don&apos;t think about it much. We decide whether to
+        use ante bet based on cost and whatever format we&apos;re running that stream, not based on chasing a slightly
+        different RTP number. If that ever changes, we&apos;ll update this page.
       </GuideP>
 
       <GuideH2>Questions about ante bet</GuideH2>
@@ -171,10 +171,10 @@ export default function WhatIsAnAnteBet() {
 
       <GuideH2>Our take</GuideH2>
       <GuideP>
-        Ante bet is a real trade-off, not an automatic upgrade: better bonus odds for a higher cost per spin that also
-        quietly reduces what your base-game wins are worth. Whether it&apos;s worth it depends entirely on the
-        multiplier — a 1.5x or 2x ante is usually an easy yes, a 50x ante is an easy no. Check what the slot
-        charges before you decide, the same way you&apos;d check{' '}
+        Ante bet is a real trade-off, not a free upgrade. You get better bonus odds for a higher cost per spin, and
+        that higher cost quietly eats into what your base game wins are worth. Whether it&apos;s worth paying depends
+        entirely on the multiplier. A 1.5x or 2x ante is usually an easy yes for us. A 50x ante is an easy no. Check
+        what a slot actually charges before you decide, the same way you&apos;d check{' '}
         <Link href="/guides/does-rtp-matter" className={LINK}>
           which RTP version a casino is running
         </Link>
