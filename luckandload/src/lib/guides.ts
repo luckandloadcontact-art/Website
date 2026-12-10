@@ -64,6 +64,19 @@ export const AUTHORS: Author[] = [
 // Newest first. Each guide's body is registered in app/guides/[slug]/page.tsx.
 export const GUIDES: Guide[] = [
   {
+    slug: 'what-is-an-ante-bet',
+    category: 'Slot features',
+    cover: { src: '/guides/gates-olympus-2500-ante-bet.png', position: 'center' },
+    title: 'What Is an Ante Bet in Slots? Double Chance Explained',
+    description:
+      'What an ante bet (Double Chance) does, real examples from 1.5x to 50x, why it waters down base-game wins, and why we sometimes turn it off entirely.',
+    authorSlug: 'kristian',
+    published: '2026-12-10',
+    updated: '2026-12-10',
+    readingMinutes: 6,
+    ctaLead: 'Every slot in this guide is on Hype.bet, where the RTP is always listed under the game name.',
+  },
+  {
     slug: 'hype-bet-review',
     pinned: true,
     category: 'Hype.bet',
