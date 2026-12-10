@@ -7,6 +7,7 @@ import {
   RANDOM_GIVEAWAY_PRIZE,
   type LeaderboardEntry,
 } from '@/lib/affilka'
+import { hypeReviewHref } from '@/lib/guides'
 import { formatRelativeTime, cn } from '@/lib/utils'
 import { PlayerAvatar } from '@/components/leaderboard/PlayerAvatar'
 import { LeaderboardCountdown } from '@/components/leaderboard/LeaderboardCountdown'
@@ -222,6 +223,13 @@ export default async function LeaderboardPage() {
             The ${RANDOM_GIVEAWAY_PRIZE} bonus is drawn at random each month among everyone who played solo under
             our code and earned at least <strong className="text-slate-300">100 XP</strong> that month — win or
             lose, everyone above that bar qualifies.
+          </p>
+          <p className="mt-3 text-xs text-slate-500">
+            New to Hype.bet?{' '}
+            <Link href={hypeReviewHref()} className="text-brand-400 underline underline-offset-2 hover:text-brand-300">
+              Read our full review
+            </Link>{' '}
+            before you jump in.
           </p>
         </div>
 

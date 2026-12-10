@@ -1,9 +1,11 @@
 'use client'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useSession, signIn } from 'next-auth/react'
+import Link from 'next/link'
 import { canSplit, POINTS, REDEMPTION_TIERS, suitSymbol, isRedSuit, calculateHandValue } from '@/lib/blackjack'
 import type { Card } from '@/lib/blackjack'
 import { BlackjackCountdown } from '@/components/blackjack/BlackjackCountdown'
+import { hypeReviewHref } from '@/lib/guides'
 
 // ── Sound ─────────────────────────────────────────────────────────────────
 function mkSound(type: 'deal' | 'win' | 'lose' | 'push') {
@@ -661,7 +663,11 @@ export default function BlackjackPage() {
                   To be eligible for any reward, you must be registered on{' '}
                   <a href="https://hype.bet/LuckAndLoad" target="_blank" rel="noopener noreferrer"
                     className="text-hype hover:underline font-medium">Hype.bet</a>{' '}
-                  under the <span className="text-white font-semibold">LuckAndLoadTV</span> referral code.
+                  under the <span className="text-white font-semibold">LuckAndLoadTV</span> referral code.{' '}
+                  Not sure it's for you?{' '}
+                  <Link href={hypeReviewHref()} className="text-brand-400 hover:text-brand-300 underline underline-offset-2">
+                    Read our review
+                  </Link>.
                 </p>
               </div>
             </div>

@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useSession, signIn } from 'next-auth/react'
+import Link from 'next/link'
 import { Check, ChevronLeft, ChevronRight, Search, Share2, Sparkles } from 'lucide-react'
 import { WHEEL_GAMES } from '@/lib/slotWheel'
 import { BlackjackCountdown } from '@/components/blackjack/BlackjackCountdown'
@@ -170,6 +171,13 @@ export default function GuessTheSlotPage() {
           </p>
           <p className="mt-3 text-xs font-semibold text-slate-500">
             New puzzle every day at 18:00 Norwegian time · <BlackjackCountdown label="next in" />
+          </p>
+          <p className="mt-2 text-xs text-slate-500">
+            Curious whether{' '}
+            <Link href="/guides/does-rtp-matter" className="text-brand-400 underline underline-offset-2 hover:text-brand-300">
+              RTP actually matters
+            </Link>{' '}
+            for games like these?
           </p>
         </div>
       </div>
