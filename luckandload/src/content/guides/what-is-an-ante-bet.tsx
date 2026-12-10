@@ -27,7 +27,7 @@ const FAQ = [
   {
     question: 'Does ante bet change the RTP?',
     answer:
-      'In our own experience, the difference is small enough that we don’t really factor it into our decision to use it or not. We turn ante on or off based on cost and bonus hunt variety, not RTP.',
+      'It depends on the game and provider. Some keep the same RTP across every betting mode, others shift it slightly with ante active, so check that slot’s own info panel to be sure. In our own experience the difference has been small enough that we don’t really factor it into our decision, we turn ante on or off based on cost and bonus hunt variety instead.',
   },
   {
     question: 'What is a Super Ante Bet?',
@@ -114,6 +114,14 @@ export default function WhatIsAnAnteBet() {
         </table>
       </div>
 
+      <GuideH2>Ante bet vs. bonus buy: not the same thing</GuideH2>
+      <GuideP>
+        It&apos;s easy to lump these together since both cost extra for a shot at the bonus, but they work
+        differently. A bonus buy is a flat, one-time fee that puts you straight into the bonus round, guaranteed,
+        no spinning required. Ante bet is cheaper and ongoing: you pay a surcharge on every spin, and it only
+        improves your odds of triggering the bonus naturally. It never guarantees one.
+      </GuideP>
+
       <GuideH2>Super ante bets: better odds, but only for the biggest bonus</GuideH2>
       <GuideP>
         Some ante bets don&apos;t just improve your odds in general. They&apos;re built around the slot&apos;s
@@ -144,9 +152,16 @@ export default function WhatIsAnAnteBet() {
 
       <GuideH2>Does ante bet actually change the RTP?</GuideH2>
       <GuideP>
-        In our own experience, the gap is small enough that we don&apos;t think about it much. We decide whether to
-        use ante bet based on cost and whatever format we&apos;re running that stream, not based on chasing a slightly
-        different RTP number. If that ever changes, we&apos;ll update this page.
+        Sometimes, yes. Some providers run the exact same RTP across every betting mode, others shift it slightly
+        once ante is active, and the only way to know for sure on a specific slot is to check its own info panel
+        before you spin. In our own experience hunting across a lot of Hacksaw and Pragmatic Play titles, the gap
+        we&apos;ve seen has been small enough that it doesn&apos;t really factor into whether we turn ante on, we
+        decide that on cost and whatever format we&apos;re running that stream instead.
+      </GuideP>
+      <GuideP>
+        It&apos;s also worth remembering that a bonus landing more often isn&apos;t automatically a better return.
+        You&apos;re paying more per spin for those extra triggers, so a higher hit rate can still wash out once you
+        account for the cost.
       </GuideP>
 
       <GuideH2>Questions about ante bet</GuideH2>
