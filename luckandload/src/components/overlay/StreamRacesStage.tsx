@@ -13,11 +13,11 @@ const TRACK = { x: 68, y: 143, w: 1144, h: 475 }
 // Gold instead of the usual platform color for whoever won the last race -- a little rotating
 // bragging-rights flourish in the lobby/countdown name list. Falls back to the normal color for
 // everyone else (and once there's no last winner at all, e.g. before the first race has run).
+function isLastWinner(name: string, platform: Platform, lastWinner?: JoinedPlayer | null) {
+  return !!lastWinner && lastWinner.platform === platform && lastWinner.name.toLowerCase() === name.toLowerCase()
+}
 function nameColor(name: string, platform: Platform, lastWinner?: JoinedPlayer | null) {
-  if (lastWinner && lastWinner.platform === platform && lastWinner.name.toLowerCase() === name.toLowerCase()) {
-    return LAST_WINNER_COLOR
-  }
-  return PLATFORM_COLORS[platform]
+  return isLastWinner(name, platform, lastWinner) ? LAST_WINNER_COLOR : PLATFORM_COLORS[platform]
 }
 
 // The actual race view: canvas animation + HUD text. Shared by the OBS overlay
@@ -70,7 +70,13 @@ export function StreamRacesStage({
               {state.players.length > 0 && (
                 <p className="flex max-w-4xl flex-wrap justify-center gap-x-3 gap-y-1 text-sm">
                   {state.players.map(({ name, platform }) => (
-                    <span key={name} style={{ color: nameColor(name, platform, lastWinner) }}>{name}</span>
+                    <span
+                      key={name}
+                      className={isLastWinner(name, platform, lastWinner) ? 'font-black animate-winner-glow' : ''}
+                      style={{ color: nameColor(name, platform, lastWinner) }}
+                    >
+                      {name}
+                    </span>
                   ))}
                 </p>
               )}
@@ -83,7 +89,13 @@ export function StreamRacesStage({
               {state.players.length > 0 && (
                 <p className="flex max-w-4xl flex-wrap justify-center gap-x-3 gap-y-1 text-sm">
                   {state.players.map(({ name, platform }) => (
-                    <span key={name} style={{ color: nameColor(name, platform, lastWinner) }}>{name}</span>
+                    <span
+                      key={name}
+                      className={isLastWinner(name, platform, lastWinner) ? 'font-black animate-winner-glow' : ''}
+                      style={{ color: nameColor(name, platform, lastWinner) }}
+                    >
+                      {name}
+                    </span>
                   ))}
                 </p>
               )}

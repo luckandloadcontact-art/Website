@@ -35,6 +35,7 @@ module.exports = {
         'fade-in': 'fadeIn 0.4s ease-out',
         'slide-up': 'slideUp 0.3s ease-out',
         'glow': 'glow 2s ease-in-out infinite alternate',
+        'winner-glow': 'winnerGlow 1.6s ease-in-out infinite alternate',
       },
       keyframes: {
         fadeIn: {
@@ -48,6 +49,12 @@ module.exports = {
         glow: {
           '0%': { boxShadow: '0 0 20px rgba(20,184,184,0.2)' },
           '100%': { boxShadow: '0 0 40px rgba(20,184,184,0.5)' },
+        },
+        // The last race winner's name in the Stream Races lobby/countdown list -- a pulsing gold
+        // glow so it actually catches the eye instead of just being a different color.
+        winnerGlow: {
+          '0%': { textShadow: '0 0 6px rgba(212,179,58,0.55), 0 0 12px rgba(212,179,58,0.25)' },
+          '100%': { textShadow: '0 0 14px rgba(212,179,58,0.95), 0 0 28px rgba(212,179,58,0.6)' },
         },
       },
       backgroundImage: {
