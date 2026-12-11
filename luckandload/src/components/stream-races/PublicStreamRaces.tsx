@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { ShieldCheck } from 'lucide-react'
 import { StreamRacesStage } from '@/components/overlay/StreamRacesStage'
 import {
   deriveRace, EMPTY_STREAM_RACES, GAMES, PUBLIC_RACE_DELAY_MS, type StreamRacesResponse,
@@ -65,6 +66,43 @@ export function PublicStreamRaces() {
               {phase === 'running' && displayPhase === 'winner' && 'Race finished!'}
             </p>
           </div>
+
+          {state?.serverSeedHash && (
+            <div className="mx-auto mt-6 max-w-xl rounded-2xl border border-hype/30 bg-hype/5 p-5 text-center sm:p-6">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-hype/15 text-hype">
+                <ShieldCheck size={24} />
+              </div>
+              <p className="mt-3 text-lg font-black text-white">Before you say it&apos;s rigged...</p>
+              <p className="mx-auto mt-1 max-w-sm text-sm leading-relaxed text-slate-300">
+                We lock in a random seed before anyone even joins, and publish its hash right here so it
+                can&apos;t be changed afterwards. Once entries close, we reveal the real seed — you can
+                re-run the exact same race yourself from it.
+              </p>
+              <details className="mt-4 text-left">
+                <summary className="cursor-pointer text-center text-xs font-semibold uppercase tracking-wider text-slate-500 hover:text-slate-300">
+                  Show the technical details
+                </summary>
+                <div className="mt-2 space-y-1.5 rounded-lg bg-surface-950/60 p-3 font-mono text-[11px] text-slate-400">
+                  <p className="break-all">Seed hash: {state.serverSeedHash}</p>
+                  {state.serverSeed ? (
+                    <>
+                      <p className="break-all">Server seed: {state.serverSeed}</p>
+                      <p className="break-all">Client seed: {state.clientSeed}</p>
+                      <p className="font-sans text-slate-500">
+                        Anyone can re-hash the server seed to confirm it matches the hash above, then
+                        re-run <code>buildRace()</code> (public on GitHub) with these seeds to reproduce
+                        this exact race.
+                      </p>
+                    </>
+                  ) : (
+                    <p className="font-sans text-slate-500">
+                      Seed committed before anyone joined. The real seed reveals once entries close.
+                    </p>
+                  )}
+                </div>
+              </details>
+            </div>
+          )}
         </>
       )}
     </div>
