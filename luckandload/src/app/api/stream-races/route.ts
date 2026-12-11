@@ -1,20 +1,16 @@
 import { NextResponse } from 'next/server'
-import { createAdminClient } from '@/lib/supabase'
-import { EMPTY_STREAM_RACES, STREAM_RACES_ID, type StreamRacesResponse, type StreamRacesState } from '@/lib/streamRaces'
+import type { StreamRacesResponse } from '@/lib/streamRaces'
+import { resolveLiveState } from '@/lib/streamRacesEngine'
 
 export const dynamic = 'force-dynamic'
+export const runtime = 'nodejs' // resolveLiveState needs node:crypto, not the Edge runtime
 
-// The current round, read by the stream overlay (/overlay/stream-races) and the admin panel.
-// serverNow lets both correct for a PC clock that is a little off.
+// The current round, read by the stream overlay (/overlay/stream-races), the admin panel, and the
+// public /stream-races page. serverNow lets all three correct for a PC clock that is a little off.
+// resolveLiveState also lazily finalizes a race once its "Start race" countdown has elapsed --
+// this is the only place that happens, since this route is what everything else polls.
 export async function GET() {
-  const { data, error } = await createAdminClient()
-    .from('overlay_state')
-    .select('data')
-    .eq('id', STREAM_RACES_ID)
-    .maybeSingle()
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-
-  const state: StreamRacesState = { ...EMPTY_STREAM_RACES, ...((data?.data as Partial<StreamRacesState>) ?? {}) }
+  const state = await resolveLiveState()
   // Provably-fair reveal gate: the raw serverSeed must stay secret while entries are still open
   // (only its hash is public, as the commitment) -- it only becomes safe to reveal once the player
   // list is locked in, i.e. once phase has moved past 'open'. See streamRacesFairness.ts.

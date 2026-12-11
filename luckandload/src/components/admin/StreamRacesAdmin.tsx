@@ -138,8 +138,8 @@ export function StreamRacesAdmin() {
           </p>
           <p className="mt-1 text-2xl font-black text-white">
             {phase === 'idle' && 'Not running'}
-            {phase === 'open' && `${players.length} joined — entries open`}
-            {phase === 'running' && displayPhase === 'countdown' && 'Starting soon…'}
+            {phase === 'open' && displayPhase === 'open' && `${players.length} joined — entries open`}
+            {phase === 'open' && displayPhase === 'countdown' && 'Starting soon…'}
             {phase === 'running' && displayPhase === 'running' && 'Race running…'}
             {phase === 'running' && displayPhase === 'winner' && 'Race finished!'}
           </p>
@@ -179,11 +179,11 @@ export function StreamRacesAdmin() {
           </button>
           <button
             type="button"
-            disabled={busy || phase !== 'open' || players.length === 0}
+            disabled={busy || phase !== 'open' || players.length === 0 || !!state?.lockAt}
             onClick={() => send('start')}
             className="inline-flex items-center gap-2 rounded-xl bg-hype px-5 py-2.5 text-sm font-bold text-surface-950 transition-colors hover:bg-hype/85 disabled:opacity-40"
           >
-            <Play size={15} /> Start race
+            <Play size={15} /> {state?.lockAt ? 'Starting…' : 'Start race'}
           </button>
           <button
             type="button"

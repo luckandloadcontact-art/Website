@@ -4,11 +4,12 @@ import { authOptions } from '@/lib/auth'
 import { createAdminClient } from '@/lib/supabase'
 import { SITE_URL } from '@/lib/guides'
 import {
-  COUNTDOWN_MS, buildRace, computeClientSeed, EMPTY_BLACKLIST, EMPTY_STREAM_RACES, MAX_PLAYERS,
+  COUNTDOWN_MS, EMPTY_BLACKLIST, EMPTY_STREAM_RACES, MAX_PLAYERS,
   STREAM_RACES_BLACKLIST_ID, STREAM_RACES_ID, sampleJoinedPlayers,
   type Blacklist, type StreamRacesGame, type StreamRacesState,
 } from '@/lib/streamRaces'
-import { createSeededPick, generateServerSeed, hashServerSeed } from '@/lib/streamRacesFairness'
+import { buildNextRace } from '@/lib/streamRacesEngine'
+import { generateServerSeed, hashServerSeed } from '@/lib/streamRacesFairness'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs' // the fairness module below needs node:crypto, not the Edge runtime
@@ -18,18 +19,6 @@ async function requireStaff() {
   const role = session?.user?.role
   if (!session || (role !== 'admin' && role !== 'mod')) return null
   return session
-}
-
-/** Builds the race for this specific attempt (the initial start, or any reroll), using the
- * round's committed serverSeed + the locked-in player list + which attempt this is -- see
- * src/lib/streamRacesFairness.ts. Bumping buildNonce per attempt means a reroll produces a
- * genuinely different (but still fully reproducible/provable) outcome from the same seed. */
-function buildNextRace(current: StreamRacesState): Pick<StreamRacesState, 'legs' | 'clientSeed' | 'buildNonce'> {
-  if (!current.serverSeed) throw new Error('No server seed committed for this round.')
-  const clientSeed = computeClientSeed(current.players)
-  const buildNonce = current.buildNonce + 1
-  const pick = createSeededPick(current.serverSeed, `${clientSeed}:${buildNonce}`)
-  return { legs: buildRace(current.players, pick), clientSeed, buildNonce }
 }
 
 async function loadState(): Promise<StreamRacesState> {
@@ -85,7 +74,7 @@ export async function POST(req: Request) {
         const serverSeed = generateServerSeed()
         const next: StreamRacesState = {
           phase: 'open', game, id: current.id + 1, keyword: keywordRaw ? keywordRaw.slice(0, 30) : 'hype',
-          started: null, players: [], legs: [],
+          started: null, lockAt: null, players: [], legs: [],
           serverSeedHash: hashServerSeed(serverSeed), serverSeed, clientSeed: null, buildNonce: 0,
         }
         await save(next)
@@ -108,14 +97,11 @@ export async function POST(req: Request) {
       case 'start': {
         if (current.phase !== 'open') return NextResponse.json({ error: 'Open entries first.' }, { status: 400 })
         if (current.players.length === 0) return NextResponse.json({ error: 'No players joined yet.' }, { status: 400 })
-        // `started` in the future -- every client (overlay, admin preview) shows a countdown until
-        // this moment, then starts animating. Entries are already closed (phase is 'running').
-        // The player list is now locked, so the serverSeed is safe to reveal (the public GET route
-        // starts including it from this point on -- phase is no longer 'open').
-        const next: StreamRacesState = {
-          ...current, phase: 'running', started: new Date(Date.now() + COUNTDOWN_MS).toISOString(),
-          ...buildNextRace(current),
-        }
+        // Just schedule the lock-in -- phase stays 'open', so entries keep being accepted for the
+        // whole countdown. The race itself (locking in the player list, revealing the serverSeed)
+        // is built lazily once `lockAt` passes -- see streamRacesEngine.ts's resolveLiveState,
+        // which every poll of the public GET route runs through.
+        const next: StreamRacesState = { ...current, lockAt: new Date(Date.now() + COUNTDOWN_MS).toISOString() }
         await save(next)
         return NextResponse.json({ ok: true, state: next })
       }
@@ -123,8 +109,11 @@ export async function POST(req: Request) {
         // Re-runs the race on the SAME player list -- for the 2nd+ giveaway of a stream, no need
         // to re-collect chat entries from scratch. Still provably fair: same committed serverSeed,
         // but buildNonce bumps so it's a genuinely different (and separately verifiable) outcome.
+        // Instant, no countdown -- `lockAt` stays cleared.
         if (current.players.length === 0) return NextResponse.json({ error: 'No players to reroll.' }, { status: 400 })
-        const next: StreamRacesState = { ...current, phase: 'running', started: new Date().toISOString(), ...buildNextRace(current) }
+        const next: StreamRacesState = {
+          ...current, phase: 'running', started: new Date().toISOString(), lockAt: null, ...buildNextRace(current),
+        }
         await save(next)
         return NextResponse.json({ ok: true, state: next })
       }

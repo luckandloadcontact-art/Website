@@ -77,6 +77,10 @@ export type StreamRacesState = {
   id: number
   keyword: string
   started: string | null // ISO
+  // Set by "Start race" to now + COUNTDOWN_MS, while `phase` stays 'open' -- entries keep being
+  // accepted for the whole countdown. Cleared once the race is actually built (see
+  // streamRacesEngine.ts's resolveLiveState, which performs that build lazily once this passes).
+  lockAt: string | null
   players: JoinedPlayer[] // join order, deduped case-insensitively by name+platform
   legs: Leg[]
   // Provably-fair commit/reveal -- see src/lib/streamRacesFairness.ts for the full explanation.
@@ -100,9 +104,14 @@ export function computeClientSeed(players: JoinedPlayer[]): string {
 }
 
 export const EMPTY_STREAM_RACES: StreamRacesState = {
-  phase: 'idle', game: 'cargo', id: 0, keyword: 'hype', started: null, players: [], legs: [],
+  phase: 'idle', game: 'cargo', id: 0, keyword: 'hype', started: null, lockAt: null, players: [], legs: [],
   serverSeedHash: null, serverSeed: null, clientSeed: null, buildNonce: 0,
 }
+
+// How far behind real time the public /stream-races page deliberately renders, so it can never
+// show a race outcome before it's already aired on stream (streams themselves run a few seconds
+// delayed too). Tune this up if it turns out to lag behind Kristian's actual stream delay.
+export const PUBLIC_RACE_DELAY_MS = 8_000
 
 const COLORS = ['#59edb0', '#ffd273', '#2dd4d4', '#ffa8c7', '#7de9fc', '#d4b33a', '#c3ed70', '#1ce479']
 // Nominal ms per leg -- a leg can end EARLIER than this (once enough racers actually cross the
@@ -258,14 +267,18 @@ export type DerivedRace = {
  * no server-side ticking, no stored "winner" phase. Both the overlay and the admin preview call
  * this with their own locally-driven `now` (via requestAnimationFrame) between polls. */
 export function deriveRace(stored: StreamRacesState, now: number): DerivedRace {
+  if (stored.phase === 'open') {
+    // "Start race" sets `lockAt` to a future timestamp while entries stay open -- still within
+    // the countdown window. The race itself is built lazily once `lockAt` passes (see
+    // streamRacesEngine.ts), so a state snapshot can briefly still say 'open' with a past `lockAt`
+    // right before the next poll picks up the now-built, 'running' state -- just show the
+    // countdown clamped at zero for that brief moment rather than flickering back to 'open'.
+    return { displayPhase: stored.lockAt ? 'countdown' : 'open', race: null, eliminated: [], winner: null, podium: [] }
+  }
   if (stored.phase !== 'running' || !stored.started || stored.legs.length === 0) {
     return { displayPhase: stored.phase, race: null, eliminated: [], winner: null, podium: [] }
   }
   const started = Date.parse(stored.started)
-  if (now < started) {
-    // "Start race" sets `started` to a future timestamp -- still within the countdown window.
-    return { displayPhase: 'countdown', race: null, eliminated: [], winner: null, podium: [] }
-  }
   const elapsed = Math.max(0, now - started)
   // Built from each leg's own ACTUAL duration (which varies leg to leg now that a leg ends when
   // racers really cross the line, not at a fixed nominal time) -- using the nominal PACE constants

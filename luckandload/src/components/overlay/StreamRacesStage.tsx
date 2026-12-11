@@ -35,7 +35,7 @@ export function StreamRacesStage({
 
   const derived = deriveRace(state, Date.now() + offsetMs)
   const game = GAMES[state.game]
-  const countdownSec = state.started ? Math.max(0, Math.ceil((Date.parse(state.started) - (Date.now() + offsetMs)) / 1000)) : 0
+  const countdownSec = state.lockAt ? Math.max(0, Math.ceil((Date.parse(state.lockAt) - (Date.now() + offsetMs)) / 1000)) : 0
   const countdownLabel = `${Math.floor(countdownSec / 60)}:${String(countdownSec % 60).padStart(2, '0')}`
 
   return (
