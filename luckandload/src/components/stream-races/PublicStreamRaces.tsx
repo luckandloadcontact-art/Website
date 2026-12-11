@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ShieldCheck } from 'lucide-react'
 import { StreamRacesStage } from '@/components/overlay/StreamRacesStage'
+import { StreamRacesLeaderboards } from '@/components/stream-races/StreamRacesLeaderboards'
 import {
-  deriveRace, EMPTY_STREAM_RACES, GAMES, PUBLIC_RACE_DELAY_MS, type StreamRacesResponse,
+  deriveRace, EMPTY_STREAM_RACES, EMPTY_STREAM_RACES_STATS, GAMES, PUBLIC_RACE_DELAY_MS, type StreamRacesResponse,
 } from '@/lib/streamRaces'
 
 // The public face of Stream Races: anyone with the link can watch a race live and check the
@@ -103,6 +104,8 @@ export function PublicStreamRaces() {
               </details>
             </div>
           )}
+
+          <StreamRacesLeaderboards stats={state?.stats ?? EMPTY_STREAM_RACES_STATS} />
         </>
       )}
     </div>

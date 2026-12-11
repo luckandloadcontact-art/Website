@@ -5,8 +5,10 @@ import { Flag, Play, Shuffle, RotateCcw, Plus, X, Copy, ChevronDown, Ban } from 
 import toast from 'react-hot-toast'
 import { Card, CardContent, CardHeader } from '@/components/ui/Card'
 import { StreamRacesStage } from '@/components/overlay/StreamRacesStage'
+import { StreamRacesLeaderboards } from '@/components/stream-races/StreamRacesLeaderboards'
 import {
-  EMPTY_STREAM_RACES, GAMES, PLATFORM_COLORS, deriveRace, type StreamRacesGame, type StreamRacesResponse,
+  EMPTY_STREAM_RACES, EMPTY_STREAM_RACES_STATS, GAMES, PLATFORM_COLORS, deriveRace,
+  type StreamRacesGame, type StreamRacesResponse,
 } from '@/lib/streamRaces'
 
 // Admin tab for the Stream Races giveaway. Open entries, viewers join by typing the round's
@@ -167,6 +169,8 @@ export function StreamRacesAdmin() {
             </div>
           )}
         </div>
+
+        <StreamRacesLeaderboards stats={state?.stats ?? EMPTY_STREAM_RACES_STATS} compact />
 
         <div className="flex flex-wrap justify-center gap-3">
           <button

@@ -94,7 +94,72 @@ export type StreamRacesState = {
   buildNonce: number
 }
 
-export type StreamRacesResponse = StreamRacesState & { serverNow: string }
+// Cross-round stats: how many times each player has joined, and how their finishes stack up --
+// lives in its own persistent overlay_state row (same idea as the blacklist), so it survives
+// "Reset"/"Open entries" on the round itself. Recorded automatically once per race (see
+// streamRacesEngine.ts's resolveStats) the moment its winner screen first appears.
+export const STREAM_RACES_STATS_ID = 'stream-races-stats'
+
+export type PlayerStats = {
+  name: string
+  platform: Platform
+  joins: number // races they were in the locked-in player list for
+  wins: number // 1st place finishes
+  seconds: number // 2nd place finishes
+  thirds: number // 3rd place finishes
+}
+
+export type StreamRacesStats = {
+  players: PlayerStats[]
+  // The exact race last credited (round id + build attempt), so a race is only ever counted once
+  // even though several clients poll and could all notice "it just finished" around the same time.
+  lastRecordedKey: string | null
+  lastWinner: JoinedPlayer | null
+}
+
+export const EMPTY_STREAM_RACES_STATS: StreamRacesStats = { players: [], lastRecordedKey: null, lastWinner: null }
+
+function statsKey(name: string, platform: Platform) {
+  return `${platform}:${name.toLowerCase()}`
+}
+
+/** Pure: applies one race's result onto existing stats -- a join for everyone who raced, a
+ * placing for the top 3. Exported so it's easy to reason about/test on its own; the actual
+ * read-modify-write against Supabase lives in streamRacesEngine.ts. */
+export function applyRaceResult(
+  stats: StreamRacesStats, players: JoinedPlayer[], podium: JoinedPlayer[], recordKey: string
+): StreamRacesStats {
+  const byKey = new Map(stats.players.map(p => [statsKey(p.name, p.platform), { ...p }]))
+  for (const player of players) {
+    const key = statsKey(player.name, player.platform)
+    const existing = byKey.get(key) ?? { name: player.name, platform: player.platform, joins: 0, wins: 0, seconds: 0, thirds: 0 }
+    byKey.set(key, { ...existing, name: player.name, joins: existing.joins + 1 })
+  }
+  podium.forEach((player, place) => {
+    const entry = byKey.get(statsKey(player.name, player.platform))
+    if (!entry) return
+    if (place === 0) entry.wins += 1
+    else if (place === 1) entry.seconds += 1
+    else if (place === 2) entry.thirds += 1
+  })
+  return { players: Array.from(byKey.values()), lastRecordedKey: recordKey, lastWinner: podium[0] ?? stats.lastWinner }
+}
+
+/** Ranked by most 1st-place finishes -- "what gives away the prize", per Kristian. Only players
+ * who've actually won at least once show up here. */
+export function winsLeaderboard(stats: StreamRacesStats, limit = 10): PlayerStats[] {
+  return stats.players.filter(p => p.wins > 0).sort((a, b) => b.wins - a.wins || a.name.localeCompare(b.name)).slice(0, limit)
+}
+
+/** The fun one: joined the most races without ever placing 1st. */
+export function mostUnluckyLeaderboard(stats: StreamRacesStats, limit = 10): PlayerStats[] {
+  return stats.players
+    .filter(p => p.wins === 0 && p.joins > 0)
+    .sort((a, b) => b.joins - a.joins || a.name.localeCompare(b.name))
+    .slice(0, limit)
+}
+
+export type StreamRacesResponse = StreamRacesState & { serverNow: string; stats: StreamRacesStats }
 
 /** The provably-fair "client seed" for a round: a plain, reproducible fingerprint of exactly who
  * had joined (and from which platform) at the moment entries closed. Pure JS, no crypto needed --
