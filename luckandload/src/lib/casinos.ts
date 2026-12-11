@@ -289,6 +289,47 @@ export const CASINOS: Casino[] = [
     updated: '2026-12-03',
     published: false,
   },
+  {
+    // New partner (confirmed 2026-12-11). NOT public yet: `published: false`, same as diamondcaz
+    // above. Tracking link confirmed by email from Rainbet's affiliate manager (Isaac C,
+    // 2026-12-11): "Your unique tracking link: https://playrainbet.com/tipbbbsf0". Their Affilka
+    // panel also offers that same link as a <script> embed (for use as a JS banner widget), but
+    // the plain link works fine as a normal href, so that's what's used here.
+    // Still missing, do NOT guess any of this -- ask Kristian / Rainbet's affiliate manager
+    // directly before filling it in:
+    // - The actual welcome bonus terms. The landing is named "Rainbet 250% Bonus" in their panel,
+    //   but Kristian couldn't find the real terms and has messaged Rainbet about it (2026-12-10).
+    // - Whether there's a typed-in bonus code at all, or if it's link-only like this tracking URL.
+    // - Operator and licence: public sources disagree heavily (Curaçao vs. Anjouan, and which
+    //   company -- RBGAMING N.V. is named most, but not consistently). Get this in writing from
+    //   Rainbet directly rather than trusting review-site aggregation, same as we did for Diamond.
+    // - Trustpilot/casino.guru rating: sources found online range from 2.1 to 3.6 out of 5, and one
+    //   casino.guru summary flagged "unfair" T&Cs and a handful of complaints -- check the live
+    //   number directly before ever putting a trustScore on this page.
+    // - A hero image (a screenshot of their own lobby/homepage, like diamondcaz-hero.png).
+    slug: 'rainbet',
+    name: 'Rainbet',
+    logo: '/casinos/rainbet-icon.png',
+    playUrl: 'https://playrainbet.com/tipbbbsf0',
+    code: null,
+    tags: ['New partner'],
+    highlights: [],
+    welcomeOffer: null,
+    ourPerks: [],
+    details: [],
+    pros: [],
+    cons: [
+      'We’re new to Rainbet ourselves and haven’t played here yet, so this is a first look, not a full verdict from experience.',
+      'We haven’t confirmed the exact welcome bonus terms yet — we’ll add them once Rainbet gets back to us.',
+    ],
+    faq: [],
+    shareImage: '/casinos/rainbet-og.jpg',
+    description: 'Rainbet bonus code and welcome offer — details coming once we’ve confirmed the terms directly with Rainbet.',
+    reviewTitle: 'Rainbet Bonus Code and Welcome Offer',
+    authorSlug: 'kristian',
+    updated: '2026-12-11',
+    published: false,
+  },
 ]
 
 /** Casinos safe to show publicly -- excludes drafts still being set up (see `published` above). */

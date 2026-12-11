@@ -10,6 +10,7 @@ import { StickyClaimBar } from '@/components/casinos/StickyClaimBar'
 import { GamblingNotice } from '@/components/ui/GamblingNotice'
 import DiamondReview from '@/content/casinos/diamondcaz'
 import HypeBetReview from '@/content/casinos/hype-bet'
+import RainbetReview from '@/content/casinos/rainbet'
 import { CASINOS, PUBLISHED_CASINOS, activeOffer, formatOfferEnd, getCasino } from '@/lib/casinos'
 import { SITE_URL, formatGuideDate, getAuthor, getGuide, isPublished, seoTitle, type Guide } from '@/lib/guides'
 import { DrawNote } from '@/components/ui/DrawNote'
@@ -17,6 +18,7 @@ import { DrawNote } from '@/components/ui/DrawNote'
 const BODIES: Record<string, ComponentType<{ playUrl: string }>> = {
   'hype-bet': HypeBetReview,
   diamondcaz: DiamondReview,
+  rainbet: RainbetReview,
 }
 
 export const dynamicParams = false
