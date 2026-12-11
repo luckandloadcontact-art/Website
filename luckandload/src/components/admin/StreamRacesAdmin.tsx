@@ -132,7 +132,12 @@ export function StreamRacesAdmin() {
         </p>
       </CardHeader>
       <CardContent className="space-y-6">
-        <StreamRacesStage state={state ?? EMPTY_STREAM_RACES} offsetMs={offsetMs} className="aspect-video w-full" />
+        <StreamRacesStage
+          state={state ?? EMPTY_STREAM_RACES}
+          offsetMs={offsetMs}
+          className="aspect-video w-full"
+          lastWinner={state?.stats.lastWinner}
+        />
 
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -171,6 +176,20 @@ export function StreamRacesAdmin() {
         </div>
 
         <StreamRacesLeaderboards stats={state?.stats ?? EMPTY_STREAM_RACES_STATS} compact />
+        <div className="text-center">
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              if (window.confirm('Reset all Stream Races stats? This wipes the leaderboard and most-unlucky history for every player and can\'t be undone.')) {
+                send('resetStats')
+              }
+            }}
+            className="text-xs font-semibold text-slate-600 underline underline-offset-2 transition-colors hover:text-red-400 disabled:opacity-40"
+          >
+            Reset stats
+          </button>
+        </div>
 
         <div className="flex flex-wrap justify-center gap-3">
           <button

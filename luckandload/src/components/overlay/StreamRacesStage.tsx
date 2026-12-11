@@ -1,11 +1,24 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { DANGER_COLOR, GAMES, PLATFORM_COLORS, deriveRace, type RacerFrame, type StreamRacesState } from '@/lib/streamRaces'
+import {
+  DANGER_COLOR, GAMES, LAST_WINNER_COLOR, PLATFORM_COLORS, deriveRace,
+  type JoinedPlayer, type Platform, type RacerFrame, type StreamRacesState,
+} from '@/lib/streamRaces'
 
 const WIDTH = 1280
 const HEIGHT = 720
 const TRACK = { x: 68, y: 143, w: 1144, h: 475 }
+
+// Gold instead of the usual platform color for whoever won the last race -- a little rotating
+// bragging-rights flourish in the lobby/countdown name list. Falls back to the normal color for
+// everyone else (and once there's no last winner at all, e.g. before the first race has run).
+function nameColor(name: string, platform: Platform, lastWinner?: JoinedPlayer | null) {
+  if (lastWinner && lastWinner.platform === platform && lastWinner.name.toLowerCase() === name.toLowerCase()) {
+    return LAST_WINNER_COLOR
+  }
+  return PLATFORM_COLORS[platform]
+}
 
 // The actual race view: canvas animation + HUD text. Shared by the OBS overlay
 // (/overlay/stream-races, wrapped in ScaledFrame for a browser source) and the admin tab, which
@@ -13,8 +26,8 @@ const TRACK = { x: 68, y: 143, w: 1144, h: 475 }
 // OBS source. Takes the already-polled state as a prop -- it only owns the animation loop
 // (deriveRace is a pure function of elapsed time, so this redraws every frame between polls).
 export function StreamRacesStage({
-  state, offsetMs = 0, className,
-}: { state: StreamRacesState; offsetMs?: number; className?: string }) {
+  state, offsetMs = 0, className, lastWinner = null,
+}: { state: StreamRacesState; offsetMs?: number; className?: string; lastWinner?: JoinedPlayer | null }) {
   const stateRef = useRef(state)
   stateRef.current = state
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -57,7 +70,7 @@ export function StreamRacesStage({
               {state.players.length > 0 && (
                 <p className="flex max-w-4xl flex-wrap justify-center gap-x-3 gap-y-1 text-sm">
                   {state.players.map(({ name, platform }) => (
-                    <span key={name} style={{ color: PLATFORM_COLORS[platform] }}>{name}</span>
+                    <span key={name} style={{ color: nameColor(name, platform, lastWinner) }}>{name}</span>
                   ))}
                 </p>
               )}
@@ -70,7 +83,7 @@ export function StreamRacesStage({
               {state.players.length > 0 && (
                 <p className="flex max-w-4xl flex-wrap justify-center gap-x-3 gap-y-1 text-sm">
                   {state.players.map(({ name, platform }) => (
-                    <span key={name} style={{ color: PLATFORM_COLORS[platform] }}>{name}</span>
+                    <span key={name} style={{ color: nameColor(name, platform, lastWinner) }}>{name}</span>
                   ))}
                 </p>
               )}

@@ -54,7 +54,12 @@ export function PublicStreamRaces() {
         <p className="py-16 text-center text-sm text-slate-500">Couldn&apos;t load Stream Races right now.</p>
       ) : (
         <>
-          <StreamRacesStage state={state ?? EMPTY_STREAM_RACES} offsetMs={offsetMs} className="aspect-video w-full" />
+          <StreamRacesStage
+            state={state ?? EMPTY_STREAM_RACES}
+            offsetMs={offsetMs}
+            className="aspect-video w-full"
+            lastWinner={state?.stats.lastWinner}
+          />
           <div className="mt-4 text-center">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Round #{state?.id ?? 0} · {GAMES[state?.game ?? 'cargo'].title} · Keyword &quot;{state?.keyword ?? 'hype'}&quot;

@@ -38,6 +38,9 @@ export type Platform = 'twitch' | 'kick'
 export const PLATFORM_COLORS: Record<Platform, string> = { twitch: '#9146FF', kick: '#53FC18' }
 // Used for both "in danger of elimination" (live, not locked in yet) and "eliminated" cars/names.
 export const DANGER_COLOR = '#ff3b4a'
+// Same hex as the gold-400 Tailwind token -- used wherever a name is drawn with a plain CSS
+// `color` (canvas text, inline styles) instead of a Tailwind class, so it can't drift from it.
+export const LAST_WINNER_COLOR = '#d4b33a'
 
 export const GAMES: Record<StreamRacesGame, { title: string; stages: string[] }> = {
   getaway: { title: 'Getaway Run', stages: ['The Alley', 'The Bridge', 'The Exit'] },

@@ -4,8 +4,8 @@ import { authOptions } from '@/lib/auth'
 import { createAdminClient } from '@/lib/supabase'
 import { SITE_URL } from '@/lib/guides'
 import {
-  COUNTDOWN_MS, EMPTY_BLACKLIST, EMPTY_STREAM_RACES, MAX_PLAYERS,
-  STREAM_RACES_BLACKLIST_ID, STREAM_RACES_ID, sampleJoinedPlayers,
+  COUNTDOWN_MS, EMPTY_BLACKLIST, EMPTY_STREAM_RACES, EMPTY_STREAM_RACES_STATS, MAX_PLAYERS,
+  STREAM_RACES_BLACKLIST_ID, STREAM_RACES_ID, STREAM_RACES_STATS_ID, sampleJoinedPlayers,
   type Blacklist, type StreamRacesGame, type StreamRacesState,
 } from '@/lib/streamRaces'
 import { buildNextRace } from '@/lib/streamRacesEngine'
@@ -121,6 +121,16 @@ export async function POST(req: Request) {
         const next: StreamRacesState = { ...EMPTY_STREAM_RACES, id: current.id }
         await save(next)
         return NextResponse.json({ ok: true, state: next })
+      }
+      case 'resetStats': {
+        // Wipes the cross-round leaderboard/most-unlucky stats -- irreversible, confirmed with a
+        // browser confirm() dialog on the admin side before this ever gets sent. Doesn't touch the
+        // round in progress (if any).
+        const { error } = await createAdminClient()
+          .from('overlay_state')
+          .upsert({ id: STREAM_RACES_STATS_ID, data: EMPTY_STREAM_RACES_STATS, updated_at: new Date().toISOString() })
+        if (error) throw new Error(error.message)
+        return NextResponse.json({ ok: true })
       }
       case 'blacklistAdd': {
         const name = typeof body?.name === 'string' ? body.name.trim() : ''
