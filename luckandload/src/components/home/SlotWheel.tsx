@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Check, Copy, Dices, ExternalLink, SlidersHorizontal } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { WHEEL_GAMES, HYPE_PLAY_URL, type WheelGame } from '@/lib/slotWheel'
+import { SLOT_WHEEL_GAMES, HYPE_PLAY_URL, type WheelGame } from '@/lib/slotWheel'
 import { SuggestGame } from '@/components/slotWheel/SuggestGame'
 
 // Hvor mange kort som genereres for én "rull" -- lang nok til at animasjonen føles som et
@@ -17,7 +17,7 @@ const SPIN_DURATION_MS = 5200
 // ganger samtidig i den synlige stripen.
 const NO_REPEAT_WINDOW = 8
 
-const PROVIDERS = Array.from(new Set(WHEEL_GAMES.map(g => g.provider))).sort((a, b) => a.localeCompare(b))
+const PROVIDERS = Array.from(new Set(SLOT_WHEEL_GAMES.map(g => g.provider))).sort((a, b) => a.localeCompare(b))
 
 function randomGame(games: WheelGame[]): WheelGame {
   return games[Math.floor(Math.random() * games.length)]
@@ -53,7 +53,7 @@ function buildReel(games: WheelGame[]): WheelGame[] {
 
 // asPage: on /slot-wheel the wheel is the page itself, so it gets the page's h1 and a searchable title.
 export function SlotWheel({ asPage = false }: { asPage?: boolean }) {
-  const [reel, setReel] = useState<WheelGame[]>(() => buildReel(WHEEL_GAMES))
+  const [reel, setReel] = useState<WheelGame[]>(() => buildReel(SLOT_WHEEL_GAMES))
   const [spinning, setSpinning] = useState(false)
   const [result, setResult] = useState<WheelGame | null>(null)
   const [offset, setOffset] = useState(0)
@@ -71,7 +71,7 @@ export function SlotWheel({ asPage = false }: { asPage?: boolean }) {
   // til alle er klare, slik at det ikke spiller noen rolle hvor mange spill listen vokser til;
   // uten dette kunne man rekke å spinne før alle rakk å bli hentet inn i nettleser-cachen.
   const [loadedCount, setLoadedCount] = useState(0)
-  const assetsReady = loadedCount >= WHEEL_GAMES.length
+  const assetsReady = loadedCount >= SLOT_WHEEL_GAMES.length
   // The hidden preloader (below) only mounts once the wheel is close to the screen, so the 118 game
   // images are not fetched on page load, and not written into the HTML of every page that shows it.
   const sectionRef = useRef<HTMLElement>(null)
@@ -106,8 +106,8 @@ export function SlotWheel({ asPage = false }: { asPage?: boolean }) {
   const filterRef = useRef<HTMLDivElement>(null)
 
   const activeGames = useMemo(() => {
-    const filtered = WHEEL_GAMES.filter(g => enabledProviders.has(g.provider))
-    return filtered.length > 0 ? filtered : WHEEL_GAMES
+    const filtered = SLOT_WHEEL_GAMES.filter(g => enabledProviders.has(g.provider))
+    return filtered.length > 0 ? filtered : SLOT_WHEEL_GAMES
   }, [enabledProviders])
 
   function toggleProvider(provider: string) {
@@ -217,7 +217,7 @@ export function SlotWheel({ asPage = false }: { asPage?: boolean }) {
       */}
       {nearScreen && (
       <div aria-hidden="true" className="absolute h-0 w-0 overflow-hidden opacity-0">
-        {WHEEL_GAMES.map(game => (
+        {SLOT_WHEEL_GAMES.map(game => (
           <div key={game.id} className="relative aspect-[3/4] w-32 sm:w-44">
             <Image
               src={game.image}
@@ -243,7 +243,7 @@ export function SlotWheel({ asPage = false }: { asPage?: boolean }) {
         )}
         <p className="mx-auto mb-8 mt-2 max-w-xl text-sm text-slate-400">
           {asPage
-            ? `Can't decide what to play? Spin the wheel for a random slot from ${WHEEL_GAMES.length} games we play on stream, with a suggested bonus buy.`
+            ? `Can't decide what to play? Spin the wheel for a random slot from ${SLOT_WHEEL_GAMES.length} games we play on stream, with a suggested bonus buy.`
             : 'Spin the wheel and let the professionals pick for you.'}
           {!asPage && (
             <>

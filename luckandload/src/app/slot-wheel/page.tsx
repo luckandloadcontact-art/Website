@@ -1,15 +1,15 @@
 import Link from 'next/link'
 import { SlotWheel } from '@/components/home/SlotWheel'
 import { GuideDetails, GuideDetailsGroup, GuideH2, GuideInlineCta, GuideList, GuideP, JsonLd } from '@/components/guides/GuideContent'
-import { WHEEL_GAMES } from '@/lib/slotWheel'
+import { SLOT_WHEEL_GAMES } from '@/lib/slotWheel'
 
-const PROVIDER_COUNT = new Set(WHEEL_GAMES.map(game => game.provider)).size
+const PROVIDER_COUNT = new Set(SLOT_WHEEL_GAMES.map(game => game.provider)).size
 
 // Short, factual answers to what people ask about a slot picker. Also sent to Google as FAQPage data.
 const FAQ = [
   {
     question: 'How does the random slot picker work?',
-    answer: `Press Spin and the wheel lands on one of ${WHEEL_GAMES.length} slots at random. Every game has the same chance of being picked. You also get a suggested bonus buy amount between the minimum and maximum you set.`,
+    answer: `Press Spin and the wheel lands on one of ${SLOT_WHEEL_GAMES.length} slots at random. Every game has the same chance of being picked. You also get a suggested bonus buy amount between the minimum and maximum you set.`,
   },
   {
     question: 'Can I choose which providers are on the wheel?',

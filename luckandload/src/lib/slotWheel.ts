@@ -145,3 +145,9 @@ export const WHEEL_GAMES: WheelGame[] = [
 
 /** Alle spill spilles under vårt Hype.bet-partnerlink -- ingen per-spill dyplenke tilgjengelig. */
 export const HYPE_PLAY_URL = 'https://hype.bet/LuckAndLoad'
+
+// Slotmill-spill er midlertidig ikke spillbare på Hype.bet (des. 2026), så de er tatt ut av selve
+// Slot Wheel-hjulet (og dermed leverandør-filteret der) -- men beholdes i WHEEL_GAMES fordi
+// Guess the Slot fortsatt bruker hele listen. Fjern dette filteret igjen den dagen Slotmill er
+// tilbake på Hype.
+export const SLOT_WHEEL_GAMES: WheelGame[] = WHEEL_GAMES.filter(g => g.provider !== 'Slotmill')
