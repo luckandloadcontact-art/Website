@@ -4,7 +4,6 @@ import {
   GuideDetails,
   GuideDetailsGroup,
   GuideH2,
-  GuideH3,
   GuideInlineCta,
   GuideList,
   GuideP,
@@ -24,28 +23,28 @@ const MAIN_ROWS = [
   { provider: 'Relax Gaming', time: '24 hours, or around 2 days', note: 'BonusTiime and BonusHunt.fr disagree.' },
 ]
 
-// The rest of the list, same two sources plus Stake's own help centre for the disconnect-specific rows.
+// The rest of the list, same sources as the main table (BonusTiime, Chips.gg, BonusHunt.fr, Stake).
 const MORE_ROWS = [
-  { provider: 'Amatic', time: 'About 2 days', source: 'Chips.gg' },
-  { provider: 'AvatarUX', time: 'Up to 24 hours', source: 'BonusTiime' },
-  { provider: 'Backseat Gaming', time: 'Up to 24 hours', source: 'BonusTiime' },
-  { provider: 'Betsoft', time: 'About 7 days', source: 'Chips.gg' },
-  { provider: 'Big Time Gaming', time: '24 hours, or 90 days', source: 'BonusTiime vs. Chips.gg' },
-  { provider: 'Blueprint Gaming', time: 'Around 2 days', source: 'Chips.gg' },
-  { provider: 'Endorphina', time: 'Up to 7 days after disconnect', source: 'Stake' },
-  { provider: 'Fantasma Games', time: 'Up to 24 hours', source: 'BonusTiime' },
-  { provider: 'GameArt', time: 'Around 2 days', source: 'BonusHunt.fr' },
-  { provider: 'Gamomat', time: 'Around 7 days', source: 'BonusHunt.fr' },
-  { provider: 'Habanero', time: 'Around 7 days', source: 'BonusHunt.fr' },
-  { provider: 'NetEnt', time: 'Around 7 days', source: 'BonusHunt.fr' },
-  { provider: "Play'n GO", time: 'Around 7 days', source: 'BonusHunt.fr' },
-  { provider: 'Playtech', time: 'Around 7 days', source: 'BonusHunt.fr' },
-  { provider: 'Print Studios', time: 'Up to 24 hours', source: 'BonusTiime' },
-  { provider: 'Quickspin', time: '24 hours, or 2 days', source: 'BonusTiime vs. BonusHunt.fr' },
-  { provider: 'Thunderkick', time: 'Around 7 days', source: 'BonusHunt.fr' },
-  { provider: 'Titan Gaming / Twist Gaming', time: 'Stays open until played out', source: 'Stake' },
-  { provider: 'Wazdan', time: 'Around 7 days', source: 'BonusHunt.fr' },
-  { provider: 'Yggdrasil', time: 'Up to 24 hours', source: 'BonusHunt.fr' },
+  { provider: 'Amatic', time: 'About 2 days' },
+  { provider: 'AvatarUX', time: 'Up to 24 hours' },
+  { provider: 'Backseat Gaming', time: 'Up to 24 hours' },
+  { provider: 'Betsoft', time: 'About 7 days' },
+  { provider: 'Big Time Gaming', time: '24 hours, or 90 days' },
+  { provider: 'Blueprint Gaming', time: 'Around 2 days' },
+  { provider: 'Endorphina', time: 'Up to 7 days after disconnect' },
+  { provider: 'Fantasma Games', time: 'Up to 24 hours' },
+  { provider: 'GameArt', time: 'Around 2 days' },
+  { provider: 'Gamomat', time: 'Around 7 days' },
+  { provider: 'Habanero', time: 'Around 7 days' },
+  { provider: 'NetEnt', time: 'Around 7 days' },
+  { provider: "Play'n GO", time: 'Around 7 days' },
+  { provider: 'Playtech', time: 'Around 7 days' },
+  { provider: 'Print Studios', time: 'Up to 24 hours' },
+  { provider: 'Quickspin', time: '24 hours, or 2 days' },
+  { provider: 'Thunderkick', time: 'Around 7 days' },
+  { provider: 'Titan Gaming / Twist Gaming', time: 'Stays open until played out' },
+  { provider: 'Wazdan', time: 'Around 7 days' },
+  { provider: 'Yggdrasil', time: 'Up to 24 hours' },
 ]
 
 const FAQ = [
@@ -89,6 +88,20 @@ export default function HowLongDoSavedSlotBonusesLast() {
         tomorrow? That&apos;s where we&apos;d check the rules for the individual slot. Here&apos;s why.
       </GuideP>
 
+      <GuideH2 id="too-late">What happens if you don&apos;t open it in time?</GuideH2>
+      <GuideP>
+        Missing the deadline doesn&apos;t usually mean the game quietly deletes your winnings. Providers describe
+        some form of automatic settlement: the round resolves on its own using the game&apos;s normal rules, and
+        whatever it pays lands in your balance even though you never watched it happen. What you actually lose is
+        the chance to watch it live, and any manual choices the bonus would have let you make, not necessarily the
+        money itself.
+      </GuideP>
+      <GuideP>
+        So don&apos;t assume a bonus is gone just because it&apos;s no longer sitting there waiting for you. Check
+        your round history and balance history first. If you can&apos;t find a record of what happened, that&apos;s
+        when it&apos;s worth contacting support with the round ID, not placing another bet to test it.
+      </GuideP>
+
       <GuideH2 id="main-providers">How long do Hacksaw, Pragmatic Play and Nolimit City save bonuses?</GuideH2>
       <div className="mb-5 max-w-3xl overflow-x-auto">
         <table className="w-full min-w-[32rem] text-left text-sm">
@@ -113,30 +126,10 @@ export default function HowLongDoSavedSlotBonusesLast() {
       <GuideP>
         These are published estimates and specific examples. We couldn&apos;t verify a single deadline that
         applies to every game from any of these providers. The rules inside the version you&apos;re playing are
-        the best place to check.
-      </GuideP>
-
-      <GuideH3>Why you&apos;ll see 180 days listed for Nolimit City</GuideH3>
-      <GuideP>
-        Look up how long Nolimit City saves bonuses and you&apos;ll find 180 days in both the{' '}
-        <a href="https://help.chips.gg/en/articles/6160248-how-long-a-bonus-is-saved-if-i-close-the-slot" target="_blank" rel="noopener noreferrer" className={SOURCE}>
-          Chips.gg list
-        </a>{' '}
-        and the{' '}
-        <a href="https://bonushunt.fr/fournisseurs-bonus-hunt/" target="_blank" rel="noopener noreferrer" className={SOURCE}>
-          BonusHunt.fr table
+        the best place to check.{' '}
+        <a href="#more-providers" className={LINK}>
+          See the full list of 25+ providers further down the page.
         </a>
-        . We wouldn&apos;t plan a hunt around that number.
-      </GuideP>
-      <GuideP>
-        Take{' '}
-        <a href="https://cms.rationalcdn.com/v3/assets/blteecf9626d9a38b03/blt937caa4620e021c5/67c98270809db05cccb55a8a/SanQuentin.pdf#page=2" target="_blank" rel="noopener noreferrer" className={SOURCE}>
-          San Quentin xWays
-        </a>
-        . Page 2 of the game&apos;s help file says unfinished rounds close after 90 days. Turn to page 3 and
-        there&apos;s a separate rule for cryptocurrency. Unfinished rounds reset after <strong className="text-white">24 hours</strong>,
-        and any wins already accumulated are paid out. That&apos;s quite a difference if you land a bonus on
-        Friday evening and want to show it on Sunday&apos;s stream.
       </GuideP>
 
       <GuideH2 id="closing-a-slot">What happens if you close a slot during a bonus?</GuideH2>
@@ -174,10 +167,6 @@ export default function HowLongDoSavedSlotBonusesLast() {
         </li>
       </GuideList>
       <GuideP>
-        There are two separate questions here. Can you still watch the bonus play out? And what happened to the
-        money from that round? Losing the option to watch it doesn&apos;t automatically mean you lost a payout.
-      </GuideP>
-      <GuideP>
         <a href="https://static-stg.hacksawgaming.com/1562/1.42.1/gameinfoassets/templates/en-us/en-us-gameinfo.html" target="_blank" rel="noopener noreferrer" className={SOURCE}>
           Hacksaw Gaming&apos;s game information template
         </a>{' '}
@@ -186,34 +175,54 @@ export default function HowLongDoSavedSlotBonusesLast() {
         across all Hacksaw slots.
       </GuideP>
 
+      <GuideH2>Why you&apos;ll see 180 days listed for Nolimit City</GuideH2>
+      <GuideP>
+        Look up how long Nolimit City saves bonuses and you&apos;ll find 180 days in both the{' '}
+        <a href="https://help.chips.gg/en/articles/6160248-how-long-a-bonus-is-saved-if-i-close-the-slot" target="_blank" rel="noopener noreferrer" className={SOURCE}>
+          Chips.gg list
+        </a>{' '}
+        and the{' '}
+        <a href="https://bonushunt.fr/fournisseurs-bonus-hunt/" target="_blank" rel="noopener noreferrer" className={SOURCE}>
+          BonusHunt.fr table
+        </a>
+        . We wouldn&apos;t plan a hunt around that number.
+      </GuideP>
+      <GuideP>
+        Take{' '}
+        <a href="https://cms.rationalcdn.com/v3/assets/blteecf9626d9a38b03/blt937caa4620e021c5/67c98270809db05cccb55a8a/SanQuentin.pdf#page=2" target="_blank" rel="noopener noreferrer" className={SOURCE}>
+          San Quentin xWays
+        </a>
+        . Page 2 of the game&apos;s help file says unfinished rounds close after 90 days. Turn to page 3 and
+        there&apos;s a separate rule for cryptocurrency. Unfinished rounds reset after <strong className="text-white">24 hours</strong>,
+        and any wins already accumulated are paid out. That&apos;s quite a difference if you land a bonus on
+        Friday evening and want to show it on Sunday&apos;s stream.
+      </GuideP>
+
       <GuideH2 id="more-providers">Saved bonus times for more slot providers</GuideH2>
       <GuideP>
-        We compared{' '}
+        The full list we compared, built from{' '}
         <a href="https://bonustiime.com/bonus-hunt-tracker/" target="_blank" rel="noopener noreferrer" className={SOURCE}>
           BonusTiime&apos;s tracker
         </a>
-        , the two provider lists above and{' '}
+        , the Chips.gg and BonusHunt.fr provider lists, and{' '}
         <a href="https://help.stake.com/en/articles/4993617-which-casino-games-save-bonuses-and-free-spins" target="_blank" rel="noopener noreferrer" className={SOURCE}>
           Stake&apos;s help centre
-        </a>
-        . Chips.gg says its list came from a player. Stake covers disconnections on its own site. Those details
-        matter when you&apos;re deciding which figure applies to your round.
+        </a>{' '}
+        for the disconnect-specific rows. Where sources disagreed, both figures are listed.
       </GuideP>
       <div className="mb-5 max-w-3xl overflow-x-auto">
-        <table className="w-full min-w-[28rem] text-left text-sm">
+        <table className="w-full min-w-[22rem] text-left text-sm">
           <thead className="border-b border-white/20 text-white">
             <tr>
               <th scope="col" className="py-3 pr-4 font-semibold">Provider</th>
-              <th scope="col" className="py-3 pr-4 font-semibold">Published estimate</th>
-              <th scope="col" className="py-3 font-semibold">Source</th>
+              <th scope="col" className="py-3 font-semibold">Published estimate</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/10 text-slate-200">
             {MORE_ROWS.map(row => (
               <tr key={row.provider}>
                 <th scope="row" className="py-3 pr-4 font-normal">{row.provider}</th>
-                <td className="py-3 pr-4 tabular-nums">{row.time}</td>
-                <td className="py-3 text-slate-400">{row.source}</td>
+                <td className="py-3 tabular-nums">{row.time}</td>
               </tr>
             ))}
           </tbody>
