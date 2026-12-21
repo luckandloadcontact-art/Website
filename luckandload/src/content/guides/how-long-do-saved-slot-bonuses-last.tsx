@@ -233,21 +233,29 @@ export default function HowLongDoSavedSlotBonusesLast() {
         guaranteed minimum.
       </GuideP>
 
-      <GuideH2 id="how-to-check">How to check a saved bonus before you leave the game</GuideH2>
+      <GuideH2>Providers that don&apos;t save bonuses at all</GuideH2>
       <GuideP>
-        Open the slot&apos;s Help or Game Rules menu. Look for wording like &quot;unfinished rounds&quot;,
-        &quot;interrupted games&quot;, &quot;disconnection&quot; or &quot;automatic settlement&quot;. Check the
-        last few lines too. That&apos;s where we found the crypto exception in San Quentin.
+        Not every provider works for a bonus hunt in the first place. Red Tiger is the one that comes up most
+        often: several bonus hunt trackers and guides list it as a provider that resolves the bonus the moment you
+        leave the slot, rather than holding it open to replay later.{' '}
+        <a href="https://help.chips.gg/en/articles/6160248-how-long-a-bonus-is-saved-if-i-close-the-slot" target="_blank" rel="noopener noreferrer" className={SOURCE}>
+          Chips.gg&apos;s own list
+        </a>{' '}
+        of providers that don&apos;t save bonuses also names Aristocrat, Booming Games, CT Gaming, ELK Studios,
+        Felix Gaming, Fugaso, Igrosoft, Kajot, Kalamba, Konami, Mascot and Red Rake Gaming, and{' '}
+        <a href="https://bonushunt.fr/en/bonus-hunt-suppliers/" target="_blank" rel="noopener noreferrer" className={SOURCE}>
+          BonusHunt.fr&apos;s supplier list
+        </a>{' '}
+        agrees on Red Tiger specifically.
       </GuideP>
-      <GuideP>If the rules don&apos;t give a clear answer, here&apos;s the question we&apos;d send to support:</GuideP>
-      <blockquote className="mb-5 max-w-3xl border-l-2 border-brand-400/40 pl-4 italic leading-7 text-slate-300">
-        &quot;I triggered the bonus on [game] at [time and time zone] using [currency]. How long can I leave the
-        feature unopened on this account? If I don&apos;t return in time, how is the round settled?&quot;
-      </blockquote>
       <GuideP>
-        If the bonus has already disappeared, include the round ID from your game history. Save a screenshot of
-        the entry and check your balance history before starting another round. You shouldn&apos;t need to place
-        another bet to find out what happened to the previous one.
+        It&apos;s not necessarily that the win disappears. On Red Tiger,{' '}
+        <a href="https://www.bigwinboard.com/bonus-hunt/" target="_blank" rel="noopener noreferrer" className={SOURCE}>
+          Bigwinboard reports
+        </a>{' '}
+        that the bonus is usually still paid out, you just never get to watch it happen, since it settles
+        automatically the moment you close the game. Either way, there&apos;s nothing left to add to a hunt list,
+        so we just don&apos;t collect on these providers to begin with.
       </GuideP>
 
       <GuideInlineCta title="Check a slot's own rules on Hype.bet before you leave a bonus">
@@ -284,13 +292,6 @@ export default function HowLongDoSavedSlotBonusesLast() {
           wagering requirements
         </Link>{' '}
         the same way before you carry a bonus from a welcome offer into a new session.
-      </GuideP>
-      <GuideP>
-        Whatever you play, set a budget before you start and stop when you hit it. If gambling stops being fun,{' '}
-        <Link href="/responsible-gambling" className={LINK}>
-          there&apos;s free help available
-        </Link>
-        .
       </GuideP>
     </>
   )
