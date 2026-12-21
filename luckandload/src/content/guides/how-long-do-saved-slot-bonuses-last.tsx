@@ -188,15 +188,8 @@ export default function HowLongDoSavedSlotBonusesLast() {
 
       <GuideH2 id="more-providers">Saved bonus times for more slot providers</GuideH2>
       <GuideP>
-        The full list we compared, built from{' '}
-        <a href="https://bonustiime.com/bonus-hunt-tracker/" target="_blank" rel="noopener noreferrer" className={SOURCE}>
-          BonusTiime&apos;s tracker
-        </a>
-        , the Chips.gg and BonusHunt.fr provider lists, and{' '}
-        <a href="https://help.stake.com/en/articles/4993617-which-casino-games-save-bonuses-and-free-spins" target="_blank" rel="noopener noreferrer" className={SOURCE}>
-          Stake&apos;s help centre
-        </a>{' '}
-        for the disconnect-specific rows. Where sources disagreed, both figures are listed.
+        Here&apos;s the full list we compared, covering more than 25 providers. Where sources disagreed, both
+        figures are listed.
       </GuideP>
       <div className="mb-5 max-w-3xl overflow-x-auto">
         <table className="w-full min-w-[22rem] text-left text-sm">
