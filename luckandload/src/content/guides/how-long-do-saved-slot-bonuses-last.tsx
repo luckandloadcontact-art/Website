@@ -84,9 +84,9 @@ export default function HowLongDoSavedSlotBonusesLast() {
         <Link href="/guides/what-is-a-bonus-hunt" className={LINK}>
           bonus hunt
         </Link>
-        , we might collect a bonus in the first ten minutes of the stream and leave it until the very end. We
-        like saving the wildest ones for last. But what if we finish the stream and want to open that same bonus
-        tomorrow? That&apos;s where we&apos;d check the rules for the individual slot. Here&apos;s why.
+        , we might collect a bonus in the first ten minutes of the stream and not open it until the very end. But
+        what if we finish the stream and still want to open that same bonus tomorrow? That&apos;s where we&apos;d
+        check the rules for the individual slot. Here&apos;s why.
       </GuideP>
 
       <GuideH2 id="too-late">What happens if you don&apos;t open it in time?</GuideH2>
