@@ -91,15 +91,14 @@ export default function HowLongDoSavedSlotBonusesLast() {
 
       <GuideH2 id="too-late">What happens if you don&apos;t open it in time?</GuideH2>
       <GuideP>
-        The round gets settled automatically, and the casino pays whatever it&apos;s worth straight into your
-        balance, whether you&apos;re there to watch it or not. You don&apos;t lose the money just because you
-        missed the deadline, you only lose the chance to see it play out live. If anything looks off, or you
+        In most cases, the round gets settled automatically, and the casino pays whatever it&apos;s worth straight
+        into your balance, whether you&apos;re there to watch it or not. You don&apos;t lose the money just because
+        you missed the deadline, you only lose the chance to see it play out live. If anything looks off, or you
         can&apos;t find the result in your history, you can always contact support with the round ID to check.
       </GuideP>
       <GuideP>
-        That&apos;s true for most providers, but not all of them. Titan Gaming and Twist Gaming are reported to
-        hold a round open until it&apos;s actually played out, instead of settling it automatically the moment
-        you leave.
+        Not every provider works that way, though. Titan Gaming and Twist Gaming are reported to hold a round
+        open until it&apos;s actually played out, instead of settling it automatically the moment you leave.
       </GuideP>
       <GuideP>
         It works a little differently in a Hype.bet multiplayer room. If a bonus the room added money to gets
@@ -159,6 +158,19 @@ export default function HowLongDoSavedSlotBonusesLast() {
         <figcaption className="mt-2 text-xs text-slate-400">
           Le Bandit by Hacksaw Gaming: this is the prompt you get back to if a round didn&apos;t finish playing
           out before you closed the game.
+        </figcaption>
+      </figure>
+      <figure className="mb-6 max-w-2xl">
+        <Image
+          src="/guides/book-of-power-round-in-progress.png"
+          alt="Book of Power by Relax Gaming showing a 'Game round in progress' prompt when reopening the game"
+          width={1203}
+          height={765}
+          className="w-full rounded-xl border border-white/10"
+        />
+        <figcaption className="mt-2 text-xs text-slate-400">
+          Book of Power by Relax Gaming: a different provider, a different wording, same idea. The game knows a
+          round is still open and won&apos;t let you spin again until you clear it.
         </figcaption>
       </figure>
       <GuideList>
