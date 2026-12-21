@@ -55,7 +55,7 @@ const FAQ = [
   {
     question: 'What happens to a bonus if the room closes?',
     answer:
-      'Bonuses are paid out as soon as they are opened. If a room closes for a technical reason before that, the bonus can be opened later and the money goes straight to each player’s wallet. A bonus that is never opened is paid out automatically after 24 hours.',
+      'Bonuses are paid out as soon as they are opened. If a room closes for a technical reason before that, the bonus can be opened later and the money goes straight to each player’s wallet. A bonus that is never opened is paid out automatically after about 1 to 7 days.',
   },
   {
     question: 'What happens when you leave a multiplayer room?',
@@ -150,7 +150,7 @@ export default function MultiplayerCasino() {
       <GuideP>
         A bonus is paid out to everyone the moment it&apos;s opened. If a room closes for a technical reason before a
         bonus is opened, it isn&apos;t lost. It can be opened later, and the money goes straight to each player&apos;s
-        wallet. A bonus that is never opened is paid out automatically after 24 hours. That&apos;s specific to how
+        wallet. A bonus that is never opened is paid out automatically after about 1 to 7 days. That&apos;s specific to how
         our rooms work, the slot itself has its own rules too, so it&apos;s worth knowing{' '}
         <Link href="/guides/how-long-do-saved-slot-bonuses-last" className={LINK}>
           what happens to unopened bonuses
