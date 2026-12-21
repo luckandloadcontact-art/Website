@@ -64,6 +64,19 @@ export const AUTHORS: Author[] = [
 // Newest first. Each guide's body is registered in app/guides/[slug]/page.tsx.
 export const GUIDES: Guide[] = [
   {
+    slug: 'how-long-do-saved-slot-bonuses-last',
+    category: 'Bonus hunts',
+    cover: { src: '/guides/le-bandit-round-interrupted.png', position: 'center' },
+    title: 'How Long Do Saved Slot Bonuses Last?',
+    description:
+      'Compare saved bonus times for Hacksaw, Pragmatic Play and Nolimit City. See what happens if you close a slot during free spins or a bonus hunt.',
+    authorSlug: 'kristian',
+    published: '2026-12-21',
+    updated: '2026-12-21',
+    readingMinutes: 7,
+    ctaLead: 'Every provider in this guide is on Hype.bet, where the game rules are easy to find.',
+  },
+  {
     slug: 'what-is-an-ante-bet',
     category: 'Slot features',
     cover: { src: '/guides/gates-olympus-2500-ante-bet.png', position: 'center' },

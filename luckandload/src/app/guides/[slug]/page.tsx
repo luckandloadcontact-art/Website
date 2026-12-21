@@ -13,6 +13,7 @@ import HypeBetReviewGuide from '@/content/guides/hype-bet-review'
 import MultiplayerCasino from '@/content/guides/multiplayer-casino'
 import CanYouGambleOnTwitch from '@/content/guides/can-you-gamble-on-twitch'
 import WhatIsAnAnteBet from '@/content/guides/what-is-an-ante-bet'
+import HowLongDoSavedSlotBonusesLast from '@/content/guides/how-long-do-saved-slot-bonuses-last'
 import { GUIDES, SITE_URL, formatGuideDate, getAuthor, getGuide, isPublished, seoTitle } from '@/lib/guides'
 
 const BODIES: Record<string, ComponentType> = {
@@ -24,6 +25,7 @@ const BODIES: Record<string, ComponentType> = {
   'multiplayer-casino': MultiplayerCasino,
   'can-you-gamble-on-twitch': CanYouGambleOnTwitch,
   'what-is-an-ante-bet': WhatIsAnAnteBet,
+  'how-long-do-saved-slot-bonuses-last': HowLongDoSavedSlotBonusesLast,
 }
 
 export const dynamicParams = false

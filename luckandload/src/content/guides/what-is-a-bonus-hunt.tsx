@@ -92,7 +92,11 @@ export default function WhatIsABonusHunt() {
         <li>
           <strong className="text-white">You collect bonuses.</strong> You spin or buy your way into the bonus round on
           one slot, then leave the bonus unopened and move on to the next game. Slots save the bonus, so it&apos;s
-          waiting for you when you come back.
+          waiting for you when you come back, though{' '}
+          <Link href="/guides/how-long-do-saved-slot-bonuses-last" className={LINK}>
+            how long that lasts varies a lot by provider
+          </Link>
+          .
         </li>
         <li>
           <strong className="text-white">You open them all.</strong> Once the list is full or the balance runs low, you
