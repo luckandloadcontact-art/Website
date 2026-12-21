@@ -16,12 +16,12 @@ const SOURCE = 'text-brand-400 hover:text-brand-300 underline underline-offset-2
 
 // The six providers we hunt the most, checked against BonusTiime and Chips.gg (December 2026).
 const MAIN_ROWS = [
-  { provider: 'Hacksaw Gaming', time: 'Up to 24 hours', note: 'BonusTiime and Chips.gg both list a day.' },
-  { provider: 'Pragmatic Play', time: 'Around 7 days', note: 'Chips.gg and BonusHunt.fr list a week. BonusTiime lists 48 hours or more without an exact deadline.' },
-  { provider: 'Nolimit City', time: '90 days, or 24 hours in crypto', note: 'The San Quentin xWays rules give a separate deadline for crypto play.' },
-  { provider: 'BGaming', time: 'Up to 7 days on Stake', note: 'After a disconnect. Other lists give 24 to 48 hours. Check your casino.' },
-  { provider: 'Push Gaming', time: '24 hours, or around 2 days', note: 'BonusTiime and Chips.gg disagree.' },
-  { provider: 'Relax Gaming', time: '24 hours, or around 2 days', note: 'BonusTiime and BonusHunt.fr disagree.' },
+  { provider: 'Hacksaw Gaming', time: 'Up to 24 hours' },
+  { provider: 'Pragmatic Play', time: 'Around 7 days' },
+  { provider: 'Nolimit City', time: '90 days, or 24 hours in crypto' },
+  { provider: 'BGaming', time: 'Up to 7 days on Stake' },
+  { provider: 'Push Gaming', time: '24 hours, or around 2 days' },
+  { provider: 'Relax Gaming', time: '24 hours, or around 2 days' },
 ]
 
 // The rest of the list, same sources as the main table (BonusTiime, Chips.gg, BonusHunt.fr, Stake).
@@ -105,20 +105,18 @@ export default function HowLongDoSavedSlotBonusesLast() {
 
       <GuideH2 id="main-providers">How long do Hacksaw, Pragmatic Play and Nolimit City save bonuses?</GuideH2>
       <div className="mb-5 max-w-3xl overflow-x-auto">
-        <table className="w-full min-w-[32rem] text-left text-sm">
+        <table className="w-full min-w-[20rem] text-left text-sm">
           <thead className="border-b border-white/20 text-white">
             <tr>
               <th scope="col" className="py-3 pr-4 font-semibold">Provider</th>
-              <th scope="col" className="py-3 pr-4 font-semibold">Reported save time</th>
-              <th scope="col" className="py-3 font-semibold">Where the number comes from</th>
+              <th scope="col" className="py-3 font-semibold">Reported save time</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/10 text-slate-200">
             {MAIN_ROWS.map(row => (
               <tr key={row.provider}>
                 <th scope="row" className="py-3 pr-4 font-normal">{row.provider}</th>
-                <td className="py-3 pr-4 font-semibold tabular-nums text-hype">{row.time}</td>
-                <td className="py-3 text-slate-400">{row.note}</td>
+                <td className="py-3 font-semibold tabular-nums text-hype">{row.time}</td>
               </tr>
             ))}
           </tbody>
