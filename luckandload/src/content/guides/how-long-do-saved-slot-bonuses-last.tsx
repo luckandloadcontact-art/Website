@@ -147,32 +147,34 @@ export default function HowLongDoSavedSlotBonusesLast() {
         If the game saves your progress, reopening the same slot on the same casino account can take you back to
         the bonus. What you see depends on where you left the round.
       </GuideP>
-      <figure className="mb-6 max-w-2xl">
-        <Image
-          src="/guides/le-bandit-round-interrupted.png"
-          alt="Le Bandit by Hacksaw Gaming showing a 'Round Interrupted' prompt asking to replay the last round to see the result"
-          width={1185}
-          height={764}
-          className="w-full rounded-xl border border-white/10"
-        />
-        <figcaption className="mt-2 text-xs text-slate-400">
-          Le Bandit by Hacksaw Gaming: this is the prompt you get back to if a round didn&apos;t finish playing
-          out before you closed the game.
-        </figcaption>
-      </figure>
-      <figure className="mb-6 max-w-2xl">
-        <Image
-          src="/guides/book-of-power-round-in-progress.png"
-          alt="Book of Power by Relax Gaming showing a 'Game round in progress' prompt when reopening the game"
-          width={1203}
-          height={765}
-          className="w-full rounded-xl border border-white/10"
-        />
-        <figcaption className="mt-2 text-xs text-slate-400">
-          Book of Power by Relax Gaming: a different provider, a different wording, same idea. The game knows a
-          round is still open and won&apos;t let you spin again until you clear it.
-        </figcaption>
-      </figure>
+      <div className="mb-6 grid gap-4 max-w-4xl sm:grid-cols-2">
+        <figure>
+          <Image
+            src="/guides/le-bandit-round-interrupted.png"
+            alt="Le Bandit by Hacksaw Gaming showing a 'Round Interrupted' prompt asking to replay the last round to see the result"
+            width={1185}
+            height={764}
+            className="w-full rounded-xl border border-white/10"
+          />
+          <figcaption className="mt-2 text-xs text-slate-400">
+            Le Bandit by Hacksaw Gaming: this is the prompt you get back to if a round didn&apos;t finish playing
+            out before you closed the game.
+          </figcaption>
+        </figure>
+        <figure className="hidden sm:block">
+          <Image
+            src="/guides/book-of-power-round-in-progress.png"
+            alt="Book of Power by Relax Gaming showing a 'Game round in progress' prompt when reopening the game"
+            width={1203}
+            height={765}
+            className="w-full rounded-xl border border-white/10"
+          />
+          <figcaption className="mt-2 text-xs text-slate-400">
+            Book of Power by Relax Gaming: a different provider, a different wording, same idea. The game knows a
+            round is still open and won&apos;t let you spin again until you clear it.
+          </figcaption>
+        </figure>
+      </div>
       <GuideList>
         <li>
           <strong className="text-white">You landed the scatters and closed the game before the first free spin.</strong>{' '}
