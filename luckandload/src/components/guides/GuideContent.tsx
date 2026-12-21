@@ -42,25 +42,6 @@ export function GuideList({ children }: { children: React.ReactNode }) {
   return <ul className="mb-5 list-[square] space-y-3 pl-5 leading-7 text-slate-200 marker:text-brand-400">{children}</ul>
 }
 
-// Clickable jump-to-section list for longer guides. Links to GuideH2's own `id` prop, which
-// already has scroll-mt-24 so a jump lands below the sticky navbar.
-export function GuideToc({ items }: { items: { id: string; label: string }[] }) {
-  return (
-    <nav aria-label="Table of contents" className="mb-8 max-w-3xl rounded-xl border border-white/10 bg-surface-800 p-5">
-      <p className="mb-2.5 text-xs font-bold uppercase tracking-wide text-slate-500">On this page</p>
-      <ol className="space-y-1.5 text-sm">
-        {items.map(item => (
-          <li key={item.id}>
-            <a href={`#${item.id}`} className="text-brand-400 underline underline-offset-2 hover:text-brand-300">
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  )
-}
-
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
     <script

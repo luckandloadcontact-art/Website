@@ -8,7 +8,6 @@ import {
   GuideInlineCta,
   GuideList,
   GuideP,
-  GuideToc,
   JsonLd,
 } from '@/components/guides/GuideContent'
 
@@ -47,14 +46,6 @@ const MORE_ROWS = [
   { provider: 'Titan Gaming / Twist Gaming', time: 'Stays open until played out', source: 'Stake' },
   { provider: 'Wazdan', time: 'Around 7 days', source: 'BonusHunt.fr' },
   { provider: 'Yggdrasil', time: 'Up to 24 hours', source: 'BonusHunt.fr' },
-]
-
-const TOC = [
-  { id: 'main-providers', label: 'How long do Hacksaw, Pragmatic Play and Nolimit City save bonuses?' },
-  { id: 'closing-a-slot', label: 'What happens if you close a slot during a bonus?' },
-  { id: 'more-providers', label: 'Saved bonus times for more slot providers' },
-  { id: 'how-to-check', label: 'How to check a saved bonus before you leave the game' },
-  { id: 'faq', label: 'Questions about saving bonuses on a bonus hunt' },
 ]
 
 const FAQ = [
@@ -97,8 +88,6 @@ export default function HowLongDoSavedSlotBonusesLast() {
         like saving the wildest ones for last. But what if we finish the stream and want to open that same bonus
         tomorrow? That&apos;s where we&apos;d check the rules for the individual slot. Here&apos;s why.
       </GuideP>
-
-      <GuideToc items={TOC} />
 
       <GuideH2 id="main-providers">How long do Hacksaw, Pragmatic Play and Nolimit City save bonuses?</GuideH2>
       <div className="mb-5 max-w-3xl overflow-x-auto">
