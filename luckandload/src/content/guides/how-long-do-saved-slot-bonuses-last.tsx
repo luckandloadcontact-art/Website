@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { ArrowDown, ListChecks } from 'lucide-react'
 import {
   GuideDetails,
   GuideDetailsGroup,
@@ -90,16 +91,16 @@ export default function HowLongDoSavedSlotBonusesLast() {
 
       <GuideH2 id="too-late">What happens if you don&apos;t open it in time?</GuideH2>
       <GuideP>
-        Missing the deadline doesn&apos;t usually mean the game quietly deletes your winnings. Providers describe
-        some form of automatic settlement: the round resolves on its own using the game&apos;s normal rules, and
-        whatever it pays lands in your balance even though you never watched it happen. What you actually lose is
-        the chance to watch it live, and any manual choices the bonus would have let you make, not necessarily the
-        money itself.
+        The round gets settled automatically, and the casino pays whatever it&apos;s worth straight into your
+        balance, whether you&apos;re there to watch it or not. You don&apos;t lose the money just because you
+        missed the deadline, you only lose the chance to see it play out live. If anything looks off, or you
+        can&apos;t find the result in your history, you can always contact support with the round ID to check.
       </GuideP>
       <GuideP>
-        So don&apos;t assume a bonus is gone just because it&apos;s no longer sitting there waiting for you. Check
-        your round history and balance history first. If you can&apos;t find a record of what happened, that&apos;s
-        when it&apos;s worth contacting support with the round ID, not placing another bet to test it.
+        It works a little differently in a Hype.bet multiplayer room. If a bonus the room added money to gets
+        left unopened, everyone&apos;s share of whatever it pays still lands straight in their own wallet, either
+        the moment the bonus is actually opened or, if nobody gets to it in time, automatically after about 1 to
+        7 days.
       </GuideP>
 
       <GuideH2 id="main-providers">How long do Hacksaw, Pragmatic Play and Nolimit City save bonuses?</GuideH2>
@@ -126,11 +127,23 @@ export default function HowLongDoSavedSlotBonusesLast() {
       <GuideP>
         These are published estimates and specific examples. We couldn&apos;t verify a single deadline that
         applies to every game from any of these providers. The rules inside the version you&apos;re playing are
-        the best place to check.{' '}
-        <a href="#more-providers" className={LINK}>
-          See the full list of 25+ providers further down the page.
-        </a>
+        the best place to check.
       </GuideP>
+      <a
+        href="#more-providers"
+        className="group mb-6 flex max-w-xl items-center justify-between gap-4 rounded-xl border border-brand-400/30 bg-brand-400/5 px-5 py-4 transition-colors hover:border-brand-400/50 hover:bg-brand-400/10"
+      >
+        <span className="flex items-center gap-3.5">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-400/15 text-brand-400">
+            <ListChecks size={20} />
+          </span>
+          <span>
+            <span className="block font-bold text-white">See the full list</span>
+            <span className="block text-sm text-slate-400">25+ providers compared, further down this page</span>
+          </span>
+        </span>
+        <ArrowDown size={18} className="shrink-0 text-brand-400 transition-transform group-hover:translate-y-1" />
+      </a>
 
       <GuideH2 id="closing-a-slot">What happens if you close a slot during a bonus?</GuideH2>
       <GuideP>
@@ -173,29 +186,6 @@ export default function HowLongDoSavedSlotBonusesLast() {
         makes the distinction clear. It describes resuming interrupted rounds and reviewing completed ones in your
         history. It leaves the actual payout period as a variable, so it doesn&apos;t establish a 24-hour rule
         across all Hacksaw slots.
-      </GuideP>
-
-      <GuideH2>Why you&apos;ll see 180 days listed for Nolimit City</GuideH2>
-      <GuideP>
-        Look up how long Nolimit City saves bonuses and you&apos;ll find 180 days in both the{' '}
-        <a href="https://help.chips.gg/en/articles/6160248-how-long-a-bonus-is-saved-if-i-close-the-slot" target="_blank" rel="noopener noreferrer" className={SOURCE}>
-          Chips.gg list
-        </a>{' '}
-        and the{' '}
-        <a href="https://bonushunt.fr/fournisseurs-bonus-hunt/" target="_blank" rel="noopener noreferrer" className={SOURCE}>
-          BonusHunt.fr table
-        </a>
-        . We wouldn&apos;t plan a hunt around that number.
-      </GuideP>
-      <GuideP>
-        Take{' '}
-        <a href="https://cms.rationalcdn.com/v3/assets/blteecf9626d9a38b03/blt937caa4620e021c5/67c98270809db05cccb55a8a/SanQuentin.pdf#page=2" target="_blank" rel="noopener noreferrer" className={SOURCE}>
-          San Quentin xWays
-        </a>
-        . Page 2 of the game&apos;s help file says unfinished rounds close after 90 days. Turn to page 3 and
-        there&apos;s a separate rule for cryptocurrency. Unfinished rounds reset after <strong className="text-white">24 hours</strong>,
-        and any wins already accumulated are paid out. That&apos;s quite a difference if you land a bonus on
-        Friday evening and want to show it on Sunday&apos;s stream.
       </GuideP>
 
       <GuideH2 id="more-providers">Saved bonus times for more slot providers</GuideH2>
