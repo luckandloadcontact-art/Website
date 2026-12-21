@@ -127,6 +127,21 @@ export default function HowLongDoSavedSlotBonusesLast() {
           </tbody>
         </table>
       </div>
+      <a
+        href="#more-providers"
+        className="group mb-6 flex max-w-xl items-center justify-between gap-4 rounded-xl border border-brand-400/30 bg-brand-400/5 px-5 py-4 transition-colors hover:border-brand-400/50 hover:bg-brand-400/10"
+      >
+        <span className="flex items-center gap-3.5">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-400/15 text-brand-400">
+            <ListChecks size={20} />
+          </span>
+          <span>
+            <span className="block font-bold text-white">See the full list</span>
+            <span className="block text-sm text-slate-400">25+ providers compared, further down this page</span>
+          </span>
+        </span>
+        <ArrowDown size={18} className="shrink-0 text-brand-400 transition-transform group-hover:translate-y-1" />
+      </a>
 
       <GuideH2 id="closing-a-slot">What happens if you close a slot during a bonus?</GuideH2>
       <GuideP>
@@ -196,21 +211,6 @@ export default function HowLongDoSavedSlotBonusesLast() {
         These are published estimates, not a guaranteed rule for every game from these providers. The rules
         inside the version you&apos;re playing are the best place to check.
       </GuideP>
-      <a
-        href="#more-providers"
-        className="group mb-6 flex max-w-xl items-center justify-between gap-4 rounded-xl border border-brand-400/30 bg-brand-400/5 px-5 py-4 transition-colors hover:border-brand-400/50 hover:bg-brand-400/10"
-      >
-        <span className="flex items-center gap-3.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-400/15 text-brand-400">
-            <ListChecks size={20} />
-          </span>
-          <span>
-            <span className="block font-bold text-white">See the full list</span>
-            <span className="block text-sm text-slate-400">25+ providers compared, further down this page</span>
-          </span>
-        </span>
-        <ArrowDown size={18} className="shrink-0 text-brand-400 transition-transform group-hover:translate-y-1" />
-      </a>
 
       <GuideH2 id="more-providers">Saved bonus times for more slot providers</GuideH2>
       <GuideP>
