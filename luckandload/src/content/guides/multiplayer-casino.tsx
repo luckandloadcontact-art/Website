@@ -150,7 +150,12 @@ export default function MultiplayerCasino() {
       <GuideP>
         A bonus is paid out to everyone the moment it&apos;s opened. If a room closes for a technical reason before a
         bonus is opened, it isn&apos;t lost. It can be opened later, and the money goes straight to each player&apos;s
-        wallet. A bonus that is never opened is paid out automatically after 24 hours.
+        wallet. A bonus that is never opened is paid out automatically after 24 hours. That&apos;s specific to how
+        our rooms work, the slot itself has its own rules too, so it&apos;s worth knowing{' '}
+        <Link href="/guides/how-long-do-saved-slot-bonuses-last" className={LINK}>
+          what happens to unopened bonuses
+        </Link>{' '}
+        in the game before you ever leave one.
       </GuideP>
 
       <GuideH2>Can you play slots with friends online?</GuideH2>

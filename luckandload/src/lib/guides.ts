@@ -14,6 +14,8 @@ export type Author = {
 export type Guide = {
   slug: string
   title: string
+  // Optional override for the <title> tag / search result title. Falls back to `title`.
+  metaTitle?: string
   description: string
   authorSlug: string
   published: string
@@ -68,8 +70,9 @@ export const GUIDES: Guide[] = [
     category: 'Bonus hunts',
     cover: { src: '/guides/le-bandit-round-interrupted.png', position: 'center' },
     title: 'How Long Do Saved Slot Bonuses Last?',
+    metaTitle: 'How Long Do Saved Slot Bonuses Last? (25+ Providers)',
     description:
-      'Compare saved bonus times for Hacksaw, Pragmatic Play and Nolimit City. See what happens if you close a slot during free spins or a bonus hunt.',
+      'How long do saved slot bonuses last? Compare bonus save times for 25+ providers, including Hacksaw Gaming, Pragmatic Play and Nolimit City.',
     authorSlug: 'kristian',
     published: '2026-12-21',
     updated: '2026-12-21',

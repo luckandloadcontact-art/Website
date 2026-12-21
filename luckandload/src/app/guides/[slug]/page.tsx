@@ -41,7 +41,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!guide || !isPublished(guide)) return {}
   const url = `${SITE_URL}/guides/${guide.slug}`
   return {
-    title: seoTitle(guide.title),
+    title: seoTitle(guide.metaTitle ?? guide.title),
     description: guide.description,
     alternates: { canonical: url },
     openGraph: {

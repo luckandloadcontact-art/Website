@@ -5,6 +5,7 @@ import {
   GuideDetails,
   GuideDetailsGroup,
   GuideH2,
+  GuideH3,
   GuideInlineCta,
   GuideList,
   GuideP,
@@ -75,18 +76,17 @@ export default function HowLongDoSavedSlotBonusesLast() {
   return (
     <>
       <GuideP>
-        Many slots save a triggered bonus for a day or more, but the exact time varies by provider, game and
-        casino. The estimates we found were up to 24 hours for Hacksaw Gaming and around 7 days for Pragmatic
-        Play. With Nolimit City, even the currency you play in can change the deadline.
+        How long do saved slot bonuses last? For most of the providers we come across on stream, published
+        estimates range from 24 hours to around 7 days. A few slots can save a bonus for a lot longer than that.
       </GuideP>
       <GuideP>
-        On a{' '}
+        When we&apos;re doing a{' '}
         <Link href="/guides/what-is-a-bonus-hunt" className={LINK}>
           bonus hunt
         </Link>
-        , we might collect a bonus in the first ten minutes of the stream and not open it until the very end. But
-        what if we finish the stream and still want to open that same bonus tomorrow? That&apos;s where we&apos;d
-        check the rules for the individual slot. Here&apos;s why.
+        , we might land our first bonus five minutes into the stream and not open it until hours later. But what
+        happens if we decide to continue the hunt tomorrow instead? That&apos;s when knowing the difference
+        between Hacksaw Gaming, Pragmatic Play and Nolimit City becomes pretty important.
       </GuideP>
 
       <GuideH2 id="too-late">What happens if you don&apos;t open it in time?</GuideH2>
@@ -95,6 +95,11 @@ export default function HowLongDoSavedSlotBonusesLast() {
         balance, whether you&apos;re there to watch it or not. You don&apos;t lose the money just because you
         missed the deadline, you only lose the chance to see it play out live. If anything looks off, or you
         can&apos;t find the result in your history, you can always contact support with the round ID to check.
+      </GuideP>
+      <GuideP>
+        That&apos;s true for most providers, but not all of them. Titan Gaming and Twist Gaming are reported to
+        hold a round open until it&apos;s actually played out, instead of settling it automatically the moment
+        you leave.
       </GuideP>
       <GuideP>
         It works a little differently in a Hype.bet multiplayer room. If a bonus the room added money to gets
@@ -122,10 +127,30 @@ export default function HowLongDoSavedSlotBonusesLast() {
           </tbody>
         </table>
       </div>
+      <GuideH3>How long does Hacksaw Gaming save bonuses?</GuideH3>
       <GuideP>
-        These are published estimates and specific examples. We couldn&apos;t verify a single deadline that
-        applies to every game from any of these providers. The rules inside the version you&apos;re playing are
-        the best place to check.
+        Hacksaw Gaming bonuses are commonly reported to stay available for up to 24 hours. If you&apos;ve ever
+        watched one of our bonus hunts, you&apos;ve probably seen us collect a handful of Hacksaw bonuses early
+        in the stream and open them together later on.
+      </GuideP>
+
+      <GuideH3>How long does Pragmatic Play save bonuses?</GuideH3>
+      <GuideP>
+        Pragmatic Play bonuses are commonly reported to last around 7 days, considerably longer than
+        Hacksaw&apos;s reported 24-hour window. We still wouldn&apos;t leave one sitting for a week without
+        checking the game rules first.
+      </GuideP>
+
+      <GuideH3>How long does Nolimit City save bonuses?</GuideH3>
+      <GuideP>
+        Nolimit City is reported to save bonuses for up to 90 days, though that drops to around 24 hours if
+        you&apos;re playing in crypto. It&apos;s one of the bigger gaps between providers on this list, and worth
+        knowing if a Nolimit bonus is still sitting unopened from an earlier stream.
+      </GuideP>
+
+      <GuideP>
+        These are published estimates, not a guaranteed rule for every game from these providers. The rules
+        inside the version you&apos;re playing are the best place to check.
       </GuideP>
       <a
         href="#more-providers"
@@ -179,11 +204,11 @@ export default function HowLongDoSavedSlotBonusesLast() {
       </GuideList>
       <GuideP>
         <a href="https://static-stg.hacksawgaming.com/1562/1.42.1/gameinfoassets/templates/en-us/en-us-gameinfo.html" target="_blank" rel="noopener noreferrer" className={SOURCE}>
-          Hacksaw Gaming&apos;s game information template
+          Hacksaw Gaming&apos;s own game information template
         </a>{' '}
-        makes the distinction clear. It describes resuming interrupted rounds and reviewing completed ones in your
-        history. It leaves the actual payout period as a variable, so it doesn&apos;t establish a 24-hour rule
-        across all Hacksaw slots.
+        confirms interrupted rounds can be resumed in supported games. We couldn&apos;t find a single official
+        expiry time in there that applies to every Hacksaw slot, which is why the 24-hour figure above is an
+        estimate, not a guarantee.
       </GuideP>
 
       <GuideH2 id="more-providers">Saved bonus times for more slot providers</GuideH2>
@@ -240,8 +265,11 @@ export default function HowLongDoSavedSlotBonusesLast() {
       </GuideP>
 
       <GuideInlineCta title="Check a slot's own rules on Hype.bet before you leave a bonus">
-        Every provider mentioned here is on Hype.bet, where the game rules and RTP are easy to find without
-        digging. Players under our code also get our monthly leaderboard on top.
+        Every provider mentioned here is on Hype.bet, where the game rules and{' '}
+        <Link href="/guides/does-rtp-matter" className="text-white underline underline-offset-2 hover:text-brand-200">
+          RTP
+        </Link>{' '}
+        are easy to find without digging. Players under our code also get our monthly leaderboard on top.
       </GuideInlineCta>
 
       <GuideH2 id="faq">Questions about saving bonuses on a bonus hunt</GuideH2>
@@ -266,13 +294,9 @@ export default function HowLongDoSavedSlotBonusesLast() {
 
       <GuideH2>How we handle it on stream</GuideH2>
       <GuideP>
-        For a normal LuckAndLoad hunt, we collect and open the bonuses in the same stream. If we&apos;re deciding
-        which one to leave until last, we&apos;ll happily debate that with chat. If we&apos;re talking about
-        leaving one until the next stream, we want to see the deadline in the game rules first. Check{' '}
-        <Link href="/guides/wagering-requirements" className={LINK}>
-          wagering requirements
-        </Link>{' '}
-        the same way before you carry a bonus from a welcome offer into a new session.
+        We usually collect and open all our bonuses in the same stream. The biggest debate is normally which one
+        we&apos;re saving for last, and chat always has an opinion on that. On the rare occasion we leave one for
+        the next stream, checking the deadline in the game rules first is non-negotiable.
       </GuideP>
     </>
   )
