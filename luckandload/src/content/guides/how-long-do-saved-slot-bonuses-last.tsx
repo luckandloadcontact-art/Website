@@ -127,46 +127,6 @@ export default function HowLongDoSavedSlotBonusesLast() {
           </tbody>
         </table>
       </div>
-      <GuideH3>How long does Hacksaw Gaming save bonuses?</GuideH3>
-      <GuideP>
-        Hacksaw Gaming bonuses are commonly reported to stay available for up to 24 hours. If you&apos;ve ever
-        watched one of our bonus hunts, you&apos;ve probably seen us collect a handful of Hacksaw bonuses early
-        in the stream and open them together later on.
-      </GuideP>
-
-      <GuideH3>How long does Pragmatic Play save bonuses?</GuideH3>
-      <GuideP>
-        Pragmatic Play bonuses are commonly reported to last around 7 days, considerably longer than
-        Hacksaw&apos;s reported 24-hour window. We still wouldn&apos;t leave one sitting for a week without
-        checking the game rules first.
-      </GuideP>
-
-      <GuideH3>How long does Nolimit City save bonuses?</GuideH3>
-      <GuideP>
-        Nolimit City is reported to save bonuses for up to 90 days, though that drops to around 24 hours if
-        you&apos;re playing in crypto. It&apos;s one of the bigger gaps between providers on this list, and worth
-        knowing if a Nolimit bonus is still sitting unopened from an earlier stream.
-      </GuideP>
-
-      <GuideP>
-        These are published estimates, not a guaranteed rule for every game from these providers. The rules
-        inside the version you&apos;re playing are the best place to check.
-      </GuideP>
-      <a
-        href="#more-providers"
-        className="group mb-6 flex max-w-xl items-center justify-between gap-4 rounded-xl border border-brand-400/30 bg-brand-400/5 px-5 py-4 transition-colors hover:border-brand-400/50 hover:bg-brand-400/10"
-      >
-        <span className="flex items-center gap-3.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-400/15 text-brand-400">
-            <ListChecks size={20} />
-          </span>
-          <span>
-            <span className="block font-bold text-white">See the full list</span>
-            <span className="block text-sm text-slate-400">25+ providers compared, further down this page</span>
-          </span>
-        </span>
-        <ArrowDown size={18} className="shrink-0 text-brand-400 transition-transform group-hover:translate-y-1" />
-      </a>
 
       <GuideH2 id="closing-a-slot">What happens if you close a slot during a bonus?</GuideH2>
       <GuideP>
@@ -210,6 +170,47 @@ export default function HowLongDoSavedSlotBonusesLast() {
         expiry time in there that applies to every Hacksaw slot, which is why the 24-hour figure above is an
         estimate, not a guarantee.
       </GuideP>
+
+      <GuideH3>How long does Hacksaw Gaming save bonuses?</GuideH3>
+      <GuideP>
+        Hacksaw Gaming bonuses are commonly reported to stay available for up to 24 hours. If you&apos;ve ever
+        watched one of our bonus hunts, you&apos;ve probably seen us collect a handful of Hacksaw bonuses early
+        in the stream and open them together later on.
+      </GuideP>
+
+      <GuideH3>How long does Pragmatic Play save bonuses?</GuideH3>
+      <GuideP>
+        Pragmatic Play bonuses are commonly reported to last around 7 days, considerably longer than
+        Hacksaw&apos;s reported 24-hour window. We still wouldn&apos;t leave one sitting for a week without
+        checking the game rules first.
+      </GuideP>
+
+      <GuideH3>How long does Nolimit City save bonuses?</GuideH3>
+      <GuideP>
+        Nolimit City is reported to save bonuses for up to 90 days, though that drops to around 24 hours if
+        you&apos;re playing in crypto. It&apos;s one of the bigger gaps between providers on this list, and worth
+        knowing if a Nolimit bonus is still sitting unopened from an earlier stream.
+      </GuideP>
+
+      <GuideP>
+        These are published estimates, not a guaranteed rule for every game from these providers. The rules
+        inside the version you&apos;re playing are the best place to check.
+      </GuideP>
+      <a
+        href="#more-providers"
+        className="group mb-6 flex max-w-xl items-center justify-between gap-4 rounded-xl border border-brand-400/30 bg-brand-400/5 px-5 py-4 transition-colors hover:border-brand-400/50 hover:bg-brand-400/10"
+      >
+        <span className="flex items-center gap-3.5">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-400/15 text-brand-400">
+            <ListChecks size={20} />
+          </span>
+          <span>
+            <span className="block font-bold text-white">See the full list</span>
+            <span className="block text-sm text-slate-400">25+ providers compared, further down this page</span>
+          </span>
+        </span>
+        <ArrowDown size={18} className="shrink-0 text-brand-400 transition-transform group-hover:translate-y-1" />
+      </a>
 
       <GuideH2 id="more-providers">Saved bonus times for more slot providers</GuideH2>
       <GuideP>
