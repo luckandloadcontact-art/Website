@@ -123,6 +123,11 @@ export const CASINOS: Casino[] = [
           'Your first deposit is matched 100%, up to $500, but the bonus isn’t paid out all at once. It unlocks in four equal parts as you earn XP. Every $1 you bet on slots or sports earns 1 XP, and the total XP you need is 50 times your bonus. Each part can be withdrawn as soon as it unlocks.',
       },
       {
+        question: 'Does Hype.bet have a no deposit bonus?',
+        answer:
+          'No, Hype.bet doesn’t have a no deposit bonus. The welcome offer is a 100% first-deposit match up to $500 plus 100 free spins, so it requires a deposit to claim. It’s shown at the top of this page.',
+      },
+      {
         question: 'How does Hype Time work?',
         answer:
           'Hype Time runs every month and ends on the last day of the month at 23:59 EST. Every 1,000 XP you earn gives you a ticket, and the top 10 players at the end of the month share a guaranteed $25,000. The main prize changes month to month — in December it’s the Hype Holiday Cash Drop, $50,000 given away across five live drops on Dec 7, 14, 21, 28 and Jan 2. Slots played in a multiplayer room earn double XP during the campaign, so you collect tickets twice as fast.',
