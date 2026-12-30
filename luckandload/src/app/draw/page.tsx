@@ -36,6 +36,7 @@ const TERMS = [
   `The ${PRIZE} prize is paid to the winner’s Hype.bet account. The winner has 7 days to claim it in our Discord or on Kick, or we draw again.`,
   `Finder’s fee: if the winner was referred by another player, that player gets ${FINDERS_FEE} on top. When we contact the winner, they confirm who referred them. You can refer as many friends as you like. No self-referrals.`,
   'Entries and referrals close at the monthly leaderboard cutoff at the end of the month.',
+  `At least 3 players must qualify in a month for the draw to run. If fewer than 3 qualify, no draw happens that month and the ${PRIZE} carries over to the next month's draw instead.`,
   'Winning the draw doesn’t stop you from winning on our monthly leaderboard.',
   'The LuckAndLoadTV team and our families can’t enter.',
   'We check who qualifies with Hype.bet’s affiliate data, and our decision on the winner is final.',
@@ -144,6 +145,10 @@ export default function DrawPage() {
                 our Discord
               </a>
               .
+            </p>
+            <p className="mt-2 text-xs text-slate-500">
+              At least 3 new players need to qualify in a month for the draw to run. If fewer than that sign up, we
+              carry the {PRIZE} over to the next month instead.
             </p>
           </div>
         </section>
