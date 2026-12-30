@@ -11,8 +11,9 @@ const HEIGHT = 720
 const TRACK = { x: 68, y: 143, w: 1144, h: 475 }
 
 // Gold instead of the usual platform color for whoever won the last race -- a little rotating
-// bragging-rights flourish in the lobby/countdown name list. Falls back to the normal color for
-// everyone else (and once there's no last winner at all, e.g. before the first race has run).
+// bragging-rights flourish that follows them through the lobby, countdown and the race itself.
+// Falls back to the normal color for everyone else (and once there's no last winner at all, e.g.
+// before the first race has run).
 function isLastWinner(name: string, platform: Platform, lastWinner?: JoinedPlayer | null) {
   return !!lastWinner && lastWinner.platform === platform && lastWinner.name.toLowerCase() === name.toLowerCase()
 }
@@ -30,6 +31,8 @@ export function StreamRacesStage({
 }: { state: StreamRacesState; offsetMs?: number; className?: string; lastWinner?: JoinedPlayer | null }) {
   const stateRef = useRef(state)
   stateRef.current = state
+  const lastWinnerRef = useRef(lastWinner)
+  lastWinnerRef.current = lastWinner
   const canvasRef = useRef<HTMLCanvasElement>(null)
   // The setter is called every animation frame purely to force a re-render for the HUD text below
   // (the canvas itself is drawn imperatively in paint(), independent of React's render cycle).
@@ -38,7 +41,7 @@ export function StreamRacesStage({
   useEffect(() => {
     let raf = 0
     const draw = () => {
-      paint(canvasRef.current, stateRef.current, Date.now() + offsetMs)
+      paint(canvasRef.current, stateRef.current, Date.now() + offsetMs, lastWinnerRef.current)
       setTick(t => (t + 1) % 1_000_000)
       raf = requestAnimationFrame(draw)
     }
@@ -141,7 +144,7 @@ export function StreamRacesStage({
                 className={`truncate rounded-md border px-2 py-1 text-sm font-bold ${
                   i === 0 ? 'border-gold-400' : 'border-white/30 bg-surface-950/80'
                 }`}
-                style={{ color: i === 0 ? undefined : PLATFORM_COLORS[leader.platform] }}
+                style={{ color: i === 0 ? undefined : nameColor(leader.name, leader.platform, lastWinner) }}
               >
                 {i + 1}. <span className={i === 0 ? 'text-gold-400' : ''}>{leader.name}</span>
               </li>
@@ -170,14 +173,14 @@ export function StreamRacesStage({
   )
 }
 
-function paint(canvas: HTMLCanvasElement | null, state: StreamRacesState, now: number) {
+function paint(canvas: HTMLCanvasElement | null, state: StreamRacesState, now: number, lastWinner?: JoinedPlayer | null) {
   if (!canvas) return
   const ctx = canvas.getContext('2d')
   if (!ctx) return
   const cargo = state.game === 'cargo'
   const derived = deriveRace(state, now)
   backdrop(ctx, cargo, derived.race?.index)
-  if (derived.race) drawRacers(ctx, derived.race.racers, cargo, new Set(derived.race.leaders.map(l => l.name)))
+  if (derived.race) drawRacers(ctx, derived.race.racers, cargo, new Set(derived.race.leaders.map(l => l.name)), lastWinner)
 }
 
 function backdrop(ctx: CanvasRenderingContext2D, cargo: boolean, leg?: number) {
@@ -224,7 +227,7 @@ function backdrop(ctx: CanvasRenderingContext2D, cargo: boolean, leg?: number) {
   }
 }
 
-function drawRacers(ctx: CanvasRenderingContext2D, racers: RacerFrame[], cargo: boolean, top: Set<string>) {
+function drawRacers(ctx: CanvasRenderingContext2D, racers: RacerFrame[], cargo: boolean, top: Set<string>, lastWinner?: JoinedPlayer | null) {
   const { x, y, w, h } = TRACK
   const lanes = racers.length
   if (lanes === 0) return
@@ -268,13 +271,15 @@ function drawRacers(ctx: CanvasRenderingContext2D, racers: RacerFrame[], cargo: 
       const baseline = lane - Math.max(9, 12 * size)
       ctx.fillStyle = '#0b1223e8'
       ctx.fillRect(left, baseline - f, tw, f + 3)
-      // Small platform-colored dot, same badge idea as the admin player list (red when out/at risk).
+      // Small platform-colored dot, same badge idea as the admin player list (red when out/at risk,
+      // gold when this racer won the last race).
+      const racerColor = racer.out || atRisk ? DANGER_COLOR : nameColor(racer.name, racer.platform, lastWinner)
       ctx.beginPath()
       ctx.arc(left + 7, baseline - f / 2 - 1, dot / 2, 0, Math.PI * 2)
-      ctx.fillStyle = racer.out || atRisk ? DANGER_COLOR : PLATFORM_COLORS[racer.platform]
+      ctx.fillStyle = racerColor
       ctx.fill()
       ctx.textAlign = 'left'
-      ctx.fillStyle = racer.out || atRisk ? DANGER_COLOR : PLATFORM_COLORS[racer.platform]
+      ctx.fillStyle = racerColor
       ctx.fillText(name, left + dot + 11, baseline - 2)
     }
   }
