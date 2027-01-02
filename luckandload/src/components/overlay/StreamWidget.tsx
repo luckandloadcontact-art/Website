@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, ArrowUp, BookOpen, Instagram, MessageSquare, Send, Trophy, Users, Zap } from 'lucide-react'
 import type { LeaderboardEntry } from '@/lib/affilka'
-import { hypeTimeEnd } from '@/lib/stream'
+import { hypeCarDrawEnd } from '@/lib/stream'
 import { cn, formatXP } from '@/lib/utils'
 import { ScaledFrame } from '@/components/overlay/ScaledFrame'
 import { CHRISTMAS_MODE } from '@/lib/season'
@@ -93,36 +93,38 @@ function LeaderboardSlide({ entries, periodFrom }: { entries: LeaderboardEntry[]
   )
 }
 
-// December only: Hype Time's prize is the Hype Holiday Cash Drop instead of the usual Rolex.
-// Swap this back to the Rolex version (see git history) once Hype Holiday ends, unless Hype
-// confirms the cash-drop format is staying.
-function HypeTimeSlide() {
-  const left = useCountdown(hypeTimeEnd())
+// Jan 2027: Hype's main promo is "Win a Car + $25K Leaderboard" (sponsored by Auto Devenzo),
+// replacing Hype Holiday's cash drop. Only the mechanic confirmed on hypewina.vercel.app is a
+// free draw ticket just for signing up -- the deposit bonus line comes straight off Hype's own
+// promo graphic. Swap this again once Hype announces the next promo (see git history for the
+// Hype Holiday and Rolex versions).
+function CarDrawSlide() {
+  const left = useCountdown(hypeCarDrawEnd())
   return (
     <div className="flex h-full items-center gap-2">
       <div className="min-w-0 flex-1">
-        <Label className="bg-yellow-400/20 text-yellow-300">🎁 Hype Holiday</Label>
+        <Label className="bg-yellow-400/20 text-yellow-300">🚗 Sponsored by Auto Devenzo</Label>
         <p className="mt-3 text-[28px] font-black leading-none text-white">
-          WIN <span className="text-yellow-400">$50,000 CASH</span>
+          WIN A <span className="text-yellow-400">CAR</span>
         </p>
         <p className="mt-1 text-[19px] font-black leading-tight text-white">+ $25,000 LEADERBOARD</p>
         <ul className="mt-3 space-y-1 text-[14px] font-semibold text-slate-200">
-          <li>🎟️ 1,000 XP = 1 ticket</li>
-          <li>⚡ 2x XP in multiplayer rooms</li>
+          <li>🎟️ Free ticket just for signing up</li>
+          <li>💰 100% first deposit match + 10 tickets</li>
         </ul>
         <p className="mt-3 text-[14px] font-bold text-slate-400">
-          Ends in{' '}
+          Live draw in{' '}
           <span className="text-white" suppressHydrationWarning>
             {left.days}d {left.hours}h {left.minutes}m
           </span>
         </p>
       </div>
-      {/* Fixed width + object-top crop: shows the headline and gift box, crops the fine print at
+      {/* Fixed width + object-top crop: shows the headline and car image, crops the fine print at
           the bottom (already covered by our own bullets to the left), so the image can run as
           big as the frame allows. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/casinos/hype-holiday-welcome-banner.png"
+        src="/casinos/hype-win-a-car-welcome-banner.png"
         alt=""
         className="h-[270px] w-[225px] shrink-0 rounded-2xl object-cover object-top"
       />
@@ -344,7 +346,7 @@ export function StreamWidget({
   const slides: { node: React.ReactNode; ms: number }[] = [
     { node: <RoomSlide />, ms: ROOM_SLIDE_MS },
     { node: <LeaderboardSlide entries={entries} periodFrom={periodFrom} />, ms: SLIDE_MS },
-    { node: <HypeTimeSlide />, ms: SLIDE_MS },
+    { node: <CarDrawSlide />, ms: SLIDE_MS },
     { node: <JoinSlide />, ms: SLIDE_MS },
     { node: <SocialsSlide />, ms: SLIDE_MS },
   ]

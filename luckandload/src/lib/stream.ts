@@ -77,6 +77,13 @@ export function hypeTimeEnd(now = new Date()) {
   return new Date(zonedTime(date, '23:59', timeZone).getTime() + 59_000)
 }
 
+/** Live draw date for the "Win a Car + $25K Leaderboard" promo (confirmed on hypewina.vercel.app):
+ *  midnight New York time on February 2, 2027. A fixed date, not month-end, so it doesn't reuse
+ *  hypeTimeEnd() -- update or remove once Hype announces the next promo. */
+export function hypeCarDrawEnd() {
+  return zonedTime('2027-02-02', '00:00', 'America/New_York')
+}
+
 export type UpcomingStream = {
   title: string
   start: Date
